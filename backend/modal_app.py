@@ -24,7 +24,7 @@ TIMEOUT_S = 300
 FRONTEND_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    # "https://<your-project>.vercel.app",
+    "https://glaucoma-detector-rust.vercel.app",  # production frontend (Vercel)
 ]
 # Optional regex for Vercel preview deployments, e.g. r"^https://<your-project>(-[a-z0-9-]+)?\.vercel\.app$"
 FRONTEND_ORIGIN_REGEX = os.environ.get("GLAUCOMA_CORS_ORIGIN_REGEX", "")
