@@ -1,4 +1,6 @@
-# Backend — Glaucoma pipeline (Stage 1: refactor of `e2e.ipynb`)
+# Backend — Glaucoma pipeline + REST API
+
+## Stage 1 — refactor of `e2e.ipynb`
 
 The notebook's single cell is now split into plain Python modules:
 
@@ -35,6 +37,70 @@ Intentional differences from the notebook (they do not change results):
 - Grad-CAM hooks are removed after each call (the notebook added new hooks on every image),
 - images are read with `np.fromfile` + `cv2.imdecode`, because `cv2.imread` fails on Windows
   paths with non-ASCII characters (e.g. `Inżynierka`).
+
+---
+
+## Stage 2 — REST API (FastAPI)
+
+| Layer                 | Module                              |
+|-----------------------|-------------------------------------|
+| App, lifespan, CORS   | `app/main.py`                       |
+| Endpoints             | `app/api/routes.py`                 |
+| Response models       | `app/schemas/analysis.py`           |
+| Upload validation     | `app/services/image_validation.py`  |
+| Inference + timing    | `app/services/analysis.py`          |
+
+Endpoints:
+- `GET /health` → `{"status": "ok", "models_loaded": true, "device": "cpu"}`
+- `POST /analyze` (multipart, field `file`; optional query `include_images=false`) → JSON with
+  `label`, `verdict`, `vcdr`, `probabilities`, `roi_box`, `images` (base64 PNG), `analysis`, `disclaimer`.
+
+Errors: `400` empty/corrupted file, `413` > 10 MB, `415` not JPG/PNG (checked by content, not the
+file extension), `422` missing file or image < 64 px / > 8000 px, `500` inference error,
+`504` analysis took longer than `GLAUCOMA_ANALYSIS_TIMEOUT_S` (default 120 s).
+
+Models are loaded once at startup (~10–20 s on CPU). Requests are processed one at a time.
+
+Environment variables: `GLAUCOMA_MODELS_DIR`, `GLAUCOMA_DEVICE`, `GLAUCOMA_ANALYSIS_TIMEOUT_S`,
+`GLAUCOMA_CORS_ORIGINS` (comma-separated, default `http://localhost:5173,http://127.0.0.1:5173`).
+
+### Run the API
+
+From the `backend` folder (after installing `requirements.txt`):
+
+```bash
+..\.venv\Scripts\python -m uvicorn app.main:app --reload
+```
+
+Wait for `Application startup complete`, then open **http://127.0.0.1:8000/docs**.
+
+In PyCharm: *Run → Edit Configurations… → + → Python*, switch *script* to **module**, set
+*Module name* `uvicorn`, *Parameters* `app.main:app --reload`, *Working directory* `...\Glaucoma-Detector\backend`.
+
+### Test in Swagger UI
+
+1. Open `POST /analyze`, then click **Try it out**.
+2. In `file`, click **Choose File** and pick a fundus photo (JPG/PNG).
+3. Optionally set `include_images` to `false`. Without images the JSON is short and easy to read in Swagger.
+4. Click **Execute**. The JSON appears under *Responses*, and the response models are listed under *Schemas*.
+
+The same request from a terminal:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/analyze?include_images=false" -F "file=@D:/path/to/fundus.png"
+```
+
+### Automated tests
+
+```bash
+..\.venv\Scripts\python -m pip install -r requirements-dev.txt
+```
+```bash
+..\.venv\Scripts\python -m pytest
+```
+
+The tests use synthetic images and the real models. They check the API contract (status codes,
+response shape, validation), not the medical correctness of predictions.
 
 ---
 

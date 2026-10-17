@@ -3,7 +3,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from app.pipeline.visualization import draw_roi_box, encode_png_base64
+from app import config
+from app.pipeline.visualization import draw_roi_box, encode_png_base64, fit_within
 
 
 @dataclass
@@ -40,7 +41,9 @@ class PipelineResult:
         }
         if include_images:
             data["images"] = {
-                "original": encode_png_base64(draw_roi_box(self.raw_rgb, self.yolo_box)),
+                # Preview only - full-resolution photos would make the response several MB.
+                "original": encode_png_base64(fit_within(draw_roi_box(self.raw_rgb, self.yolo_box),
+                                                         config.PREVIEW_MAX_SIDE)),
                 "roi": encode_png_base64(self.crop_rgb),
                 "vessels": encode_png_base64(self.vessel_mask),
                 "disc_cup": encode_png_base64(self.disc_cup_overlay),

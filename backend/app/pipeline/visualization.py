@@ -40,6 +40,15 @@ def draw_roi_box(raw_rgb: np.ndarray, box, thickness: int | None = None) -> np.n
     return out
 
 
+def fit_within(img: np.ndarray, max_side: int) -> np.ndarray:
+    """Downscale (never upscale) so that the longer side is at most `max_side`."""
+    h, w = img.shape[:2]
+    scale = max_side / max(h, w)
+    if scale >= 1:
+        return img
+    return cv2.resize(img, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
+
+
 def encode_png_base64(img: np.ndarray) -> str:
     """RGB (HxWx3) or grayscale (HxW) uint8 image -> base64-encoded PNG."""
     if img.ndim == 3:

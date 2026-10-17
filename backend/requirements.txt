@@ -7,3 +7,9 @@ ultralytics
 opencv-python
 numpy
 matplotlib
+pillow
+
+# REST API (stage 2)
+fastapi
+uvicorn[standard]
+python-multipart
