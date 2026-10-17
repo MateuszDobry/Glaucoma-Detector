@@ -1,2 +1,0 @@
-# Glaucoma-Detector
-Glaucoma Detector

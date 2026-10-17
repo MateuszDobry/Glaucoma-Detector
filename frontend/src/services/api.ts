@@ -20,7 +20,7 @@ const STATUS_MESSAGES: Record<number, string> = {
   400: 'The file is empty or corrupted. Please try another image.',
   413: 'The file is larger than 10 MB. Please upload a smaller image.',
   415: 'Unsupported file type. Please upload a JPG or PNG image.',
-  422: 'This image size is not supported. Use an image between 64 and 8000 px per side.',
+  422: 'This image size is not supported. Use an image between 64 and 8000 px per side and at most 40 megapixels.',
   500: 'The analysis failed on the server. Please try a different image.',
   503: 'The analysis server is still starting up. Please try again in a moment.',
   504: 'The analysis took too long. Please try again.',

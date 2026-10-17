@@ -35,8 +35,12 @@ def validate_and_decode(data: bytes) -> np.ndarray:
         raise ImageValidationError(415, f"Nieobsługiwany format obrazu ({fmt}). Dozwolone: JPG, JPEG, PNG.")
     if min(width, height) < config.MIN_IMAGE_SIDE:
         raise ImageValidationError(422, f"Obraz jest za mały ({width}x{height}); minimum to {config.MIN_IMAGE_SIDE} px.")
-    if max(width, height) > config.MAX_IMAGE_SIDE or width * height > config.MAX_IMAGE_PIXELS:
+    if max(width, height) > config.MAX_IMAGE_SIDE:
         raise ImageValidationError(422, f"Obraz jest za duży ({width}x{height}); maksimum to {config.MAX_IMAGE_SIDE} px na bok.")
+    if width * height > config.MAX_IMAGE_PIXELS:
+        raise ImageValidationError(
+            422, f"Obraz ma za dużo pikseli ({width}x{height}); maksimum to {config.MAX_IMAGE_PIXELS // 1_000_000} Mpx."
+        )
 
     try:
         return decode_image(data)

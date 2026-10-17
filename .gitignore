@@ -4,3 +4,6 @@ __pycache__/
 backend/outputs/
 outputs/
 .pytest_cache/
+
+# Descriptive docs are kept locally only
+*.md
