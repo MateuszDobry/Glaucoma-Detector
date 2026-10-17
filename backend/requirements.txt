@@ -1,0 +1,9 @@
+# PyTorch is NOT listed here on purpose:
+#  - Google Colab already ships a CUDA build of torch/torchvision,
+#  - locally install the build matching your hardware first (see backend/README.md).
+segmentation-models-pytorch
+timm
+ultralytics
+opencv-python
+numpy
+matplotlib

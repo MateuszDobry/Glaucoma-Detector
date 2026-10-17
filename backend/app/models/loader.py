@@ -1,0 +1,62 @@
+"""Loading all five checkpoints once into a single `ModelBundle`."""
+import logging
+from dataclasses import dataclass
+from pathlib import Path
+
+import torch
+import torch.nn as nn
+from ultralytics import YOLO
+
+from app import config
+from app.models.architectures import Glaucoma2ClassModel, build_disc_cup_model, build_vessel_model
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class ModelBundle:
+    device: torch.device
+    yolo: YOLO | None  # None -> the input image is treated as an already cropped ROI
+    vessel: nn.Module
+    disc_cup: nn.Module
+    stage1: nn.Module
+    stage2: nn.Module
+
+
+def _read_state_dict(path: Path, device: torch.device) -> dict:
+    ckpt = torch.load(path, map_location=device, weights_only=False)
+    if isinstance(ckpt, dict) and "model_state_dict" in ckpt:
+        return ckpt["model_state_dict"]
+    return ckpt
+
+
+def _load_weights(model: nn.Module, path: Path, device: torch.device) -> nn.Module:
+    if not path.exists():
+        # The notebook silently kept random weights here; we fail loudly instead.
+        raise FileNotFoundError(f"Missing checkpoint: {path}")
+    model.to(device)
+    model.load_state_dict(_read_state_dict(path, device))
+    model.eval()
+    return model
+
+
+def load_models(models_dir: str | Path | None = None, device: torch.device | None = None) -> ModelBundle:
+    models_dir = Path(models_dir) if models_dir else config.MODELS_DIR
+    device = device or config.get_device()
+    logger.info("Loading models from %s on %s", models_dir, device)
+
+    yolo_path = models_dir / config.YOLO_MODEL_FILE
+    yolo = None
+    if yolo_path.exists():
+        yolo = YOLO(str(yolo_path))
+    else:
+        logger.warning("YOLO model not found (%s) - images will be treated as an already cropped ROI.", yolo_path)
+
+    return ModelBundle(
+        device=device,
+        yolo=yolo,
+        vessel=_load_weights(build_vessel_model(), models_dir / config.VESSEL_MODEL_FILE, device),
+        disc_cup=_load_weights(build_disc_cup_model(), models_dir / config.DISC_CUP_MODEL_FILE, device),
+        stage1=_load_weights(Glaucoma2ClassModel(num_classes=2), models_dir / config.STAGE1_MODEL_FILE, device),
+        stage2=_load_weights(Glaucoma2ClassModel(num_classes=2), models_dir / config.STAGE2_MODEL_FILE, device),
+    )
