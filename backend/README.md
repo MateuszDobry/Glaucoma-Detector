@@ -201,3 +201,57 @@ render_report(result);
 
 Pick test images that cover all three outcomes (Normal, Early, Advanced) and both input types
 (full fundus photo → YOLO crops it; small pre-cropped ROI ≤ 400 px → YOLO is skipped).
+
+---
+
+## Stage 3 — Modal (GPU T4)
+
+Files: `modal_app.py` (image, Volume mount, T4, ASGI endpoint, benchmark), `scripts/modal_latency.py`
+(client-side latency test). The checkpoints are not in the image - they live in the Modal Volume
+`glaucoma-models`, mounted at `/models`. Models are loaded once per container start; the container
+scales to zero (`min_containers=0`), is capped at one GPU container (`max_containers=1`) and shuts
+down 120 s after the last request.
+
+Run everything from the **repo root** in PowerShell. Set UTF-8 first (the path contains `ż`):
+
+```powershell
+$env:PYTHONUTF8 = "1"
+```
+
+1. **Account**: sign up at https://modal.com (GitHub/Google).
+2. **Log in the CLI** (opens the browser, stores a token in `~/.modal.toml`):
+   ```powershell
+   .venv\Scripts\modal setup
+   ```
+3. **Create the Volume and upload the 5 checkpoints** (once):
+   ```powershell
+   .venv\Scripts\modal volume create glaucoma-models
+   .venv\Scripts\modal volume put glaucoma-models models\yolo-roi-v1.pt /yolo-roi-v1.pt
+   .venv\Scripts\modal volume put glaucoma-models models\vessel_segmentation_model.pth /vessel_segmentation_model.pth
+   .venv\Scripts\modal volume put glaucoma-models models\segmentation_model_on_ORIGA.pth /segmentation_model_on_ORIGA.pth
+   .venv\Scripts\modal volume put glaucoma-models models\glaucoma_detection.pth /glaucoma_detection.pth
+   .venv\Scripts\modal volume put glaucoma-models models\glaucoma_grading.pth /glaucoma_grading.pth
+   .venv\Scripts\modal volume ls glaucoma-models
+   ```
+4. **Spending limit**: in the Modal dashboard set a workspace spend limit and usage alerts
+   (Settings → Usage & Billing; tab names may differ).
+5. **Dev run** (temporary URL, hot reload; the first image build takes several minutes):
+   ```powershell
+   .venv\Scripts\modal serve backend\modal_app.py
+   ```
+   Open `<printed URL>/docs` and test `POST /analyze` in Swagger.
+6. **Deploy** (permanent URL):
+   ```powershell
+   .venv\Scripts\modal deploy backend\modal_app.py
+   ```
+7. **Benchmark on the real GPU** (model load time, per-image time, peak VRAM and RAM):
+   ```powershell
+   .venv\Scripts\modal run backend\modal_app.py::bench --image-path "D:\path\to\fundus.png" --runs 5
+   ```
+8. **Cold vs warm latency** of the deployed endpoint (wait > 2 min after the last request first):
+   ```powershell
+   .venv\Scripts\python backend\scripts\modal_latency.py https://<workspace>--glaucoma-ai-api-web.modal.run "D:\path\to\fundus.png"
+   ```
+9. **Real cost**: Modal dashboard → Apps → `glaucoma-ai` (usage per function) and the billing page.
+   Cost per request ≈ GPU seconds (cold start + inference + 120 s idle window) x the T4 price from modal.com/pricing.
+10. **Stop the deployment**: `.venv\Scripts\modal app stop glaucoma-ai`.

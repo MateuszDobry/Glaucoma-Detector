@@ -23,9 +23,11 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Models are loaded once per process (container), not per request.
-    logger.info("Loading models...")
-    app.state.analysis_service = AnalysisService(GlaucomaPipeline())
-    logger.info("Models loaded on %s", app.state.analysis_service.device)
+    # On Modal they are already loaded in the container's @modal.enter() hook - don't load twice.
+    if getattr(app.state, "analysis_service", None) is None:
+        logger.info("Loading models...")
+        app.state.analysis_service = AnalysisService(GlaucomaPipeline())
+        logger.info("Models loaded on %s", app.state.analysis_service.device)
     yield
     app.state.analysis_service = None
 
