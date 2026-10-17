@@ -255,3 +255,10 @@ $env:PYTHONUTF8 = "1"
 9. **Real cost**: Modal dashboard → Apps → `glaucoma-ai` (usage per function) and the billing page.
    Cost per request ≈ GPU seconds (cold start + inference + 120 s idle window) x the T4 price from modal.com/pricing.
 10. **Stop the deployment**: `.venv\Scripts\modal app stop glaucoma-ai`.
+
+---
+
+## Stage 4 — Frontend
+
+See `frontend/README.md`. The React app calls `GET /health` on load and `POST /analyze` for the analysis;
+the local dev server (`http://localhost:5173`) is allowed by the default CORS settings.
