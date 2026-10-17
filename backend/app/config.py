@@ -52,12 +52,17 @@ MAX_IMAGE_SIDE = 8000
 MAX_IMAGE_PIXELS = 40_000_000  # guards against "decompression bomb" images
 PREVIEW_MAX_SIDE = 1024  # max side of the "original" preview image returned by the API
 ANALYSIS_TIMEOUT_S =float(os.environ.get("GLAUCOMA_ANALYSIS_TIMEOUT_S", 120))
-# Comma-separated list of frontend origins allowed by CORS (default: local Vite dev server).
+# Frontend origins allowed by CORS: comma-separated list (default: local Vite dev / preview servers).
 CORS_ORIGINS = [
     o.strip()
-    for o in os.environ.get("GLAUCOMA_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+    for o in os.environ.get(
+        "GLAUCOMA_CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
+    ).split(",")
     if o.strip()
 ]
+# Optional regex for origins that cannot be listed up front (e.g. Vercel preview deployments).
+CORS_ORIGIN_REGEX = os.environ.get("GLAUCOMA_CORS_ORIGIN_REGEX") or None
 
 
 def get_device() -> torch.device:

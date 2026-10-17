@@ -8,6 +8,7 @@ The checkpoints are NOT part of the image: they live in the Modal Volume `glauco
 (created and filled once with `modal volume put`, see backend/README.md) and are mounted at /models.
 """
 import json
+import os
 from pathlib import Path
 
 import modal
@@ -17,6 +18,16 @@ MODELS_DIR = "/models"
 SCALEDOWN_S = 120   # container stays warm this long after the last request, then shuts down
 MAX_CONTAINERS = 1  # cost cap: never more than one GPU container
 TIMEOUT_S = 300
+
+# Browser origins allowed to call the API (CORS). Add the production frontend URL here (e.g. the Vercel
+# domain) and redeploy. CORS only controls browsers; it is not an access-control mechanism (see technology.md).
+FRONTEND_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    # "https://<your-project>.vercel.app",
+]
+# Optional regex for Vercel preview deployments, e.g. r"^https://<your-project>(-[a-z0-9-]+)?\.vercel\.app$"
+FRONTEND_ORIGIN_REGEX = os.environ.get("GLAUCOMA_CORS_ORIGIN_REGEX", "")
 
 # Named `app` because the Modal CLI looks for that name. It does not clash with our `app` package:
 # imports inside the functions below resolve through sys.modules, not through this variable.
@@ -42,7 +53,13 @@ image = (
         "python-multipart==0.0.32",
         "pydantic==2.14.1",
     )
-    .env({"GLAUCOMA_MODELS_DIR": MODELS_DIR})
+    .env(
+        {
+            "GLAUCOMA_MODELS_DIR": MODELS_DIR,
+            "GLAUCOMA_CORS_ORIGINS": ",".join(FRONTEND_ORIGINS),
+            "GLAUCOMA_CORS_ORIGIN_REGEX": FRONTEND_ORIGIN_REGEX,
+        }
+    )
     .add_local_python_source("app")
 )
 

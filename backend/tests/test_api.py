@@ -97,6 +97,24 @@ def test_content_is_checked_not_the_extension(client):
     assert r.status_code == 200, r.text
 
 
+def preflight(client, origin: str):
+    return client.options(
+        "/analyze",
+        headers={"Origin": origin, "Access-Control-Request-Method": "POST"},
+    )
+
+
+def test_cors_allows_configured_origin(client):
+    r = preflight(client, "http://localhost:5173")
+    assert r.status_code == 200
+    assert r.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_cors_rejects_unknown_origin(client):
+    r = preflight(client, "https://evil.example")
+    assert "access-control-allow-origin" not in r.headers
+
+
 def test_missing_file(client):
     assert client.post("/analyze").status_code == 422
 

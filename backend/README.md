@@ -262,3 +262,22 @@ $env:PYTHONUTF8 = "1"
 
 See `frontend/README.md`. The React app calls `GET /health` on load and `POST /analyze` for the analysis;
 the local dev server (`http://localhost:5173`) is allowed by the default CORS settings.
+
+---
+
+## Stage 5 — Deployment (Vercel + Modal)
+
+Frontend on Vercel, backend on Modal (already deployed in stage 3).
+
+1. **Push** the branch with `frontend/` to GitHub (or use the Vercel CLI, see below).
+2. **Vercel**: *Add New → Project → import the repo*. Settings:
+   - Root Directory: `frontend` (Framework Preset: Vite is detected, build `npm run build`, output `dist`),
+   - Environment Variables (Production and Preview): `VITE_API_URL` = `https://<workspace>--glaucoma-ai-api-web.us-east.modal.run`,
+   - Production Branch: the branch you deploy from (Settings → Git).
+   - Without GitHub: from `frontend/` run `npx vercel`, then `npx vercel env add VITE_API_URL production`, then `npx vercel --prod`.
+3. **CORS on Modal**: put the Vercel URL into `FRONTEND_ORIGINS` in `backend/modal_app.py` (and optionally a preview regex
+   in `GLAUCOMA_CORS_ORIGIN_REGEX`), then redeploy: `.venv\Scripts\modal deploy backend\modal_app.py`.
+4. **Check** in the browser: the header shows "Waking up server…" then "Server ready", and an analysis returns a report.
+   If the browser console shows a CORS error, the origin in step 3 does not match exactly (scheme + host, no trailing slash).
+
+`VITE_*` variables are embedded at build time, so changing `VITE_API_URL` requires a redeploy on Vercel.
