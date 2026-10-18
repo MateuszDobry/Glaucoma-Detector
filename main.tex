@@ -1,0 +1,444 @@
+%% ============================================================
+%% Praca dyplomowa inżynierska
+%% Model uczenia głębokiego do klasyfikacji stadium jaskry
+%% na podstawie analizy obrazów dna oka
+%% ------------------------------------------------------------
+%% Samodzielny szablon w jednym pliku (Overleaf: main.tex,
+%% kompilator pdfLaTeX).
+%%
+%% Formatowanie (na podstawie prac wzorcowych WETI PG):
+%%   A4, druk dwustronny, marginesy lustrzane 3,5 / 2,5 cm,
+%%   czcionka bezszeryfowa 10 pt, interlinia ok. 1,5,
+%%   wcięcie akapitu 1,25 cm.
+%% ============================================================
+
+
+%% ============================================================
+%% 1. KLASA DOKUMENTU I PAKIETY
+%% ============================================================
+\documentclass[10pt,a4paper,twoside,openany]{report}
+
+%% ---- Język i kodowanie ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,polish]{babel} % ostatni = język główny
+\usepackage{csquotes}              % \enquote{...} — polskie cudzysłowy
+
+%% ---- Czcionki: bezszeryfowa (odpowiednik Arial/Helvetica) ----
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\ttdefault}{lmtt}
+
+%% ---- Układ strony ----
+\usepackage[top=2.5cm, bottom=2.5cm, inner=3.5cm, outer=2.5cm]{geometry}
+\linespread{1.3}
+\setlength{\parindent}{1.25cm}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\pagestyle{plain}
+\raggedbottom                      % bez rozciągania odstępów między akapitami
+%% Odstęp między akapitami: jedna pusta linia (ustawiany po wczytaniu
+%% czcionki, żeby uwzględnić interlinię)
+\AtBeginDocument{\setlength{\parskip}{\baselineskip}}
+
+%% ---- Matematyka, grafika, tabele, listy ----
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{img/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+\usepackage{xcolor}
+
+%% ---- Podpisy rysunków i tabel: „Rys. 1.1.” / „Tabela 1.1.” ----
+\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
+\captionsetup[figure]{name=Rys.}
+\captionsetup[table]{name=Tabela}
+
+%% ---- Nagłówki rozdziałów ----
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries}
+  {\thechapter.}{0.6em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}[hang]
+  {\normalfont\normalsize\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}[hang]
+  {\normalfont\normalsize\bfseries\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+%% ---- Spis treści: kropka po numerze, kropki prowadzące ----
+\usepackage{tocloft}
+\renewcommand{\cftchapaftersnum}{.}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttoctitlefont}{\normalfont\fontsize{12}{15}\selectfont\bfseries\MakeUppercase}
+\renewcommand{\cftloftitlefont}{\cfttoctitlefont}
+\renewcommand{\cftlottitlefont}{\cfttoctitlefont}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftfignumwidth}{3em}
+\setlength{\cfttabnumwidth}{3em}
+
+%% ---- Kod źródłowy (listings) — z obsługą polskich znaków ----
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Listing}
+\renewcommand{\lstlistlistingname}{Wykaz listingów}
+\lstset{
+  basicstyle=\ttfamily\small,
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+  frame=single, breaklines=true, showstringspaces=false,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!45!black}\itshape,
+  stringstyle=\color{red!60!black},
+  captionpos=b,
+  literate={ą}{{\k{a}}}1 {ć}{{\'c}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1
+           {ń}{{\'n}}1 {ó}{{\'o}}1 {ś}{{\'s}}1 {ź}{{\'z}}1 {ż}{{\.z}}1
+           {Ą}{{\k{A}}}1 {Ć}{{\'C}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1
+           {Ń}{{\'N}}1 {Ó}{{\'O}}1 {Ś}{{\'S}}1 {Ź}{{\'Z}}1 {Ż}{{\.Z}}1
+}
+
+%% ---- Wstawianie gotowych PDF (strona tytułowa z MojaPG) ----
+\usepackage{pdfpages}
+
+%% ---- Hiperłącza (zawsze na końcu pakietów) ----
+\usepackage[hidelinks, unicode]{hyperref}
+\urlstyle{same}
+
+%% ============================================================
+%% 2. DANE PRACY
+%% ============================================================
+\newcommand{\tytulPL}{Model uczenia głębokiego do klasyfikacji stadium jaskry na podstawie analizy obrazów dna oka}
+\newcommand{\tytulENG}{Deep learning model for glaucoma stage classification based on fundus image analysis}
+\newcommand{\opiekun}{prof. dr hab. inż. Andrzej Czyżewski}
+\newcommand{\kierunek}{Informatyka}
+\newcommand{\profil}{}
+\newcommand{\rok}{2026}
+
+\newcommand{\daneStudenta}[2]{%
+  \noindent\begin{tabular}{@{}l l@{}}
+    Imię i nazwisko studenta: & #1 \\
+    Nr albumu:                & #2 \\
+    Poziom kształcenia:       & studia pierwszego stopnia \\
+    Forma studiów:            & stacjonarne \\
+    Kierunek studiów:         & \kierunek \\
+    Profil:                   & \profil \\
+  \end{tabular}\par\vspace{0.5cm}}
+
+%% Rozdział nienumerowany, ale widoczny w spisie treści
+\newcommand{\rozdzialbeznumeru}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+
+%% ============================================================
+\begin{document}
+%% ============================================================
+
+%% ------------------------------------------------------------
+%% STRONA TYTUŁOWA
+%% Jeśli w projekcie są pliki strona_tytulowa.pdf i oswiadczenie.pdf
+%% (wygenerowane w MojaPG), zostaną użyte zamiast strony zastępczej.
+%% ------------------------------------------------------------
+\IfFileExists{strona_tytulowa.pdf}{%
+  \includepdf{strona_tytulowa.pdf}%
+}{%
+  \begin{titlepage}
+    \linespread{1.15}\selectfont
+    \begin{center}
+      {\large\bfseries Politechnika Gdańska}\\[2pt]
+      Wydział Elektroniki, Telekomunikacji i Informatyki
+    \end{center}
+    \vspace{1cm}
+    \daneStudenta{Amila Amarasekara}{198039}
+    \daneStudenta{Mateusz Dobry}{198122}
+    \daneStudenta{Antoni Naczke}{197887}
+    \vfill
+    \begin{center}
+      {\Large\bfseries PROJEKT DYPLOMOWY INŻYNIERSKI}
+    \end{center}
+    \vspace{1cm}
+    \noindent\textbf{Tytuł projektu w języku polskim:}\\ \tytulPL\par\vspace{0.6cm}
+    \noindent\textbf{Tytuł projektu w języku angielskim:}\\ \tytulENG\par
+    \vfill
+    \noindent\textbf{Opiekun pracy:} \opiekun
+    \vspace{2cm}
+    \begin{center}Gdańsk, \rok\end{center}
+  \end{titlepage}
+}
+
+\IfFileExists{oswiadczenie.pdf}{\includepdf{oswiadczenie.pdf}}{}
+
+%% ============================================================
+%% STRESZCZENIE
+%% ============================================================
+\rozdzialbeznumeru{Streszczenie}
+
+Przedmiotem niniejszej pracy inżynierskiej jest opracowanie, wytrenowanie oraz implementacja systemu wykorzystującego głębokie sieci neuronowe do rozpoznawania stadium zaawansowania jaskry na podstawie zdjęć dna oka. Narzędzie ma wspomagać wstępne badania przesiewowe i~pomagać w~określeniu pilności skierowania pacjenta na specjalistyczną diagnostykę kliniczną. W~celu realizacji tego założenia zgromadzono i~ujednolicono zbiór danych obrazowych oraz przeprowadzono proces uczenia konwolucyjnych sieci neuronowych z~wykorzystaniem uczenia transferowego i~augmentacji danych.
+
+Opracowane rozwiązanie ma postać wieloetapowego potoku przetwarzania, w~którym współpracuje pięć modeli: detektor obszaru tarczy nerwu wzrokowego, model segmentacji naczyń krwionośnych, model segmentacji tarczy i~kielicha nerwu wzrokowego, klasyfikator przesiewowy rozróżniający oczy zdrowe i~dotknięte jaskrą oraz klasyfikator określający stadium choroby (wczesne lub zaawansowane). Wyniki segmentacji pozwalają wyznaczyć pionowy współczynnik stosunku kielicha do tarczy (vCDR) i~są przekazywane do klasyfikatorów jako dodatkowe kanały wejściowe obok barwnego obrazu siatkówki. W~ramach badań zweryfikowano zdolność algorytmów do ekstrakcji cech strukturalnych z~dwuwymiarowych fotografii siatkówki i~przypisywania ich do odpowiednich stadiów choroby -- zadania, które w~tradycyjnej diagnostyce najczęściej wymaga trójwymiarowej analizy OCT.
+
+Działanie modeli udostępniono w~postaci aplikacji webowej. Użytkownik przesyła w~niej zdjęcie dna oka za pośrednictwem przeglądarki internetowej, a~analiza wykonywana jest na serwerze wyposażonym w~procesor graficzny. Po kilku sekundach aplikacja prezentuje przejrzysty raport zawierający predykcję stadium choroby wraz z~prawdopodobieństwami, wartość vCDR, wizualizacje segmentacji oraz wizualne uzasadnienie decyzji w~postaci map aktywacji Grad-CAM. Osiągnięte wyniki potwierdzają, że połączenie powszechnie dostępnego obrazowania z~nowoczesnymi narzędziami sztucznej inteligencji stanowi obiecujące rozwiązanie dla telemedycyny, mogące przyspieszyć proces diagnostyczny i~zwiększyć skuteczność masowej profilaktyki.
+
+\bigskip
+\noindent\textbf{Słowa kluczowe:} jaskra, uczenie głębokie, konwolucyjne sieci neuronowe, uczenie transferowe, segmentacja obrazów, Grad-CAM, analiza zdjęć dna oka, klasyfikacja obrazów medycznych
+
+\medskip
+\noindent\textbf{Dziedzina nauki i techniki, zgodnie z wymogami OECD:} 1.2 Nauki o komputerach i informatyka
+
+%% ============================================================
+%% ABSTRACT
+%% ============================================================
+\rozdzialbeznumeru{Abstract}
+\begin{otherlanguage}{english}
+The subject of this engineering thesis is the development, training, and implementation of a system that uses deep neural networks to recognize the severity stage of glaucoma based on retinal fundus images. The tool is intended to support preliminary screening examinations and to help determine the urgency of referring a patient for specialized clinical diagnostics. To achieve this goal, an image dataset was collected and unified, and convolutional neural networks were trained using transfer learning and data augmentation.
+
+The developed solution is a multi-stage processing pipeline in which five models cooperate: a detector of the optic disc region, a retinal vessel segmentation model, an optic disc and optic cup segmentation model, a screening classifier that distinguishes healthy eyes from eyes affected by glaucoma, and a classifier that determines the disease stage (early or advanced). The segmentation results are used to calculate the vertical cup-to-disc ratio (vCDR) and are passed to the classifiers as additional input channels alongside the colour fundus image. The research verified the ability of the algorithms to extract structural features from two-dimensional retinal photographs and assign them to the appropriate disease stages, a task that in traditional diagnostics typically requires three-dimensional OCT analysis.
+
+The models were made available as a web application. The user uploads a fundus image through a web browser, and the analysis is performed on a server equipped with a graphics processing unit. Within a few seconds, the application presents a clear report containing the predicted disease stage with its probabilities, the vCDR value, visualizations of the segmentations, and a visual justification of the decision in the form of Grad-CAM activation maps. The achieved results confirm that combining widely accessible imaging with modern artificial intelligence tools is a promising solution for telemedicine, capable of accelerating the diagnostic process and increasing the effectiveness of mass preventive screening.
+
+\bigskip
+\noindent\textbf{Keywords:} glaucoma, deep learning, convolutional neural networks, transfer learning, image segmentation, Grad-CAM, fundus image analysis, medical image classification
+
+\medskip
+\noindent\textbf{Field of science and technology in accordance with OECD requirements:} 1.2 Computer and information sciences
+\end{otherlanguage}
+
+%% ============================================================
+%% SPIS TREŚCI
+%% ============================================================
+\tableofcontents
+
+%% ============================================================
+%% WYKAZ WAŻNIEJSZYCH OZNACZEŃ I SKRÓTÓW
+%% ============================================================
+\rozdzialbeznumeru{Wykaz ważniejszych oznaczeń i skrótów}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+AI       &--& \emph{Artificial Intelligence} -- sztuczna inteligencja \\
+AUC      &--& \emph{Area Under the Curve} -- pole pod krzywą ROC \\
+CDR      &--& \emph{Cup-to-Disc Ratio} -- stosunek wielkości kielicha do wielkości tarczy nerwu wzrokowego \\
+CNN      &--& \emph{Convolutional Neural Network} -- konwolucyjna (splotowa) sieć neuronowa \\
+DL       &--& \emph{Deep Learning} -- uczenie głębokie \\
+FN, FP   &--& \emph{False Negative, False Positive} -- wyniki fałszywie negatywne i fałszywie pozytywne \\
+GPU      &--& \emph{Graphics Processing Unit} -- procesor graficzny \\
+Grad-CAM &--& \emph{Gradient-weighted Class Activation Mapping} -- metoda wizualizacji obszarów obrazu istotnych dla decyzji sieci \\
+IoU      &--& \emph{Intersection over Union} -- stosunek części wspólnej do sumy dwóch obszarów \\
+mAP      &--& \emph{mean Average Precision} -- średnia precyzja uśredniona po klasach, miara jakości detekcji \\
+ML       &--& \emph{Machine Learning} -- uczenie maszynowe \\
+OCT      &--& \emph{Optical Coherence Tomography} -- optyczna tomografia koherencyjna \\
+RNFL     &--& \emph{Retinal Nerve Fiber Layer} -- warstwa włókien nerwowych siatkówki \\
+ROC      &--& \emph{Receiver Operating Characteristic} -- krzywa charakterystyki odbiornika \\
+ROI      &--& \emph{Region of Interest} -- obszar zainteresowania \\
+TN, TP   &--& \emph{True Negative, True Positive} -- wyniki prawdziwie negatywne i prawdziwie pozytywne \\
+vCDR     &--& \emph{vertical Cup-to-Disc Ratio} -- stosunek pionowego wymiaru kielicha do pionowego wymiaru tarczy nerwu wzrokowego \\
+WHO      &--& \emph{World Health Organization} -- Światowa Organizacja Zdrowia \\
+YOLO     &--& \emph{You Only Look Once} -- rodzina jednoetapowych modeli detekcji obiektów \\
+\end{tabularx}
+
+%% ============================================================
+%% ROZDZIAŁ 1 — WSTĘP
+%% ============================================================
+\chapter{Wstęp}\label{chapter:wstep}
+
+Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~-- po zaćmie -- drugą najczęstszą przyczyną ślepoty. Szacuje się, że w~2020~roku chorowało na nią około 76~milionów osób, a~ze względu na starzenie się społeczeństw liczba ta może wzrosnąć do około 112~milionów w~2040~roku. Znaczna część chorych nie jest świadoma swojej choroby: według metaanalizy badań populacyjnych w~każdym regionie świata ponad połowa przypadków jaskry pozostaje niewykryta. Wynika to z~faktu, że jaskra w~początkowych etapach rozwija się bezobjawowo, stopniowo zawężając pole widzenia, aż do całkowitej utraty wzroku. Dlatego kluczowe jest jak najszybsze wykrycie choroby oraz określenie stopnia jej zaawansowania, które pozwala dobrać odpowiednie metody hamowania jej postępu.
+
+Najczęściej stosowanymi metodami diagnostycznymi są optyczna tomografia koherencyjna (OCT) oraz fotografia dna oka. Pełna diagnostyka wymaga jednak dostępu do drogiej, specjalistycznej aparatury, co znacząco utrudnia prowadzenie masowych badań przesiewowych. Z~drugiej strony dwuwymiarowe zdjęcia dna oka, wykonywane za pomocą funduskamery, są powszechnie dostępne i~stosunkowo tanie do pozyskania. Ocena stopnia zaawansowania choroby wyłącznie na ich podstawie stanowi jednak dla specjalistów duże wyzwanie ze względu na brak informacji o~trójwymiarowej strukturze tarczy nerwu wzrokowego.
+
+Z~powodu tych ograniczeń w~ostatnich latach obserwuje się dynamiczny rozwój systemów wspomagania decyzji klinicznych opartych na sztucznej inteligencji, w~szczególności na głębokich sieciach neuronowych analizujących fotografie dna oka. Większość z~tych modeli skupia się na binarnej klasyfikacji pacjenta (chory lub zdrowy), zdecydowanie mniej jest natomiast rozwiązań dla problemu stopniowania zaawansowania jaskry. Istotnym ograniczeniem wielu takich systemów jest również brak wyjaśnienia podejmowanych decyzji, co utrudnia lekarzom zaufanie do ich wyników.
+
+Nawet skuteczny model pozostaje mało użyteczny, jeśli korzystanie z~niego wymaga znajomości języków programowania i~środowisk obliczeniowych. Dlatego oprócz opracowania samych modeli w~ramach pracy przygotowano aplikację webową, która udostępnia ich działanie w~przeglądarce internetowej bez instalowania dodatkowego oprogramowania. Aplikacja prezentuje wynik analizy w~formie raportu zrozumiałego również dla osób nieznających szczegółów technicznych rozwiązania: oprócz przewidywanego stadium choroby pokazuje wyznaczone miary i~wizualizacje, które pozwalają ocenić, na jakiej podstawie model podjął decyzję.
+
+\section{Cel i zakres pracy}\label{section:cel}
+
+Celem pracy jest opracowanie i~implementacja modelu opartego na głębokich sieciach neuronowych, który klasyfikuje stadium jaskry na podstawie analizy obrazów dna oka, z~wykorzystaniem uczenia transferowego i~technik augmentacji danych, w~celu zwiększenia dostępności narzędzi diagnostycznych w~warunkach ograniczonych zasobów obliczeniowych. Opracowany system ma ułatwić przeprowadzanie masowych badań przesiewowych. Celem praktycznym jest również stworzenie aplikacji webowej, która zapewni łatwy dostęp do funkcjonalności modeli oraz umożliwi przejrzystą interpretację ich wyników.
+
+Zakres pracy obejmuje:
+\begin{itemize}
+  \item analizę istniejących architektur konwolucyjnych sieci neuronowych stosowanych w~diagnostyce okulistycznej oraz wybór modeli bazowych do uczenia transferowego,
+  \item zebranie i~wstępne przetworzenie zbiorów danych obrazowych, w~tym normalizację, augmentację i~podział na zbiory uczący, walidacyjny i~testowy,
+  \item implementację i~wytrenowanie modeli tworzących potok diagnostyczny: detekcji obszaru tarczy nerwu wzrokowego, segmentacji naczyń krwionośnych, segmentacji tarczy i~kielicha nerwu wzrokowego wraz z~wyznaczaniem współczynnika vCDR oraz dwuetapowej klasyfikacji, w~której najpierw rozróżniane jest oko zdrowe i~oko dotknięte jaskrą, a~następnie określane jest stadium choroby (wczesne lub zaawansowane),
+  \item ocenę jakości detekcji, segmentacji i~klasyfikacji za pomocą odpowiednich metryk oraz analizę błędów klasyfikacji z~wykorzystaniem map aktywacji Grad-CAM,
+  \item integrację modeli z~aplikacją webową, która umożliwia przesłanie zdjęcia dna oka i~wyświetlenie predykcji stadium jaskry wraz z~jej uzasadnieniem.
+\end{itemize}
+
+Praca nie obejmuje walidacji klinicznej opracowanego rozwiązania ani analizy danych OCT. Opracowane narzędzie ma charakter badawczy i~nie jest wyrobem medycznym, a~jego wyniki nie mogą zastępować diagnozy postawionej przez lekarza.
+
+\section{Organizacja pracy}\label{section:organizacja}
+
+%% ============================================================
+%% ROZDZIAŁ 2 — PODSTAWY TEORETYCZNE
+%% ============================================================
+\chapter{Podstawy teoretyczne}\label{chapter:teoria}
+
+\section{Jaskra jako problem medyczny}\label{section:jaskra}
+
+Jaskra (łac. \emph{glaucoma}) jest przewlekłą, postępującą neuropatią nerwu wzrokowego. Jej istotą jest powolne obumieranie komórek zwojowych siatkówki oraz zanik ich aksonów, co prowadzi do charakterystycznych zmian w~wyglądzie tarczy nerwu wzrokowego oraz warstwy włókien nerwowych siatkówki. Jaskra nie stanowi pojedynczej jednostki chorobowej, lecz grupę schorzeń, wśród których najczęstsze są jaskra pierwotna otwartego kąta oraz jaskra zamkniętego kąta. Głównym modyfikowalnym czynnikiem ryzyka jest podwyższone ciśnienie wewnątrzgałkowe, choć choroba może rozwijać się także przy ciśnieniu mieszczącym się w~normie. Leczenie polega na obniżaniu ciśnienia wewnątrzgałkowego, które pozwala spowolnić lub zahamować postęp choroby, lecz nie odwraca powstałych już uszkodzeń.
+
+Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~-- po zaćmie -- drugą najczęstszą przyczyną ślepoty. Szacuje się, że w~2020~roku na jaskrę chorowało około 76~milionów osób na całym świecie, a~ze względu na globalne zjawisko starzenia się społeczeństw prognozuje się, że liczba ta wzrośnie do około 112~milionów w~2040~roku.
+
+Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą jest jej bezobjawowy rozwój we wczesnych etapach. Z~tego powodu choroba ta nazywana jest \enquote{cichym złodziejem wzroku}. Ubytki w~polu widzenia pojawiają się najpierw na jego obwodzie i~na tym etapie są kompensowane przez korę wzrokową mózgu oraz drugie, zdrowe oko. Powoduje to opóźnioną reakcję pacjenta, który zgłasza się do lekarza dopiero wtedy, gdy uszkodzenia obejmują centralną część pola widzenia i~są już nieodwracalne. Według metaanalizy badań populacyjnych w~każdym regionie świata ponad połowa przypadków jaskry nie została wcześniej rozpoznana, a~w~Afryce odsetek ten sięga około 94\%. Z~tych powodów szczególnie ważne są tanie i~łatwo dostępne metody badań przesiewowych, które pozwalają wykryć chorobę, zanim doprowadzi do znacznej utraty wzroku.
+
+\subsection{Diagnostyka jaskry na podstawie obrazów dna oka}\label{subsection:diagnostyka}
+
+\subsection{Stadia zaawansowania jaskry}\label{subsection:stadia}
+
+\section{Uczenie głębokie w analizie obrazów medycznych}\label{section:dl}
+
+\subsection{Konwolucyjne sieci neuronowe}
+
+\subsection{Uczenie transferowe i dostrajanie}
+
+\subsection{Architektury klasyfikacyjne}
+
+\subsection{Architektury segmentacji semantycznej}
+
+\subsection{Detekcja obiektów}
+
+\subsection{Wyjaśnialność modeli i metoda Grad-CAM}
+
+\section{Metryki oceny modeli}\label{section:metryki}
+
+\subsection{Metryki klasyfikacji}
+
+\subsection{Krzywa ROC i pole pod krzywą}
+
+\subsection{Metryki segmentacji}
+
+\subsection{Metryki detekcji}
+
+\section{Przegląd istniejących rozwiązań}\label{section:istniejace}
+
+%% ============================================================
+%% ROZDZIAŁ 3 — DANE
+%% ============================================================
+\chapter{Dane}\label{chapter:dane}
+
+\section{Charakterystyka wykorzystanych zbiorów danych}\label{section:zbiory}
+
+\section{Etykietowanie stadiów jaskry}\label{section:etykiety}
+
+\section{Preprocessing i normalizacja danych}\label{section:preprocessing}
+
+\section{Augmentacja danych}\label{section:augmentacja}
+
+\section{Podział danych}\label{section:podzial}
+
+%% ============================================================
+%% ROZDZIAŁ 4 — PROJEKT POTOKU DIAGNOSTYCZNEGO
+%% ============================================================
+\chapter{Projekt potoku diagnostycznego}\label{chapter:projekt}
+
+\section{Założenia projektowe}\label{section:zalozenia}
+
+\section{Architektura potoku przetwarzania}\label{section:architektura}
+
+\section{Wielokanałowa reprezentacja wejścia klasyfikatorów}\label{section:wejscie}
+
+\section{Narzędzia i środowisko obliczeniowe}\label{section:narzedzia}
+
+%% ============================================================
+%% ROZDZIAŁ 5 — IMPLEMENTACJA I UCZENIE MODELI
+%% ============================================================
+\chapter{Implementacja i uczenie modeli}\label{chapter:modele}
+
+\section{Detekcja obszaru tarczy nerwu wzrokowego}\label{section:detekcja}
+
+\section{Segmentacja naczyń krwionośnych}\label{section:naczynia}
+
+\section{Segmentacja tarczy i kielicha nerwu wzrokowego}\label{section:tarcza}
+
+\subsection{Wyznaczanie współczynnika vCDR}
+
+\section{Klasyfikacja przesiewowa}\label{section:screening}
+
+\section{Klasyfikacja stadium zaawansowania jaskry}\label{section:grading}
+
+\section{Proces uczenia klasyfikatorów}\label{section:uczenie}
+
+\subsection{Porównanie architektur bazowych}
+
+\subsection{Dobór hiperparametrów}
+
+\subsection{Równoważenie klas}
+
+\subsection{Redukcja przeuczenia}
+
+\section{Implementacja mechanizmu Grad-CAM}\label{section:gradcam_impl}
+
+%% ============================================================
+%% ROZDZIAŁ 6 — WYNIKI I OCENA MODELI
+%% ============================================================
+\chapter{Wyniki i ocena modeli}\label{chapter:wyniki}
+
+\section{Ocena detekcji obszaru tarczy nerwu wzrokowego}\label{section:wyniki_detekcja}
+
+\section{Ocena segmentacji naczyń krwionośnych}\label{section:wyniki_naczynia}
+
+\section{Ocena segmentacji tarczy i kielicha oraz wyznaczania vCDR}\label{section:wyniki_tarcza}
+
+\section{Wyniki klasyfikacji przesiewowej}\label{section:wyniki_screening}
+
+\section{Wyniki klasyfikacji stadium zaawansowania jaskry}\label{section:wyniki_grading}
+
+\section{Ocena całego potoku diagnostycznego}\label{section:wyniki_potok}
+
+\section{Analiza błędów klasyfikacji}\label{section:bledy}
+
+\section{Analiza i interpretacja map aktywacji Grad-CAM}\label{section:gradcam_wyniki}
+
+%% ============================================================
+%% ROZDZIAŁ 7 — APLIKACJA WEBOWA
+%% ============================================================
+\chapter{Aplikacja webowa}\label{chapter:aplikacja}
+
+\section{Wymagania funkcjonalne i pozafunkcjonalne}\label{section:wymagania}
+
+\section{Architektura i wykorzystane technologie}\label{section:technologie}
+
+\section{Interfejs użytkownika}\label{section:interfejs}
+
+\section{Wdrożenie}\label{section:wdrozenie}
+
+%% ============================================================
+%% ROZDZIAŁ 8 — PODSUMOWANIE
+%% ============================================================
+\chapter{Podsumowanie}\label{chapter:podsumowanie}
+
+\section{Ocena realizacji celów pracy}
+
+\section{Ograniczenia rozwiązania}
+
+\section{Kierunki dalszego rozwoju}
+
+%% ============================================================
+%% WYKAZY
+%% ============================================================
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Wykaz rysunków}
+\listoffigures
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Wykaz tabel}
+\listoftables
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Wykaz listingów}
+\lstlistoflistings
+
+%% ============================================================
+%% DODATKI — numerowane literami: „Dodatek A: ...”
+%% ============================================================
+\appendix
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries}
+  {Dodatek \thechapter:}{0.6em}{\MakeUppercase}
+
+\chapter{Instrukcja użytkownika aplikacji}\label{appendix:instrukcja}
+
+\end{document}
