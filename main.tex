@@ -221,20 +221,29 @@ The models were made available as a web application. The user uploads a fundus i
 \noindent
 \begin{tabularx}{\textwidth}{@{}l c X@{}}
 AI       &--& \emph{Artificial Intelligence} -- sztuczna inteligencja \\
+AP       &--& \emph{Average Precision} -- średnia precyzja, pole pod krzywą precyzji i czułości \\
 AUC      &--& \emph{Area Under the Curve} -- pole pod krzywą ROC \\
 CDR      &--& \emph{Cup-to-Disc Ratio} -- stosunek wielkości kielicha do wielkości tarczy nerwu wzrokowego \\
+CIoU     &--& \emph{Complete Intersection over Union} -- miara dopasowania ramek uwzględniająca odległość środków i proporcje \\
+CLAHE    &--& \emph{Contrast Limited Adaptive Histogram Equalization} -- adaptacyjne wyrównanie histogramu z ograniczeniem kontrastu \\
 CNN      &--& \emph{Convolutional Neural Network} -- konwolucyjna (splotowa) sieć neuronowa \\
+DFL      &--& \emph{Distribution Focal Loss} -- ogniskowa strata rozkładu stosowana w regresji ramek \\
 DL       &--& \emph{Deep Learning} -- uczenie głębokie \\
 FN, FP   &--& \emph{False Negative, False Positive} -- wyniki fałszywie negatywne i fałszywie pozytywne \\
+FPN      &--& \emph{Feature Pyramid Network} -- piramida cech \\
 GPU      &--& \emph{Graphics Processing Unit} -- procesor graficzny \\
 Grad-CAM &--& \emph{Gradient-weighted Class Activation Mapping} -- metoda wizualizacji obszarów obrazu istotnych dla decyzji sieci \\
 IoU      &--& \emph{Intersection over Union} -- stosunek części wspólnej do sumy dwóch obszarów \\
 mAP      &--& \emph{mean Average Precision} -- średnia precyzja uśredniona po klasach, miara jakości detekcji \\
 ML       &--& \emph{Machine Learning} -- uczenie maszynowe \\
+NMS      &--& \emph{Non-Maximum Suppression} -- tłumienie niemaksymalne \\
 OCT      &--& \emph{Optical Coherence Tomography} -- optyczna tomografia koherencyjna \\
+PAN      &--& \emph{Path Aggregation Network} -- sieć agregacji ścieżek \\
 RNFL     &--& \emph{Retinal Nerve Fiber Layer} -- warstwa włókien nerwowych siatkówki \\
 ROC      &--& \emph{Receiver Operating Characteristic} -- krzywa charakterystyki odbiornika \\
 ROI      &--& \emph{Region of Interest} -- obszar zainteresowania \\
+SPPF     &--& \emph{Spatial Pyramid Pooling -- Fast} -- szybka wersja przestrzennego łączenia piramidalnego \\
+TAL      &--& \emph{Task-Aligned Assigner} -- mechanizm przypisania predykcji dopasowany do zadania \\
 TN, TP   &--& \emph{True Negative, True Positive} -- wyniki prawdziwie negatywne i prawdziwie pozytywne \\
 vCDR     &--& \emph{vertical Cup-to-Disc Ratio} -- stosunek pionowego wymiaru kielicha do pionowego wymiaru tarczy nerwu wzrokowego \\
 WHO      &--& \emph{World Health Organization} -- Światowa Organizacja Zdrowia \\
@@ -298,7 +307,39 @@ Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą je
 
 \subsection{Architektury segmentacji semantycznej}
 
-\subsection{Detekcja obiektów}
+\subsection{Detekcja obiektów}\label{subsection:detekcja_teoria}
+
+Detekcja obiektów (ang. \emph{object detection}) jest zadaniem wizji komputerowej, które łączy lokalizację i~klasyfikację. Dla obrazu wejściowego model ma wskazać wszystkie wystąpienia obiektów z~określonego zbioru klas, a~dla każdego z~nich zwrócić ramkę ograniczającą (ang. \emph{bounding box}), etykietę klasy oraz współczynnik pewności (ang. \emph{confidence score}). Ramka ograniczająca jest najczęściej prostokątem o~bokach równoległych do krawędzi obrazu, opisanym współrzędnymi dwóch przeciwległych narożników $(x_1, y_1, x_2, y_2)$ albo współrzędnymi środka wraz z~szerokością i~wysokością $(x_c, y_c, w, h)$. W~odróżnieniu od segmentacji semantycznej detektor nie przypisuje klasy poszczególnym pikselom, lecz jedynie wskazuje prostokątny obszar, w~którym znajduje się obiekt. Dzięki temu zadanie jest prostsze obliczeniowo, a~jego wynik dobrze nadaje się do kadrowania obrazu przed dalszą, dokładniejszą analizą.
+
+Metody detekcji opartej na głębokich sieciach neuronowych dzieli się zwykle na dwie grupy. Detektory dwuetapowe, takie jak R-CNN~\cite{girshick2014rcnn} i~Faster R-CNN~\cite{ren2015fasterrcnn}, w~pierwszym kroku generują zbiór regionów kandydujących, a~w~drugim klasyfikują je i~korygują położenie ramek. Detektory jednoetapowe wykonują oba kroki jednocześnie, w~pojedynczym przebiegu sieci przez obraz. Najbardziej rozpowszechnioną rodziną detektorów jednoetapowych jest YOLO (ang. \emph{You Only Look Once}), zaproponowana przez Redmona i~współpracowników~\cite{redmon2016yolo}. Jej podstawowym założeniem jest potraktowanie detekcji jako jednego problemu regresji: sieć konwolucyjna przetwarza cały obraz naraz i~bezpośrednio przewiduje położenie ramek oraz prawdopodobieństwa klas dla gęstej siatki pozycji na mapach cech. Takie podejście zapewnia krótki czas inferencji i~pozwala modelowi korzystać z~kontekstu całego obrazu.
+
+\subsubsection*{Architektura YOLO11}
+
+W~niniejszej pracy wykorzystano model YOLO11, udostępniony w~2024~roku przez firmę Ultralytics w~ramach biblioteki o~tej samej nazwie~\cite{ultralytics2024yolo11, khanam2024yolo11}. Model jest dostępny w~pięciu wariantach rozmiaru, oznaczanych literami n, s, m, l oraz x, które różnią się szerokością (liczbą kanałów) i~głębokością (liczbą powtórzeń bloków) sieci przy zachowaniu tej samej struktury. Architektura YOLO11 składa się z~trzech głównych części: szkieletu (ang. \emph{backbone}), szyi (ang. \emph{neck}) i~głowicy detekcyjnej (ang. \emph{head}).
+
+Szkielet odpowiada za ekstrakcję cech z~obrazu wejściowego. Tworzą go warstwy splotowe o~kroku 2, które stopniowo zmniejszają rozdzielczość przestrzenną map cech, przeplatane blokami C3k2. Blok C3k2 jest odmianą bloku CSP (ang. \emph{Cross Stage Partial})~\cite{wang2020cspnet}: mapa cech dzielona jest na dwie części, z~których tylko jedna przechodzi przez sekwencję modułów splotowych, a~następnie obie części są łączone. Ogranicza to liczbę obliczeń i~parametrów przy zachowaniu bogatej reprezentacji cech. Na końcu szkieletu znajduje się moduł SPPF (ang. \emph{Spatial Pyramid Pooling -- Fast}), który za pomocą kilku kolejnych operacji łączenia maksymalnego (ang. \emph{max pooling}) agreguje informację z~obszarów o~różnej wielkości~\cite{he2015spp}, oraz moduł C2PSA (ang. \emph{Cross Stage Partial with Position-Sensitive Attention}), wprowadzający do sieci mechanizm uwagi przestrzennej. Pozwala on modelowi skupić się na najistotniejszych fragmentach map cech~\cite{khanam2024yolo11}.
+
+Szyja łączy mapy cech pochodzące z~różnych poziomów szkieletu. Wykorzystuje w~tym celu połączenie piramidy cech FPN (ang. \emph{Feature Pyramid Network})~\cite{lin2017fpn}, w~której informacja semantyczna z~głębokich warstw przekazywana jest w~dół do map o~większej rozdzielczości, ze ścieżką agregacji PAN (ang. \emph{Path Aggregation Network})~\cite{liu2018panet}, przekazującą precyzyjną informację o~położeniu w~przeciwnym kierunku. W~efekcie powstają trzy mapy cech o~krokach 8, 16 i~32 pikseli względem obrazu wejściowego, przeznaczone odpowiednio do wykrywania obiektów małych, średnich i~dużych. Dla obrazu o~rozdzielczości $512 \times 512$ pikseli mapy te mają wymiary $64 \times 64$, $32 \times 32$ oraz $16 \times 16$, co daje łącznie 5376 pozycji, w~których model formułuje predykcje.
+
+Głowica detekcyjna jest rozdzielona (ang. \emph{decoupled head}), tzn. zawiera osobne gałęzie do regresji położenia ramki i~do klasyfikacji. Model nie korzysta z~predefiniowanych ramek kotwiczących (ang. \emph{anchor-free}). Dla każdej pozycji na mapie cech gałąź regresji przewiduje odległości od tego punktu do czterech krawędzi ramki, przy czym każda z~odległości jest modelowana jako rozkład prawdopodobieństwa na dyskretnym zbiorze wartości. Gałąź klasyfikacji zwraca natomiast niezależne prawdopodobieństwa przynależności do każdej z~klas. Podczas uczenia pozycje odpowiedzialne za wykrycie danego obiektu wybierane są przez mechanizm przypisania dopasowanego do zadania TAL (ang. \emph{Task-Aligned Assigner})~\cite{feng2021tood}, który uwzględnia jednocześnie jakość klasyfikacji i~stopień pokrycia przewidywanej ramki z~ramką referencyjną.
+
+\subsubsection*{Funkcja straty}
+
+Funkcja straty modelu YOLO11 jest ważoną sumą trzech składników:
+\begin{equation}
+  L = \lambda_{box} \, L_{box} + \lambda_{cls} \, L_{cls} + \lambda_{dfl} \, L_{dfl},
+  \label{eq:yolo_loss}
+\end{equation}
+gdzie $L_{box}$ jest stratą lokalizacji opartą na mierze CIoU (ang. \emph{Complete Intersection over Union})~\cite{zheng2020diou}, $L_{cls}$ -- binarną entropią krzyżową dla predykcji klas, a~$L_{dfl}$ -- ogniskową stratą rozkładu DFL (ang. \emph{Distribution Focal Loss})~\cite{li2020gfl}. Miara CIoU rozszerza klasyczny współczynnik IoU (opisany w~podrozdziale~\ref{subsection:metryki_detekcji}) o~karę za odległość między środkami ramek oraz za różnicę ich proporcji:
+\begin{equation}
+  \mathrm{CIoU} = \mathrm{IoU} - \frac{\rho^2(\mathbf{b}, \mathbf{b}^{gt})}{c^2} - \alpha v,
+  \label{eq:ciou}
+\end{equation}
+gdzie $\rho(\mathbf{b}, \mathbf{b}^{gt})$ oznacza odległość euklidesową między środkami ramki przewidzianej i~referencyjnej, $c$ -- długość przekątnej najmniejszego prostokąta obejmującego obie ramki, $v$ -- miarę rozbieżności proporcji szerokości do wysokości obu ramek, a~$\alpha$ -- współczynnik wagowy zależny od $v$ i~IoU. Strata $L_{box} = 1 - \mathrm{CIoU}$ dostarcza użytecznego gradientu także wtedy, gdy ramki się nie pokrywają. Strata DFL uczy natomiast model koncentrować rozkład przewidywanej odległości do krawędzi wokół wartości rzeczywistej, co poprawia precyzję lokalizacji granic obiektu. Na wykresach uczenia generowanych przez bibliotekę Ultralytics składniki te oznaczane są odpowiednio jako \texttt{box\_loss}, \texttt{cls\_loss} oraz \texttt{dfl\_loss}.
+
+\subsubsection*{Przetwarzanie końcowe}
+
+Ponieważ model formułuje predykcje dla tysięcy pozycji jednocześnie, ten sam obiekt jest zwykle wskazywany przez wiele nakładających się ramek. Wynik końcowy otrzymuje się w~dwóch krokach. Najpierw odrzucane są ramki, których współczynnik pewności jest niższy od zadanego progu. Następnie stosowany jest algorytm tłumienia niemaksymalnego NMS (ang. \emph{Non-Maximum Suppression}): spośród ramek, których wzajemne IoU przekracza ustalony próg, zachowywana jest tylko ta o~najwyższym współczynniku pewności.
 
 \subsection{Wyjaśnialność modeli i metoda Grad-CAM}
 
@@ -310,7 +351,36 @@ Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą je
 
 \subsection{Metryki segmentacji}
 
-\subsection{Metryki detekcji}
+\subsection{Metryki detekcji}\label{subsection:metryki_detekcji}
+
+Ocena detektora wymaga rozstrzygnięcia, czy przewidziana ramka odpowiada obiektowi rzeczywistemu. Podstawową miarą zgodności dwóch ramek jest współczynnik IoU (ang. \emph{Intersection over Union}), definiowany jako stosunek pola części wspólnej ramki przewidzianej $B_p$ i~ramki referencyjnej $B_{gt}$ do pola ich sumy:
+\begin{equation}
+  \mathrm{IoU}(B_p, B_{gt}) = \frac{|B_p \cap B_{gt}|}{|B_p \cup B_{gt}|}.
+  \label{eq:iou}
+\end{equation}
+Współczynnik przyjmuje wartości z~przedziału $[0, 1]$: wartość 0 oznacza ramki rozłączne, a~wartość 1 -- ramki identyczne. Predykcję uznaje się za prawdziwie pozytywną (TP), jeżeli wskazuje właściwą klasę, a~jej IoU z~jeszcze nieprzypisaną ramką referencyjną jest nie mniejsze niż przyjęty próg $t$. Predykcje niespełniające tego warunku są wynikami fałszywie pozytywnymi (FP), a~obiekty rzeczywiste, którym nie przypisano żadnej predykcji -- wynikami fałszywie negatywnymi (FN). W~zadaniu detekcji nie definiuje się wyników prawdziwie negatywnych, ponieważ liczba obszarów obrazu niezawierających obiektu jest praktycznie nieograniczona.
+
+Na podstawie tych wielkości wyznacza się precyzję (ang. \emph{precision}) i~czułość (ang. \emph{recall}), a~także ich średnią harmoniczną, czyli miarę F1:
+\begin{equation}
+  P = \frac{TP}{TP + FP}, \qquad
+  R = \frac{TP}{TP + FN}, \qquad
+  F_1 = \frac{2 \cdot P \cdot R}{P + R}.
+  \label{eq:det_pr}
+\end{equation}
+Precyzja określa, jaka część zwróconych ramek rzeczywiście wskazuje obiekt, a~czułość -- jaka część obiektów została wykryta. Wartości obu miar zależą od progu pewności, powyżej którego predykcje są uwzględniane. Podwyższanie progu zwykle zwiększa precyzję kosztem czułości.
+
+Aby ocenić model niezależnie od wyboru progu pewności, wykorzystuje się krzywą precyzji i~czułości (ang. \emph{precision-recall curve}), otrzymywaną przez uporządkowanie predykcji według malejącej pewności i~wyznaczenie wartości $P$ i~$R$ dla kolejnych progów. Średnia precyzja AP (ang. \emph{Average Precision}) jest polem pod tą krzywą:
+\begin{equation}
+  AP = \int_{0}^{1} P(R) \, dR.
+  \label{eq:ap}
+\end{equation}
+W~praktyce całkę przybliża się sumą wartości interpolowanej precyzji w~ustalonych punktach osi czułości; biblioteka Ultralytics, podobnie jak protokół oceny zbioru COCO~\cite{lin2014coco}, stosuje w~tym celu 101 równomiernie rozmieszczonych punktów. Średnia precyzja uśredniona po wszystkich klasach nosi nazwę mAP (ang. \emph{mean Average Precision}). W~przypadku detektora jednoklasowego, takiego jak opisany w~niniejszej pracy, wartości mAP i~AP są sobie równe.
+
+Wartość mAP zależy od progu IoU, przy którym predykcja jest uznawana za poprawną. W~pracy stosowane są dwa warianty tej miary:
+\begin{itemize}
+  \item mAP@50 -- średnia precyzja przy progu $\mathrm{IoU} \geq 0{,}5$, wprowadzona w~konkursie PASCAL VOC~\cite{everingham2010pascal}; miara ta ocenia przede wszystkim, czy model poprawnie wskazuje położenie obiektu,
+  \item mAP@50-95 -- średnia z~wartości mAP wyznaczonych dla dziesięciu progów IoU od 0,50 do 0,95 z~krokiem 0,05, stosowana jako główna miara w~zbiorze COCO~\cite{lin2014coco}; ze względu na wysokie progi IoU w~znacznie większym stopniu nagradza precyzyjne dopasowanie granic ramki.
+\end{itemize}
 
 \section{Przegląd istniejących rozwiązań}\label{section:istniejace}
 
@@ -349,6 +419,201 @@ Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą je
 
 \section{Detekcja obszaru tarczy nerwu wzrokowego}\label{section:detekcja}
 
+Zdjęcia wykonywane funduskamerą obejmują znaczną część tylnego bieguna gałki ocznej, a~tarcza nerwu wzrokowego zajmuje na nich niewielki fragment -- zwykle mniej niż 2\% wszystkich pikseli. Tymczasem cechy istotne dla oceny jaskry, takie jak kształt i~wielkość kielicha, szerokość rąbka nerwowo-siatkówkowego czy przebieg naczyń na brzegu tarczy, są skupione właśnie w~tym obszarze. Przeskalowanie całego zdjęcia do rozdzielczości wymaganej przez model segmentacji lub klasyfikator spowodowałoby utratę większości tych szczegółów. Dlatego jednym z~pierwszych kroków potoku diagnostycznego jest automatyczne wskazanie na zdjęciu obszaru zainteresowania (ROI) obejmującego tarczę nerwu wzrokowego i~wycięcie go do dalszej analizy. Zadanie to zrealizowano za pomocą detektora obiektów YOLO11, którego zasadę działania opisano w~podrozdziale~\ref{subsection:detekcja_teoria}.
+
+\subsection{Wybór modelu}\label{subsection:yolo_model}
+
+Do detekcji obszaru tarczy nerwu wzrokowego wybrano wariant YOLO11s (ang. \emph{small}), liczący około 9,4~mln parametrów~\cite{ultralytics2024yolo11}. Zadanie jest stosunkowo proste z~punktu widzenia detekcji: na każdym zdjęciu znajduje się dokładnie jeden obiekt jednej klasy, o~charakterystycznym wyglądzie jasnej, owalnej struktury, z~której wychodzą naczynia krwionośne. Z~drugiej strony zbiór uczący jest niewielki, a~detektor musi działać szybko, ponieważ jest wywoływany dla każdego zdjęcia przesłanego do aplikacji. Wariant small stanowi kompromis między zdolnością reprezentacji cech a~kosztem obliczeniowym. Jest wyraźnie lżejszy od wariantów m, l i~x, a~jednocześnie ma większą pojemność niż najmniejszy wariant n.
+
+Model zainicjalizowano wagami wstępnie wytrenowanymi przez firmę Ultralytics na zbiorze COCO~\cite{lin2014coco} (plik \texttt{yolo11s.pt}), co jest formą uczenia transferowego. Wagi szkieletu i~szyi, które wydobywają ogólne cechy obrazu, takie jak krawędzie, tekstury czy kształty, przeniesiono bez zmian. Ostatnie warstwy głowicy klasyfikacyjnej zostały natomiast dostosowane do jednej klasy. W~trakcie uczenia aktualizowano wagi całej sieci.
+
+\subsection{Przygotowanie danych uczących}\label{subsection:yolo_dane}
+
+Do uczenia detektora wykorzystano zbiór G1020~\cite{bajwa2020g1020}, który jest publicznie dostępnym zbiorem kolorowych zdjęć dna oka przygotowanym na potrzeby komputerowego wspomagania wykrywania jaskry. W~wykorzystanej wersji zbioru każdemu pełnemu zdjęciu dna oka odpowiada jego wycinek obejmujący obszar tarczy nerwu wzrokowego. Do uczenia detektora potrzebne są jednak etykiety w~postaci ramek ograniczających zapisanych w~formacie YOLO. Dlatego położenie każdego wycinka na pełnym zdjęciu odtworzono automatycznie, za pomocą przygotowanego w~tym celu skryptu w~języku Python, korzystającego z~biblioteki OpenCV.
+
+\subsubsection*{Automatyczne wyznaczanie ramek ograniczających}
+
+Skrypt przetwarza pary obrazów: pełne zdjęcie dna oka (dane wejściowe detektora) oraz odpowiadający mu wycinek z~tarczą nerwu wzrokowego (wzorzec wskazujący oczekiwany wynik detekcji). Skrypt zakłada, że pełne zdjęcia mają rozdzielczość $512 \times 512$ pikseli, a~wycinki $640 \times 640$ pikseli. Ponieważ skala wycinka względem pełnego zdjęcia nie jest znana, jego położenie wyznaczane jest metodą wieloskalowego dopasowania wzorca (ang. \emph{template matching}). Przebieg algorytmu jest następujący:
+\begin{enumerate}
+  \item Oba obrazy są konwertowane do skali szarości i~poddawane adaptacyjnemu wyrównaniu histogramu z~ograniczeniem kontrastu CLAHE (ang. \emph{Contrast Limited Adaptive Histogram Equalization})~\cite{zuiderveld1994clahe} z~parametrami \texttt{clipLimit=2.0} i~\texttt{tileGridSize=(8,8)}. Ujednolica to kontrast obu obrazów i~uwypukla strukturę tarczy oraz naczyń.
+  \item Dla pełnego zdjęcia wyznaczana jest mapa krawędzi detektorem Canny'ego~\cite{canny1986edge} z~progami 30 i~120.
+  \item Wycinek jest kolejno skalowany do kwadratów o~boku od 40 do 320 pikseli z~krokiem 4 piksele. Dla każdego rozmiaru obliczana jest znormalizowana korelacja wzajemna (\texttt{TM\_CCOEFF\_NORMED}) między wzorcem a~pełnym zdjęciem, osobno dla obrazów w~skali szarości i~dla map krawędzi.
+  \item Dla każdego rozmiaru wyznaczana jest ocena dopasowania $s = 0{,}7 \cdot s_{gray} + 0{,}3 \cdot s_{edge}$, gdzie $s_{gray}$ i~$s_{edge}$ są maksymalnymi wartościami korelacji odpowiednio dla obrazów w~skali szarości i~map krawędzi. Jako położenie wzorca przyjmowane jest maksimum tej z~dwóch map korelacji, która osiągnęła wyższą wartość.
+  \item Spośród wszystkich rozmiarów wybierana jest kwadratowa ramka o~najwyższej ocenie $s$. Jeżeli ocena jest niższa niż 0,45, skrypt sygnalizuje niską wiarygodność dopasowania.
+  \item Współrzędne ramki są przeliczane do formatu YOLO, czyli znormalizowanych względem wymiarów obrazu współrzędnych środka oraz szerokości i~wysokości ramki, i~zapisywane w~pliku tekstowym wraz z~identyfikatorem klasy 0, odpowiadającej obszarowi tarczy nerwu wzrokowego.
+\end{enumerate}
+
+Dodatkowo dla każdego zdjęcia skrypt zapisuje podgląd z~naniesioną ramką i~wartością oceny dopasowania, co umożliwia wizualną kontrolę jakości wygenerowanych etykiet. Główną funkcję wyszukującą ramkę przedstawiono na listingu~\ref{lst:yolo_roi}. Należy podkreślić, że otrzymane w~ten sposób ramki są kwadratowe, a~ich granice wynikają z~tego, jak wycięto obrazy w~zbiorze źródłowym, a~nie z~ręcznego obrysowania tarczy przez specjalistę.
+
+\begin{lstlisting}[language=Python, caption={Wieloskalowe dopasowanie wycinka do pełnego zdjęcia dna oka}, label={lst:yolo_roi}]
+def find_best_square_roi(full_img, cropped_img, min_size=40, max_size=320, step=4):
+    full_gray = preprocess(full_img)        # skala szarosci + CLAHE
+    crop_gray = preprocess(cropped_img)
+    full_edges = edge_map(full_gray)        # detektor Canny'ego (30, 120)
+
+    H, W = full_gray.shape[:2]
+    best_score, best_box = -1.0, None
+    max_size = min(max_size, H, W)
+
+    for size in range(min_size, max_size + 1, step):
+        resized_crop_gray = cv2.resize(crop_gray, (size, size), interpolation=cv2.INTER_AREA)
+        resized_crop_edges = edge_map(resized_crop_gray)
+
+        result_gray = cv2.matchTemplate(full_gray, resized_crop_gray, cv2.TM_CCOEFF_NORMED)
+        _, max_val_gray, _, max_loc_gray = cv2.minMaxLoc(result_gray)
+        result_edge = cv2.matchTemplate(full_edges, resized_crop_edges, cv2.TM_CCOEFF_NORMED)
+        _, max_val_edge, _, max_loc_edge = cv2.minMaxLoc(result_edge)
+
+        x, y = max_loc_gray if max_val_gray >= max_val_edge else max_loc_edge
+        score = 0.7 * max_val_gray + 0.3 * max_val_edge
+
+        if score > best_score:
+            best_score = score
+            best_box = (x, y, size, size, score)
+
+    return best_box
+\end{lstlisting}
+
+\subsubsection*{Przetwarzanie wstępne i~podział danych}
+
+Oetykietowane zdjęcia wraz z~ramkami zaimportowano na platformę Roboflow~\cite{roboflow2024}, za pomocą której przygotowano wersję zbioru do uczenia. Zastosowano dwa kroki przetwarzania wstępnego:
+\begin{itemize}
+  \item automatyczną orientację (ang. \emph{Auto-Orient}), która obraca obraz zgodnie z~zapisanym w~metadanych EXIF znacznikiem orientacji, tak aby piksele i~etykiety zawsze odpowiadały faktycznemu położeniu zdjęcia,
+  \item zmianę rozmiaru do $512 \times 512$ pikseli metodą rozciągnięcia (ang. \emph{Stretch}), bez zachowania proporcji i~bez dodawania marginesów. Ponieważ współrzędne ramek w~formacie YOLO są znormalizowane względem wymiarów obrazu, operacja ta nie wymaga ich ręcznej korekty.
+\end{itemize}
+
+Zbiór podzielono na trzy rozłączne części: uczącą, walidacyjną i~testową. Zbiór walidacyjny służył do monitorowania przebiegu uczenia i~wyboru najlepszych wag modelu, a~zbiór testowy -- wyłącznie do końcowej oceny detektora. Liczebność poszczególnych części przedstawiono w~tabeli~\ref{tab:yolo_podzial}.
+
+\begin{table}[H]
+  \centering
+  \caption{Podział zbioru danych wykorzystanego do uczenia detektora YOLO11}
+  \label{tab:yolo_podzial}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Zbiór & Obrazy źródłowe & Udział & Obrazy po augmentacji \\
+    \midrule
+    Uczący       & 611  & 60\% & 6110 \\
+    Walidacyjny  & 102  & 10\% & 102  \\
+    Testowy      & 306  & 30\% & 306  \\
+    \midrule
+    Razem        & 1019 & 100\% & 6518 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection*{Augmentacja danych}
+
+Ze względu na niewielką liczbę zdjęć w~zbiorze uczącym zastosowano augmentację danych, wykonaną na platformie Roboflow przed rozpoczęciem uczenia. Augmentację zastosowano wyłącznie do zbioru uczącego, a~zbiory walidacyjny i~testowy pozostawiono w~niezmienionej postaci, aby ocena modelu odbywała się na obrazach odpowiadających rzeczywistym danym wejściowym. Dla każdego obrazu uczącego wygenerowano 10 wariantów, uzyskanych przez losowe złożenie przekształceń wymienionych w~tabeli~\ref{tab:yolo_augmentacja}. W~ten sposób z~611 obrazów źródłowych powstało 6110 obrazów uczących. Przy przekształceniach geometrycznych współrzędne ramek ograniczających są przeliczane przez platformę automatycznie.
+
+\begin{table}[H]
+  \centering
+  \caption{Przekształcenia zastosowane w~augmentacji zbioru uczącego (Roboflow)}
+  \label{tab:yolo_augmentacja}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    Przekształcenie & Zakres & Cel \\
+    \midrule
+    Odbicie poziome & tak & niezależność od tego, czy zdjęcie przedstawia oko prawe, czy lewe \\
+    Obrót & od $-15^\circ$ do $+15^\circ$ & odporność na niewielkie różnice w~ustawieniu głowy pacjenta i~aparatu \\
+    Odcień (ang. \emph{hue}) & od $-20^\circ$ do $+20^\circ$ & odporność na różnice w~odwzorowaniu barw przez różne funduskamery \\
+    Nasycenie & od $-25\%$ do $+25\%$ & odporność na różną pigmentację siatkówki i~ustawienia aparatu \\
+    Jasność & od $-24\%$ do $+24\%$ & odporność na niedoświetlenie i~prześwietlenie zdjęć \\
+    Rozmycie & do 2,5~px & odporność na nieostre zdjęcia \\
+    Szum & do 1,4\% pikseli & odporność na zakłócenia matrycy i~artefakty kompresji \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Konfiguracja i~przebieg uczenia}\label{subsection:yolo_uczenie}
+
+Uczenie przeprowadzono w~środowisku Google Colab z~wykorzystaniem akceleracji GPU, na podstawie udostępnionego przez firmę Roboflow notatnika \enquote{How to Train YOLO11 Object Detection on a Custom Dataset}~\cite{roboflow2024notebook}. Notatnik instaluje bibliotekę Ultralytics~\cite{ultralytics2024yolo11} w~wersji nie nowszej niż 8.3.40, pobiera przygotowaną wersję zbioru z~platformy Roboflow w~formacie YOLO i~uruchamia uczenie za pomocą interfejsu wiersza poleceń biblioteki. W~porównaniu z~ustawieniami z~notatnika zmieniono wyłącznie liczbę epok, z~10 na 50, oraz rozdzielczość wejściową, z~640 na 512 pikseli, tak aby odpowiadała rozdzielczości obrazów w~zbiorze. Zastosowane polecenie przedstawiono na listingu~\ref{lst:yolo_train}.
+
+\begin{lstlisting}[caption={Polecenie uruchamiające uczenie detektora YOLO11s}, label={lst:yolo_train}]
+yolo task=detect mode=train model=yolo11s.pt data={dataset.location}/data.yaml epochs=50 imgsz=512 plots=True
+\end{lstlisting}
+
+Pozostałe hiperparametry przyjęły wartości domyślne biblioteki Ultralytics~\cite{ultralytics2024cfg}. Najważniejsze z~nich zestawiono w~tabeli~\ref{tab:yolo_hiperparametry}.
+
+\begin{table}[H]
+  \centering
+  \caption{Hiperparametry uczenia detektora YOLO11s}
+  \label{tab:yolo_hiperparametry}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    Parametr & Wartość & Znaczenie \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Ustawione jawnie}} \\
+    \texttt{model}          & \texttt{yolo11s.pt} & wariant small z~wagami wstępnie wytrenowanymi na COCO \\
+    \texttt{epochs}         & 50    & liczba epok uczenia \\
+    \texttt{imgsz}          & 512   & rozdzielczość obrazu wejściowego (px) \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Optymalizacja (wartości domyślne)}} \\
+    \texttt{batch}          & 16    & rozmiar partii danych \\
+    \texttt{optimizer}      & \texttt{auto} & automatyczny dobór optymalizatora i~współczynnika uczenia \\
+    \texttt{lr0}            & 0,01  & początkowy współczynnik uczenia (zastępowany przy \texttt{optimizer=auto}) \\
+    \texttt{lrf}            & 0,01  & końcowy współczynnik uczenia jako ułamek wartości początkowej \\
+    \texttt{momentum}       & 0,937 & współczynnik pędu (zastępowany przy \texttt{optimizer=auto}) \\
+    \texttt{weight\_decay}  & 0,0005 & współczynnik regularyzacji L2 wag \\
+    \texttt{warmup\_epochs} & 3     & liczba epok rozgrzewki \\
+    \texttt{warmup\_momentum} & 0,8 & początkowy współczynnik pędu w~czasie rozgrzewki \\
+    \texttt{cos\_lr}        & \texttt{False} & liniowy (a nie kosinusowy) harmonogram współczynnika uczenia \\
+    \texttt{patience}       & 100   & liczba epok bez poprawy do wczesnego zatrzymania \\
+    \texttt{amp}            & \texttt{True} & uczenie z~mieszaną precyzją obliczeń \\
+    \texttt{seed}           & 0     & ziarno generatora liczb losowych \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Funkcja straty (wartości domyślne)}} \\
+    \texttt{box}            & 7,5   & waga $\lambda_{box}$ straty lokalizacji CIoU \\
+    \texttt{cls}            & 0,5   & waga $\lambda_{cls}$ straty klasyfikacji \\
+    \texttt{dfl}            & 1,5   & waga $\lambda_{dfl}$ straty DFL \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Augmentacja w~trakcie uczenia (wartości domyślne)}} \\
+    \texttt{hsv\_h}, \texttt{hsv\_s}, \texttt{hsv\_v} & 0,015; 0,7; 0,4 & losowe zmiany odcienia, nasycenia i~jasności (ułamek zakresu) \\
+    \texttt{translate}      & 0,1   & losowe przesunięcie o~do 10\% wymiaru obrazu \\
+    \texttt{scale}          & 0,5   & losowe skalowanie w~zakresie $\pm 50\%$ \\
+    \texttt{fliplr}         & 0,5   & prawdopodobieństwo odbicia poziomego \\
+    \texttt{mosaic}         & 1,0   & prawdopodobieństwo augmentacji mozaikowej \\
+    \texttt{close\_mosaic}  & 10    & liczba ostatnich epok bez augmentacji mozaikowej \\
+    \texttt{degrees}, \texttt{shear} & 0 & obrót i~ścinanie wyłączone \\
+    \texttt{perspective}, \texttt{flipud} & 0 & zniekształcenie perspektywiczne i~odbicie pionowe wyłączone \\
+    \texttt{mixup}          & 0     & mieszanie obrazów wyłączone \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection*{Optymalizator i~harmonogram współczynnika uczenia}
+
+Domyślne ustawienie \texttt{optimizer=auto} oznacza, że biblioteka sama wybiera optymalizator na podstawie przewidywanej liczby kroków optymalizacji, obliczanej przy nominalnym rozmiarze partii równym 64 obrazy. Jeżeli przekracza ona 10\,000, stosowany jest algorytm SGD ze współczynnikiem uczenia 0,01. W~przeciwnym razie wybierany jest algorytm AdamW~\cite{loshchilov2019adamw} ze współczynnikiem uczenia dopasowanym do liczby klas $n_c$ według wzoru $\eta_0 = 0{,}002 \cdot 5 / (4 + n_c)$ oraz współczynnikiem $\beta_1 = 0{,}9$~\cite{ultralytics2024trainer}. W~przypadku opisywanego zbioru (6110 obrazów uczących, 50 epok) liczba ta wynosi $\lceil 6110 / 64 \rceil \cdot 50 = 4800$. Zgodnie z~tą regułą wybierany jest więc optymalizator AdamW, a~dla jednej klasy ($n_c = 1$) współczynnik uczenia wynosi $\eta_0 = 0{,}002$. Wartości \texttt{lr0} i~\texttt{momentum} podane w~tabeli~\ref{tab:yolo_hiperparametry} są w~tym trybie zastępowane wartościami dobranymi automatycznie.
+
+Przez pierwsze 3~epoki trwa rozgrzewka (ang. \emph{warm-up}), w~czasie której współczynnik uczenia rośnie liniowo od zera do wartości docelowej, a~współczynnik pędu -- od 0,8 do wartości docelowej. Zapobiega to dużym, niestabilnym zmianom wag na początku dostrajania wstępnie wytrenowanej sieci. Następnie współczynnik uczenia maleje liniowo zgodnie z~zależnością:
+\begin{equation}
+  \eta(e) = \eta_0 \left[ \left(1 - \frac{e}{E}\right)(1 - \mathit{lrf}) + \mathit{lrf} \right],
+  \label{eq:yolo_lr}
+\end{equation}
+gdzie $e$ oznacza numer epoki, $E = 50$ -- łączną liczbę epok, a~$\mathit{lrf} = 0{,}01$. W~ostatniej epoce współczynnik uczenia spada więc do 1\% wartości początkowej. Przy rozmiarze partii 16 jedna epoka obejmuje $\lceil 6110 / 16 \rceil = 382$ iteracje, a~całe uczenie -- 19\,100 iteracji.
+
+\subsubsection*{Augmentacja w~trakcie uczenia}
+
+Niezależnie od augmentacji wykonanej wcześniej na platformie Roboflow, biblioteka Ultralytics stosuje własną augmentację losową w~trakcie uczenia, przy każdym wczytaniu obrazu. W~konfiguracji domyślnej obejmuje ona losowe zmiany barw w~przestrzeni HSV, przesunięcie, skalowanie, odbicie poziome oraz augmentację mozaikową (ang. \emph{mosaic})~\cite{bochkovskiy2020yolov4}. Augmentacja mozaikowa łączy cztery losowo wybrane obrazy uczące w~jeden obraz złożony z~czterech ćwiartek. Model widzi wtedy obiekty w~różnych położeniach, skalach i~kontekstach, co zmniejsza ryzyko przeuczenia. Obrazy mozaikowe różnią się jednak od rzeczywistych danych wejściowych, dlatego w~ostatnich 10~epokach (\texttt{close\_mosaic=10}) augmentacja mozaikowa jest wyłączana, a~model dostraja się do obrazów o~naturalnym układzie.
+
+\subsubsection*{Wybór najlepszych wag}
+
+Po każdej epoce model był oceniany na zbiorze walidacyjnym. Biblioteka zapisuje wagi z~ostatniej epoki (\texttt{last.pt}) oraz wagi z~epoki o~najwyższej wartości miary dopasowania (\texttt{best.pt}), zdefiniowanej jako $0{,}1 \cdot \mathrm{mAP@50} + 0{,}9 \cdot \mathrm{mAP@50\text{-}95}$. Wagi \texttt{best.pt} stanowią model wynikowy uczenia i~to one są w~notatniku Roboflow poddawane walidacji i~wykorzystywane do inferencji. Mechanizm wczesnego zatrzymania, przy domyślnej wartości \texttt{patience} równej 100 epok, nie mógł zadziałać w~uczeniu trwającym 50 epok, dlatego uczenie przebiegło przez wszystkie zaplanowane epoki.
+
+\subsection{Wykorzystanie detektora w~potoku diagnostycznym}\label{subsection:yolo_potok}
+
+W~potoku diagnostycznym detektor przetwarza pełne, nieprzycięte zdjęcie dna oka i~zwraca ramkę ograniczającą tarczę nerwu wzrokowego o~współrzędnych $(x_1, y_1, x_2, y_2)$ w~układzie oryginalnego obrazu. Przyjęto próg pewności $\mathit{conf} = 0{,}20$. Ponieważ analiza jaskry wymaga także informacji z~otoczenia tarczy, wykrytą ramkę rozszerza się z~każdej strony o~margines równy 25\% jej szerokości $b_w$ i~wysokości $b_h$, z~ograniczeniem do granic obrazu o~szerokości $W$ i~wysokości $H$:
+\begin{equation}
+  \begin{aligned}
+    c_{x1} &= \max(0,\; x_1 - 0{,}25\, b_w), & \quad c_{y1} &= \max(0,\; y_1 - 0{,}25\, b_h), \\
+    c_{x2} &= \min(W,\; x_2 + 0{,}25\, b_w), & \quad c_{y2} &= \min(H,\; y_2 + 0{,}25\, b_h).
+  \end{aligned}
+  \label{eq:yolo_margin}
+\end{equation}
+Margines pozwala zachować w~wycinku strefę zaniku okołotarczowego (ang. \emph{peripapillary atrophy}) oraz miejsca wyjścia głównych pni naczyniowych. Dodatkowo zmniejsza on wrażliwość dalszych etapów na niewielkie niedokładności położenia ramki.
+
+Wyznaczone współrzędne $[c_{y1}:c_{y2},\; c_{x1}:c_{x2}]$ są wycinane jednocześnie z~pełnego zdjęcia RGB oraz z~maski naczyń krwionośnych, wyznaczonej wcześniej na pełnym zdjęciu przez model segmentacji naczyń (podrozdział~\ref{section:naczynia}). Dzięki temu oba wycinki są do siebie dokładnie dopasowane przestrzennie. Wycinek RGB jest następnie skalowany do rozdzielczości $512 \times 512$ pikseli i~przekazywany do modelu segmentacji tarczy i~kielicha (podrozdział~\ref{section:tarcza}), a~wycinki obrazu i~maski naczyń stanowią podstawę wielokanałowego wejścia klasyfikatorów (podrozdział~\ref{section:wejscie}).
+
 \section{Segmentacja naczyń krwionośnych}\label{section:naczynia}
 
 \section{Segmentacja tarczy i kielicha nerwu wzrokowego}\label{section:tarcza}
@@ -377,6 +642,51 @@ Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą je
 \chapter{Wyniki i ocena modeli}\label{chapter:wyniki}
 
 \section{Ocena detekcji obszaru tarczy nerwu wzrokowego}\label{section:wyniki_detekcja}
+
+\subsection{Przebieg uczenia}
+
+Przebieg uczenia detektora YOLO11s w~ciągu 50 epok przedstawiono na rysunku~\ref{fig:yolo_wykresy}. Górny wiersz zawiera wartości trzech składników funkcji straty na zbiorze uczącym (\texttt{box\_loss}, \texttt{cls\_loss}, \texttt{dfl\_loss}) oraz precyzję i~czułość wyznaczane po każdej epoce na zbiorze walidacyjnym. Dolny wiersz przedstawia składniki funkcji straty na zbiorze walidacyjnym oraz miary mAP@50 i~mAP@50-95. Linia niebieska odpowiada wartościom zarejestrowanym w~kolejnych epokach, a~pomarańczowa linia przerywana -- wartościom wygładzonym.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{yolo11_wykresy_uczenia.png}
+  \caption{Przebieg uczenia detektora YOLO11s: składniki funkcji straty na zbiorze uczącym (\texttt{train}) i~walidacyjnym (\texttt{val}) oraz miary jakości detekcji na zbiorze walidacyjnym w~kolejnych epokach}
+  \label{fig:yolo_wykresy}
+\end{figure}
+
+Wszystkie trzy składniki straty na zbiorze uczącym maleją przez cały czas uczenia w~sposób regularny, bez gwałtownych wahań. Strata lokalizacji spada z~ok. 1,53 do ok. 0,62, strata klasyfikacji z~ok. 1,65 do ok. 0,30, a~strata DFL z~ok. 1,43 do ok. 0,92. Wyraźnie widoczny jest skokowy spadek wszystkich składników straty uczącej po 40.~epoce. Odpowiada on momentowi wyłączenia augmentacji mozaikowej (\texttt{close\_mosaic=10}, podrozdział~\ref{subsection:yolo_uczenie}). Od tej chwili model uczy się na obrazach o~naturalnym układzie, które są łatwiejsze od obrazów złożonych z~czterech fragmentów.
+
+Straty na zbiorze walidacyjnym maleją gwałtownie w~pierwszych kilku epokach, a~następnie stabilizują się na poziomie ok. 1,0 dla straty lokalizacji, ok. 0,4 dla straty klasyfikacji i~ok. 1,0 dla straty DFL. Utrzymują się na tym poziomie, z~niewielkimi wahaniami, aż do końca uczenia. Nie obserwuje się wzrostu straty walidacyjnej przy dalszym spadku straty uczącej, który byłby typowym objawem przeuczenia. Rosnąca różnica między stratą uczącą a~walidacyjną w~drugiej połowie uczenia wskazuje jednak, że dalsze wydłużanie uczenia nie przyniosłoby już istotnej poprawy jakości na nowych danych.
+
+Miary jakości detekcji szybko osiągają wysokie wartości. Precyzja i~czułość przekraczają 0,9 już po kilku pierwszych epokach, a~od ok. 10.~epoki utrzymują się w~okolicach 0,97--0,98. Podobnie zachowuje się miara mAP@50, która od ok. 10.~epoki pozostaje na stałym poziomie ok. 0,98. Wolniej rośnie miara mAP@50-95, która stabilizuje się w~okolicach 0,72--0,74. Oznacza to, że model bardzo szybko nauczył się wskazywać położenie tarczy nerwu wzrokowego, a~dalsze epoki poprawiały głównie dokładność dopasowania granic ramki.
+
+\subsection{Wyniki na zbiorze testowym}
+
+Końcową ocenę detektora przeprowadzono na zbiorze testowym liczącym 306 obrazów, które nie były wykorzystywane ani do uczenia, ani do wyboru wag modelu. Wartości miar odczytano z~platformy Roboflow~\cite{roboflow2024} i~przedstawiono w~tabeli~\ref{tab:yolo_wyniki}.
+
+\begin{table}[H]
+  \centering
+  \caption{Jakość detekcji obszaru tarczy nerwu wzrokowego przez model YOLO11s na zbiorze testowym}
+  \label{tab:yolo_wyniki}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Miara & Wartość \\
+    \midrule
+    mAP@50     & 98,1\% \\
+    Precyzja   & 97,6\% \\
+    Czułość    & 97,1\% \\
+    F1         & 97,3\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wartość mAP@50 równa 98,1\% oznacza, że model niemal bezbłędnie wskazuje obszar tarczy nerwu wzrokowego, jeżeli za poprawną uznać ramkę pokrywającą się z~ramką referencyjną w~co najmniej połowie (IoU $\geq 0{,}5$). Precyzja na poziomie 97,6\% świadczy o~tym, że model rzadko zwraca ramki fałszywe, np. wskazujące jasne zmiany chorobowe lub refleksy świetlne zamiast tarczy. Czułość 97,1\% oznacza, że tarcza nie zostaje wykryta tylko w~nielicznych przypadkach. Zbliżone wartości obu miar, a~w~konsekwencji miara F1 równa 97,3\%, pokazują, że model nie jest przesunięty ani w~stronę nadmiernej liczby detekcji, ani w~stronę ich pomijania.
+
+W~kontekście potoku diagnostycznego najważniejszą miarą jest mAP@50. Detektor nie musi bowiem wyznaczać granic tarczy z~dokładnością co do piksela: wykryta ramka jest dodatkowo rozszerzana o~margines 25\% (równanie~\ref{eq:yolo_margin}), a~precyzyjne wyznaczenie konturu tarczy i~kielicha jest zadaniem kolejnego modelu, wykonującego segmentację. Wyraźnie niższa wartość mAP@50-95 obserwowana na zbiorze walidacyjnym (ok. 0,73) może wynikać częściowo ze sposobu przygotowania etykiet. Ramki referencyjne są kwadratami wyznaczonymi automatycznie metodą dopasowania wzorca (podrozdział~\ref{subsection:yolo_dane}), a~ich granice nie odpowiadają ściśle anatomicznym granicom tarczy. Przy wysokich progach IoU, np. 0,9 lub 0,95, nawet niewielkie różnice w~położeniu granic ramki są traktowane jako błąd, choć z~punktu widzenia dalszych etapów potoku nie mają one praktycznego znaczenia.
+
+Znaczenie etapu detekcji dla działania całego systemu potwierdza eksperyment, w~którym z~potoku usunięto detektor, a~klasyfikator stadium zaawansowania jaskry otrzymywał pełne zdjęcia dna oka zamiast wycinków ROI. Na zewnętrznym zbiorze GAMMA, zawierającym zdjęcia o~rozdzielczości $1956 \times 1934$ pikseli, spowodowało to spadek zrównoważonej dokładności (ang. \emph{balanced accuracy}) etapu stopniowania z~75,80\% do 45,40\%, czyli do poziomu bliskiego losowemu (podrozdział~\ref{section:wyniki_potok}).
+
+Uzyskane wyniki mają jednak pewne ograniczenia. Detektor uczono i~testowano wyłącznie na zdjęciach ze zbioru G1020, dlatego wyniki z~tabeli~\ref{tab:yolo_wyniki} opisują jego skuteczność na danych pochodzących z~tego samego źródła co dane uczące. Nie świadczą one bezpośrednio o~skuteczności detekcji na zdjęciach wykonanych innymi funduskamerami. O~jakości detektora w~takich warunkach można wnioskować pośrednio, na podstawie wyników całego potoku na zbiorach zewnętrznych, przedstawionych w~dalszej części rozdziału.
 
 \section{Ocena segmentacji naczyń krwionośnych}\label{section:wyniki_naczynia}
 
@@ -415,6 +725,86 @@ Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą je
 \section{Ograniczenia rozwiązania}
 
 \section{Kierunki dalszego rozwoju}
+
+%% ============================================================
+%% BIBLIOGRAFIA
+%% Pozycje numerowane w kolejności pierwszego cytowania w tekście.
+%% ============================================================
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografia}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{girshick2014rcnn}
+R.~Girshick, J.~Donahue, T.~Darrell, J.~Malik, \emph{Rich feature hierarchies for accurate object detection and semantic segmentation}, Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2014, s.~580--587.
+
+\bibitem{ren2015fasterrcnn}
+S.~Ren, K.~He, R.~Girshick, J.~Sun, \emph{Faster R-CNN: Towards real-time object detection with region proposal networks}, Advances in Neural Information Processing Systems, t.~28, 2015.
+
+\bibitem{redmon2016yolo}
+J.~Redmon, S.~Divvala, R.~Girshick, A.~Farhadi, \emph{You Only Look Once: Unified, real-time object detection}, Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, s.~779--788.
+
+\bibitem{ultralytics2024yolo11}
+G.~Jocher, J.~Qiu, \emph{Ultralytics YOLO11}, wersja 11.0.0, oprogramowanie, 2024, \url{https://github.com/ultralytics/ultralytics} [dostęp: 28.10.2026].
+
+\bibitem{khanam2024yolo11}
+R.~Khanam, M.~Hussain, \emph{YOLOv11: An overview of the key architectural enhancements}, arXiv preprint arXiv:2410.17725, 2024.
+
+\bibitem{wang2020cspnet}
+C.-Y.~Wang, H.-Y.~M.~Liao, Y.-H.~Wu, P.-Y.~Chen, J.-W.~Hsieh, I.-H.~Yeh, \emph{CSPNet: A new backbone that can enhance learning capability of CNN}, Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), 2020, s.~390--391.
+
+\bibitem{he2015spp}
+K.~He, X.~Zhang, S.~Ren, J.~Sun, \emph{Spatial pyramid pooling in deep convolutional networks for visual recognition}, IEEE Transactions on Pattern Analysis and Machine Intelligence, t.~37, nr~9, 2015, s.~1904--1916.
+
+\bibitem{lin2017fpn}
+T.-Y.~Lin, P.~Dollár, R.~Girshick, K.~He, B.~Hariharan, S.~Belongie, \emph{Feature pyramid networks for object detection}, Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017, s.~2117--2125.
+
+\bibitem{liu2018panet}
+S.~Liu, L.~Qi, H.~Qin, J.~Shi, J.~Jia, \emph{Path aggregation network for instance segmentation}, Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018, s.~8759--8768.
+
+\bibitem{feng2021tood}
+C.~Feng, Y.~Zhong, Y.~Gao, M.~R.~Scott, W.~Huang, \emph{TOOD: Task-aligned one-stage object detection}, Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2021, s.~3490--3499.
+
+\bibitem{zheng2020diou}
+Z.~Zheng, P.~Wang, W.~Liu, J.~Li, R.~Ye, D.~Ren, \emph{Distance-IoU loss: Faster and better learning for bounding box regression}, Proceedings of the AAAI Conference on Artificial Intelligence, t.~34, nr~7, 2020, s.~12993--13000.
+
+\bibitem{li2020gfl}
+X.~Li, W.~Wang, L.~Wu, S.~Chen, X.~Hu, J.~Li, J.~Tang, J.~Yang, \emph{Generalized focal loss: Learning qualified and distributed bounding boxes for dense object detection}, Advances in Neural Information Processing Systems, t.~33, 2020, s.~21002--21012.
+
+\bibitem{lin2014coco}
+T.-Y.~Lin, M.~Maire, S.~Belongie, J.~Hays, P.~Perona, D.~Ramanan, P.~Dollár, C.~L.~Zitnick, \emph{Microsoft COCO: Common objects in context}, Computer Vision -- ECCV 2014, Lecture Notes in Computer Science, t.~8693, Springer, 2014, s.~740--755.
+
+\bibitem{everingham2010pascal}
+M.~Everingham, L.~Van~Gool, C.~K.~I.~Williams, J.~Winn, A.~Zisserman, \emph{The PASCAL Visual Object Classes (VOC) challenge}, International Journal of Computer Vision, t.~88, nr~2, 2010, s.~303--338.
+
+\bibitem{bajwa2020g1020}
+M.~N.~Bajwa, G.~A.~P.~Singh, W.~Neumeier, M.~I.~Malik, A.~Dengel, S.~Ahmed, \emph{G1020: A benchmark retinal fundus image dataset for computer-aided glaucoma detection}, International Joint Conference on Neural Networks (IJCNN), 2020, s.~1--7.
+
+\bibitem{zuiderveld1994clahe}
+K.~Zuiderveld, \emph{Contrast limited adaptive histogram equalization}, w:~P.~S.~Heckbert (red.), Graphics Gems IV, Academic Press, 1994, s.~474--485.
+
+\bibitem{canny1986edge}
+J.~Canny, \emph{A computational approach to edge detection}, IEEE Transactions on Pattern Analysis and Machine Intelligence, t.~PAMI-8, nr~6, 1986, s.~679--698.
+
+\bibitem{roboflow2024}
+B.~Dwyer, J.~Nelson, T.~Hansen i~in., \emph{Roboflow}, wersja 1.0, oprogramowanie, 2024, \url{https://roboflow.com} [dostęp: 28.10.2026].
+
+\bibitem{roboflow2024notebook}
+Roboflow, \emph{How to Train YOLO11 Object Detection on a Custom Dataset}, notatnik Jupyter w~repozytorium \texttt{roboflow/notebooks}, 2024, \url{https://github.com/roboflow/notebooks} [dostęp: 28.10.2026].
+
+\bibitem{ultralytics2024cfg}
+Ultralytics, \emph{Configuration -- Ultralytics YOLO Docs}, dokumentacja biblioteki, \url{https://docs.ultralytics.com/usage/cfg/} [dostęp: 28.10.2026].
+
+\bibitem{loshchilov2019adamw}
+I.~Loshchilov, F.~Hutter, \emph{Decoupled weight decay regularization}, International Conference on Learning Representations (ICLR), 2019.
+
+\bibitem{ultralytics2024trainer}
+Ultralytics, kod źródłowy modułu \texttt{ultralytics/engine/trainer.py} (metoda \texttt{build\_optimizer}), wersja 8.3, \url{https://github.com/ultralytics/ultralytics} [dostęp: 28.10.2026].
+
+\bibitem{bochkovskiy2020yolov4}
+A.~Bochkovskiy, C.-Y.~Wang, H.-Y.~M.~Liao, \emph{YOLOv4: Optimal speed and accuracy of object detection}, arXiv preprint arXiv:2004.10934, 2020.
+
+\end{thebibliography}
 
 %% ============================================================
 %% WYKAZY
