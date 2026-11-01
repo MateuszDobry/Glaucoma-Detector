@@ -254,7 +254,7 @@ Z~powodu tych ograniczeń w~ostatnich latach obserwuje się dynamiczny rozwój s
 
 Nawet skuteczny model pozostaje mało użyteczny, jeśli korzystanie z~niego wymaga znajomości języków programowania i~środowisk obliczeniowych. Dlatego oprócz opracowania samych modeli w~ramach pracy przygotowano aplikację webową, która udostępnia ich działanie w~przeglądarce internetowej bez instalowania dodatkowego oprogramowania. Aplikacja prezentuje wynik analizy w~formie raportu zrozumiałego również dla osób nieznających szczegółów technicznych rozwiązania: oprócz przewidywanego stadium choroby pokazuje wyznaczone miary i~wizualizacje, które pozwalają ocenić, na jakiej podstawie model podjął decyzję.
 
-\section{Cel i zakres pracy}\label{section:cel}
+\section{Cel i zakres pracy - Amila Amarasekara}\label{section:cel}
 
 Celem pracy jest opracowanie i~implementacja modelu opartego na głębokich sieciach neuronowych, który klasyfikuje stadium jaskry na podstawie analizy obrazów dna oka, z~wykorzystaniem uczenia transferowego i~technik augmentacji danych, w~celu zwiększenia dostępności narzędzi diagnostycznych w~warunkach ograniczonych zasobów obliczeniowych. Opracowany system ma ułatwić przeprowadzanie masowych badań przesiewowych. Celem praktycznym jest również stworzenie aplikacji webowej, która zapewni łatwy dostęp do funkcjonalności modeli oraz umożliwi przejrzystą interpretację ich wyników.
 
@@ -276,17 +276,31 @@ Praca nie obejmuje walidacji klinicznej opracowanego rozwiązania ani analizy da
 %% ============================================================
 \chapter{Podstawy teoretyczne}\label{chapter:teoria}
 
-\section{Jaskra jako problem medyczny}\label{section:jaskra}
+Niniejszy rozdział stanowi wprowadzenie do zagadnień teoretycznych niezbędnych do zrozumienia dalszej części pracy. Przedstawiono w~nim jaskrę jako problem medyczny i~epidemiologiczny oraz omówiono metody diagnostyki i~oceny stopnia zaawansowania schorzenia na podstawie obrazów dna oka. Kolejno scharakteryzowano metody uczenia głębokiego wykorzystywane w~analizie obrazów medycznych wraz z~metrykami stosowanymi do ewaluacji jakości modeli. Całość zamyka przegląd dotychczasowych rozwiązań z~zakresu automatycznej detekcji i~klasyfikacji jaskry.
 
-Jaskra (łac. \emph{glaucoma}) jest przewlekłą, postępującą neuropatią nerwu wzrokowego. Jej istotą jest powolne obumieranie komórek zwojowych siatkówki oraz zanik ich aksonów, co prowadzi do charakterystycznych zmian w~wyglądzie tarczy nerwu wzrokowego oraz warstwy włókien nerwowych siatkówki. Jaskra nie stanowi pojedynczej jednostki chorobowej, lecz grupę schorzeń, wśród których najczęstsze są jaskra pierwotna otwartego kąta oraz jaskra zamkniętego kąta. Głównym modyfikowalnym czynnikiem ryzyka jest podwyższone ciśnienie wewnątrzgałkowe, choć choroba może rozwijać się także przy ciśnieniu mieszczącym się w~normie. Leczenie polega na obniżaniu ciśnienia wewnątrzgałkowego, które pozwala spowolnić lub zahamować postęp choroby, lecz nie odwraca powstałych już uszkodzeń.
+\section{Jaskra jako problem medyczny - Antoni Naczke}\label{section:jaskra}
 
-Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~-- po zaćmie -- drugą najczęstszą przyczyną ślepoty. Szacuje się, że w~2020~roku na jaskrę chorowało około 76~milionów osób na całym świecie, a~ze względu na globalne zjawisko starzenia się społeczeństw prognozuje się, że liczba ta wzrośnie do około 112~milionów w~2040~roku.
+Jaskra (łac. \emph{glaucoma}) jest przewlekłą, postępującą neuropatią nerwu wzrokowego~\cite{weinreb2014}. Jej istotą jest powolne obumieranie komórek zwojowych siatkówki oraz zanik ich aksonów, co prowadzi do charakterystycznych zmian w~wyglądzie tarczy nerwu wzrokowego oraz warstwy włókien nerwowych siatkówki. Jaskra nie stanowi pojedynczej jednostki chorobowej, lecz grupę schorzeń, wśród których najczęstsze są jaskra pierwotna otwartego kąta oraz jaskra zamkniętego kąta. Głównym modyfikowalnym czynnikiem ryzyka jest podwyższone ciśnienie wewnątrzgałkowe, choć choroba może rozwijać się także przy ciśnieniu mieszczącym się w~normie. Leczenie polega na obniżaniu ciśnienia wewnątrzgałkowego, które pozwala spowolnić lub zahamować postęp choroby, lecz nie odwraca powstałych już uszkodzeń~\cite{weinreb2014}.
 
-Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą jest jej bezobjawowy rozwój we wczesnych etapach. Z~tego powodu choroba ta nazywana jest \enquote{cichym złodziejem wzroku}. Ubytki w~polu widzenia pojawiają się najpierw na jego obwodzie i~na tym etapie są kompensowane przez korę wzrokową mózgu oraz drugie, zdrowe oko. Powoduje to opóźnioną reakcję pacjenta, który zgłasza się do lekarza dopiero wtedy, gdy uszkodzenia obejmują centralną część pola widzenia i~są już nieodwracalne. Według metaanalizy badań populacyjnych w~każdym regionie świata ponad połowa przypadków jaskry nie została wcześniej rozpoznana, a~w~Afryce odsetek ten sięga około 94\%. Z~tych powodów szczególnie ważne są tanie i~łatwo dostępne metody badań przesiewowych, które pozwalają wykryć chorobę, zanim doprowadzi do znacznej utraty wzroku.
+Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~po zaćmie drugą najczęstszą przyczyną ślepoty~\cite{who2019}. Szacuje się, że w~2020~roku na jaskrę chorowało około 76~milionów osób na całym świecie, a~ze względu na globalne zjawisko starzenia się społeczeństw prognozuje się, że liczba ta wzrośnie do około 112~milionów w~2040~roku~\cite{tham2014}.
 
-\subsection{Diagnostyka jaskry na podstawie obrazów dna oka}\label{subsection:diagnostyka}
+Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą jest jej bezobjawowy rozwój we wczesnych etapach. Z~tego powodu choroba ta nazywana jest \enquote{cichym złodziejem wzroku}. Ubytki w~polu widzenia pojawiają się najpierw na jego obwodzie i~na tym etapie są kompensowane przez korę wzrokową mózgu oraz drugie, zdrowe oko. Powoduje to opóźnioną reakcję pacjenta, który zgłasza się do lekarza dopiero wtedy, gdy uszkodzenia obejmują centralną część pola widzenia i~są już nieodwracalne. Badania epidemiologiczne wskazują, że ponad 50\% chorych w~krajach rozwiniętych oraz do 90\% w~krajach rozwijających się pozostaje niezdiagnozowanych~\cite{quigley2006}, a~według nowszej metaanalizy w~Afryce odsetek nierozpoznanych przypadków sięga około 94\%~\cite{soh2021}. 
+
+Przytoczone dane jednoznacznie wskazują na pilne zapotrzebowanie na zautomatyzowane, tanie i~łatwo dostępne narzędzia przesiewowe. Zastosowanie algorytmów sztucznej inteligencji do wczesnej detekcji oraz precyzyjnego stopniowania zaawansowania zmian neuropatycznych na fotografiach dna oka pozwala odciążyć deficytowy personel medyczny, ustandaryzować proces oceny i~umożliwić wykrycie choroby w~oknie czasowym gwarantującym skuteczne zachowanie sprawności widzenia pacjenta.
+
+\subsection{Diagnostyka jaskry na podstawie obrazów dna oka - Antoni Naczke}\label{subsection:diagnostyka}
+
+Najistotniejszym obszarem na zdjęciu dna oka pod kątem analizy stopnia zaawansowania jaskry jest tarcza nerwu wzrokowego~\cite{jonas1999}. Jest ona zazwyczaj owalnego kształtu oraz charakteryzuje się zauważalnie większą jasnością w~porównaniu do otaczającej siatkówki. W~obrębie tej struktury anatomicznej wyróżnia się dwa zasadnicze elementy: zewnętrzny brzeg tarczy (ang. \emph{optic disc}) oraz centralne zagłębienie fizjologiczne, zwane kielichem (ang. \emph{optic cup})~\cite{jonas1999, egs2021}.
+
+Na podstawie relacji geometrycznych tych dwóch struktur wyznacza się wskaźnik stosunku wymiaru kielicha do tarczy (ang. \emph{Cup-to-Disc Ratio}, CDR). Parametr ten, mierzony w~pionie (vCDR), w~poziomie bądź jako relacja pól powierzchni, pozwala na wstępne oszacowanie prawdopodobieństwa wystąpienia choroby. Wartości przekraczające zakres $0{,}6$--$0{,}7$ powszechnie uznaje się w~praktyce klinicznej za podejrzane~\cite{egs2021}. Wskaźnik ten nie jest jednak parametrem bezwzględnym, ponieważ również osoby zdrowe mogą posiadać nauralnie większe tarcze. Z~tego względu istotną przesłanką diagnostyczną jest asymetria wartości CDR pomiędzy dwojgiem oczu pacjenta, różnica przekraczająca $0{,}2$ pozwala na przypuszczanie występowania jaskry.~\cite{egs2021}. 
+
+Kolejnymi kluczowymi cechami morfologicznymi są zachowanie reguły ISNT oraz układ pni naczyniowych~\cite{jonas1999}. Pierwszy parametr opisuje prawidłowy rozkład grubości rąbka neuroretinalnego, który w~oku zdrowym jest najgrubszy w~sektorze dolnym (\emph{Inferior}), następnie górnym (\emph{Superior}), nosowym (\emph{Nasal}) i~najcieńszy w~skroniowym (\emph{Temporal})~\cite{harizman2006}. Odstępstwa od tej sekwencji sugerują patologiczny zanik tkanki nerwowej, przy czym automatyzację weryfikacji tej reguły utrudnia konieczność uprzedniej identyfikacji, którego oka (lewego czy prawego) dotyczy analizowany obraz. Druga cecha wynika z~postępującego zapadania się tarczy, utrata tkanki podporowej wymusza przemieszczenie głównych pni naczyniowych w~kierunku nosowym oraz powoduje ich charakterystyczne, ostre załamanie na krawędzi zagłębienia, znane jako objaw bagnetowy (ang. \emph{bayoneting})~\cite{jonas1999}.
+
+Z~perspektywy komputerowej analizy obrazu fotografia dna oka stawia przed algorytmami szereg wyzwań technicznych~\cite{almazroa2015}. Kontrast na granicy kielicha bywa znikomy, a~sama krawędź jest często nieostra lub przesłonięta przez gęstą sieć naczyniową. Jakość obrazów wykazuje dużą zmienność zależną od typu funduskamery, rozdzielczości sensora, precyzji doświetlenia, szerokości źrenicy pacjenta oraz przejrzystości ośrodków optycznych oka. Różnice sprzętowe i~populacyjne prowadzą do istotnego zjawiska przesunięcia dziedziny (ang. \emph{domain shift}), negatywnie wpływającego na generalizację modeli~\cite{wu2023}. Dodatkowo same etykiety referencyjne (ang. \emph{ground truth}) obarczone są niepewnością ponieważ nawet doświadczeni eksperci wykazują zauważalną zmienność subiektywną w~manualnym wyznaczaniu granic struktur tarczy~\cite{almazroa2015}, a~definitywne rozpoznanie kliniczne wymaga uwzględnienia parametrów spoza samego obrazu fotograficznego. Rodzi to bezpośrednie konsekwencje dla procedury przygotowania zbiorów uczących oraz rzetelnej ewaluacji modeli głębokich.
 
 \subsection{Stadia zaawansowania jaskry}\label{subsection:stadia}
+
+
 
 \section{Uczenie głębokie w analizie obrazów medycznych}\label{section:dl}
 
@@ -417,8 +431,103 @@ Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą je
 \section{Kierunki dalszego rozwoju}
 
 %% ============================================================
+%% BIBLIOGRAFIA
+%% ============================================================
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografia}
+\begin{thebibliography}{99}
+
+\bibitem{weinreb2014}
+Weinreb R.\,N., Aung T., Medeiros F.\,A.,
+\emph{The Pathophysiology and Treatment of Glaucoma: A Review},
+JAMA, 2014, vol.~311, nr~18, s.~1901--1911.
+Dostępny online: \url{https://doi.org/10.1001/jama.2014.3192}.
+
+\bibitem{tham2014}
+Tham Y.\,C., Li X., Wong T.\,Y., Quigley H.\,A., Aung T., Cheng C.\,Y.,
+\emph{Global Prevalence of Glaucoma and Projections of Glaucoma Burden through 2040: A Systematic Review and Meta-Analysis},
+Ophthalmology, 2014, vol.~121, nr~11, s.~2081--2090.
+Dostępny online: \url{https://www.aaojournal.org/article/S0161-6420(14)00433-3/fulltext}.
+
+\bibitem{who2019}
+World Health Organization,
+\emph{World Report on Vision},
+Geneva: World Health Organization, 2019.
+Dostępny online: \url{https://www.who.int/publications/i/item/9789241516570}.
+
+\bibitem{quigley2006}
+Quigley H.\,A., Broman A.\,T.,
+\emph{The Number of People with Glaucoma Worldwide in 2010 and 2020},
+British Journal of Ophthalmology, 2006, vol.~90, nr~3, s.~262--267.
+Dostępny online: \url{https://doi.org/10.1136/bjo.2005.081224}.
+
+\bibitem{soh2021}
+Soh Z., Yu M., Betzler B.\,K., Majithia S., Thakur S., Tham Y.\,C., Wong T.\,Y., Aung T., Friedman D.\,S., Cheng C.\,Y.,
+\emph{The Global Extent of Undetected Glaucoma in Adults: A Systematic Review and Meta-Analysis},
+Ophthalmology, 2021, vol.~128, nr~10, s.~1393--1404.
+Dostępny online: \url{https://doi.org/10.1016/j.ophtha.2021.04.009}.
+
+\bibitem{egs2021}
+European Glaucoma Society,
+\emph{Terminology and Guidelines for Glaucoma}, 5th Edition,
+British Journal of Ophthalmology, 2021, vol.~105, Suppl.~1, s.~1--169.
+Dostępny online: \url{https://doi.org/10.1136/bjophthalmol-2021-egsguidelines}.
+
+\bibitem{mills2006}
+Mills R.\,P., Budenz D.\,L., Lee P.\,P., Noecker R.\,J., Walt J.\,G., Siegartel L.\,R., Evans S.\,J., Doyle J.\,J.,
+\emph{Categorizing the Stage of Glaucoma from Pre-Diagnosis to End-Stage Disease},
+American Journal of Ophthalmology, 2006, vol.~141, nr~1, s.~24--30.
+Dostępny online: \url{https://doi.org/10.1016/j.ajo.2005.07.044}.
+
+\bibitem{jonas1999}
+Jonas J.\,B., Budde W.\,M., Panda-Jonas S.,
+\emph{Ophthalmoscopic Evaluation of the Optic Nerve Head},
+Survey of Ophthalmology, 1999, vol.~43, nr~4, s.~293--320.
+Dostępny online: \url{https://doi.org/10.1016/S0039-6257(98)00049-6}.
+
+\bibitem{spaeth2002}
+Spaeth G.\,L., Henderer J., Liu C., Kesen M., Altangerel U., Bayer A., Katz L.\,J., Myers J., Rhee D., Steinmann W.,
+\emph{The Disc Damage Likelihood Scale: Reproducibility of a New Method of Estimating the Amount of Optic Nerve Damage Caused by Glaucoma},
+Transactions of the American Ophthalmological Society, 2002, vol.~100, s.~181--186.
+Dostępny online: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC1358962/}.
+
+\bibitem{wu2023}
+Wu J., Fang H., Li F., Fu H., Lin F., Li J., Huang Y., Yu Q., Song S., Xu X. i~in.,
+\emph{GAMMA Challenge: Glaucoma Grading from Multi-Modality Images},
+Medical Image Analysis, 2023, vol.~90, art.~102938.
+Dostępny online: \url{https://doi.org/10.1016/j.media.2023.102938}.
+
+\bibitem{ronneberger2015}
+Ronneberger O., Fischer P., Brox T.,
+\emph{U-Net: Convolutional Networks for Biomedical Image Segmentation},
+Medical Image Computing and Computer-Assisted Intervention (MICCAI), Lecture Notes in Computer Science, vol.~9351, Springer, 2015, s.~234--241.
+Dostępny online: \url{https://doi.org/10.1007/978-3-319-24574-4_28}.
+
+\bibitem{selvaraju2017}
+Selvaraju R.\,R., Cogswell M., Das A., Vedantam R., Parikh D., Batra D.,
+\emph{Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization},
+IEEE International Conference on Computer Vision (ICCV), 2017, s.~618--626.
+Dostępny online: \url{https://doi.org/10.1109/ICCV.2017.74}.
+
+\bibitem{harizman2006}
+Harizman N., Oliveira C., Chiang A., Tello C., Marmor M., Ritch R., Liebmann J.\,M.,
+\emph{The ISNT Rule: How Often Is It Preserved in Normal and Glaucomatous Eyes?},
+Journal of Glaucoma, 2006, vol.~15, nr~6, s.~480--483.
+Dostępny online: \url{https://doi.org/10.1097/01.ijg.0000212268.85408.87}.
+
+\bibitem{almazroa2015}
+Almazroa A., Burman R., Raahemifar K., Lakshminarayanan V.,
+\emph{Optic Disc and Cup Segmentation Methodologies for Glaucoma Image Detection: A Survey},
+Sensors, 2015, vol.~15, nr~9, s.~23617--23667.
+Dostępny online: \url{https://doi.org/10.3390/s150923617}.
+
+\end{thebibliography}
+
+
+%% ============================================================
 %% WYKAZY
 %% ============================================================
+
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{Wykaz rysunków}
 \listoffigures
