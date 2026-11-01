@@ -1,4 +1,4 @@
-"""Image loading, ROI cropping (YOLO) and tensor preparation."""
+"""Image loading, ROI localization (YOLO) and tensor preparation."""
 from pathlib import Path
 
 import cv2
@@ -8,7 +8,7 @@ from ultralytics import YOLO
 
 from app import config
 
-RoiBox = tuple[int, int, int, int]  # (x1, y1, x2, y2) in original-image pixels
+Box = tuple[int, int, int, int]  # (x1, y1, x2, y2) in original-image pixels
 
 
 def load_image(path: str | Path) -> np.ndarray:
@@ -28,27 +28,35 @@ def decode_image(data: bytes) -> np.ndarray:
     return bgr
 
 
-def crop_roi(yolo: YOLO | None, raw_bgr: np.ndarray, raw_rgb: np.ndarray) -> tuple[np.ndarray, RoiBox | None]:
-    """Step 1: crops the optic disc region found by YOLO (+25% padding).
+def locate_roi(yolo: YOLO | None, raw_bgr: np.ndarray) -> tuple[Box, Box | None]:
+    """Step 2: optic disc box found by YOLO, enlarged by 25% on every side.
 
-    Small images (<= 400 px) or images without a detection are returned unchanged.
+    Returns (crop_box, yolo_box). Without a detection (or for images <= 350 px) the crop box
+    is the whole image and yolo_box is None.
     """
-    h, w = raw_rgb.shape[:2]
+    h, w = raw_bgr.shape[:2]
     if yolo is None or max(h, w) <= config.YOLO_MIN_IMAGE_SIDE:
-        return raw_rgb.copy(), None
+        return (0, 0, w, h), None
 
     results = yolo.predict(raw_bgr, conf=config.YOLO_CONF, imgsz=config.YOLO_IMGSZ, verbose=False)
     boxes = results[0].boxes
     if len(boxes) == 0:
-        return raw_rgb.copy(), None
+        return (0, 0, w, h), None
 
     x1, y1, x2, y2 = boxes[0].xyxy[0].cpu().numpy()
     bw, bh = x2 - x1, y2 - y1
-    cx1 = max(0, int(x1 - bw * config.ROI_PADDING))
-    cy1 = max(0, int(y1 - bh * config.ROI_PADDING))
-    cx2 = min(w, int(x2 + bw * config.ROI_PADDING))
-    cy2 = min(h, int(y2 + bh * config.ROI_PADDING))
-    return raw_rgb[cy1:cy2, cx1:cx2], (cx1, cy1, cx2, cy2)
+    box = (
+        max(0, int(x1 - bw * config.ROI_PADDING)),
+        max(0, int(y1 - bh * config.ROI_PADDING)),
+        min(w, int(x2 + bw * config.ROI_PADDING)),
+        min(h, int(y2 + bh * config.ROI_PADDING)),
+    )
+    return box, box
+
+
+def crop(img: np.ndarray, box: Box) -> np.ndarray:
+    x1, y1, x2, y2 = box
+    return img[y1:y2, x1:x2]
 
 
 def normalize_rgb(img_rgb: np.ndarray, size: int) -> np.ndarray:

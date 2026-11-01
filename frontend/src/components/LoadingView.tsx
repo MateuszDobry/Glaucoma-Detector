@@ -4,11 +4,11 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
 const STEPS = [
+  'Segmenting blood vessels on the whole photo',
   'Locating the optic disc',
-  'Segmenting blood vessels',
   'Segmenting optic disc and cup',
-  'Classifying (screening and grading)',
-  'Generating the Grad-CAM map',
+  'Screening and grading (committee of 3 models)',
+  'Generating 4 heat-map explanations',
 ]
 
 export function LoadingView({ previewUrl, onCancel }: { previewUrl: string | null; onCancel: () => void }) {

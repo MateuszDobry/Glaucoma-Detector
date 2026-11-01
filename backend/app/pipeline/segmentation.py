@@ -1,4 +1,4 @@
-"""Steps 2-3: vessel segmentation, optic disc/cup segmentation and vCDR."""
+"""Steps 1 and 3: vessel segmentation (full image), optic disc/cup segmentation (ROI) and vCDR."""
 import cv2
 import numpy as np
 import torch
@@ -8,25 +8,33 @@ from app import config
 from app.pipeline.preprocessing import normalize_rgb, to_tensor
 
 
-def _predict_probs(model: nn.Module, crop_rgb: np.ndarray, device: torch.device) -> np.ndarray:
-    x = to_tensor(normalize_rgb(crop_rgb, config.SEG_INPUT_SIZE), device)
+def _predict_probs(model: nn.Module, img_rgb: np.ndarray, device: torch.device) -> np.ndarray:
+    x = to_tensor(normalize_rgb(img_rgb, config.SEG_INPUT_SIZE), device)
     with torch.no_grad():
         return torch.sigmoid(model(x)).squeeze().cpu().numpy()
 
 
 def _to_mask(prob: np.ndarray, size_wh: tuple[int, int], threshold: float) -> np.ndarray:
-    """Upscale a probability map to the crop size and binarize to a 0/255 uint8 mask."""
+    """Upscale a probability map to the target size and binarize to a 0/255 uint8 mask."""
     return (cv2.resize(prob, size_wh) > threshold).astype(np.uint8) * 255
 
 
-def segment_vessels(model: nn.Module, crop_rgb: np.ndarray, device: torch.device) -> np.ndarray:
-    ch, cw = crop_rgb.shape[:2]
-    prob = _predict_probs(model, crop_rgb, device)
-    return _to_mask(prob, (cw, ch), config.VESSEL_THRESHOLD)
+def green_clahe(raw_rgb: np.ndarray) -> np.ndarray:
+    """Green channel enhanced with CLAHE, repeated to 3 channels (input format of the vessel U-Net)."""
+    clahe = cv2.createCLAHE(clipLimit=config.CLAHE_CLIP_LIMIT, tileGridSize=config.CLAHE_TILE_GRID)
+    green = clahe.apply(raw_rgb[:, :, 1])
+    return np.stack([green, green, green], axis=-1)
+
+
+def segment_vessels(model: nn.Module, raw_rgb: np.ndarray, device: torch.device) -> np.ndarray:
+    """Step 1: vessel mask of the FULL photo (the U-Net was trained on full RVFTC images)."""
+    h, w = raw_rgb.shape[:2]
+    prob = _predict_probs(model, green_clahe(raw_rgb), device)
+    return _to_mask(prob, (w, h), config.VESSEL_THRESHOLD)
 
 
 def segment_disc_cup(model: nn.Module, crop_rgb: np.ndarray, device: torch.device) -> tuple[np.ndarray, np.ndarray]:
-    """Returns (disc_mask, cup_mask); the cup is clipped to lie inside the disc."""
+    """Step 3: returns (disc_mask, cup_mask) of the ROI; the cup is clipped to lie inside the disc."""
     ch, cw = crop_rgb.shape[:2]
     probs = _predict_probs(model, crop_rgb, device)
     disc_mask = _to_mask(probs[0], (cw, ch), config.DISC_THRESHOLD)

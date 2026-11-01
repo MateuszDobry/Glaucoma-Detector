@@ -82,7 +82,7 @@ export default function App() {
           <div>
             <h2 className="text-2xl font-semibold tracking-tight">Check a fundus photo for signs of glaucoma</h2>
             <p className="mt-1 text-muted-foreground">
-              Upload a retinal (fundus) photo. Five AI models locate the optic disc, segment vessels, disc and cup, classify the image, and show what influenced the decision.
+              Upload a retinal (fundus) photo. Seven AI models segment the vessels, locate the optic disc, segment the disc and cup, screen for glaucoma, grade its stage by a vote of three models, and show what influenced the decision.
             </p>
           </div>
         )}

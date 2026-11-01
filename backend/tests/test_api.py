@@ -16,6 +16,7 @@ from app import config
 from app.main import app
 
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+JPEG_MAGIC = b"\xff\xd8\xff"
 
 
 def synthetic_fundus(size: int = 600) -> np.ndarray:
@@ -63,17 +64,32 @@ def test_analyze_png_returns_full_result(client):
     assert 0 <= body["vcdr"] <= 1
     s1 = body["probabilities"]["stage1"]
     assert s1["normal"] + s1["glaucoma"] == pytest.approx(1, abs=1e-5)
-    if body["label"] == "normal":
-        assert body["probabilities"]["stage2"] is None
-    else:
-        s2 = body["probabilities"]["stage2"]
-        assert s2["early"] + s2["advanced"] == pytest.approx(1, abs=1e-5)
+
+    # Stage 2: the committee always votes; the soft vote is the weighted mean of the members.
+    s2 = body["probabilities"]["stage2"]
+    assert s2["early"] + s2["advanced"] == pytest.approx(1, abs=1e-5)
+    assert s2["threshold"] == config.STAGE2_ADVANCED_THRESHOLD
+    assert [m["name"] for m in s2["members"]] == [s.name for s in config.STAGE2_COMMITTEE]
+    weighted = sum(m["weight"] * m["advanced"] for m in s2["members"]) / sum(m["weight"] for m in s2["members"])
+    assert s2["advanced"] == pytest.approx(weighted, abs=1e-6)
+    if body["label"] != "normal":
+        assert (body["label"] == "advanced_glaucoma") == (s2["advanced"] >= s2["threshold"])
+    assert body["xai_target"] == ("advanced" if body["label"] == "advanced_glaucoma" else "early")
 
     assert body["analysis"]["image_width"] == 600
     assert body["analysis"]["roi_detected"] == (body["roi_box"] is not None)
     assert body["disclaimer"]
+
+    images = body["images"]
+    magic = {"image/jpeg": JPEG_MAGIC, "image/png": PNG_MAGIC}
     for name in ("original", "roi", "vessels", "disc_cup", "gradcam"):
-        assert base64.b64decode(body["images"][name]).startswith(PNG_MAGIC), name
+        assert base64.b64decode(images[name]).startswith(magic[images["formats"][name]]), name
+    assert images["formats"]["vessels"] == "image/png"
+    assert set(images["xai"]) == {"gradcam", "gradcam_pp", "eigencam", "input_grad"}
+    assert set(images["committee"]) == {s.name for s in config.STAGE2_COMMITTEE}
+    for group in ("xai", "committee"):
+        for name, data in images[group].items():
+            assert base64.b64decode(data).startswith(magic[images["formats"][group]]), f"{group}.{name}"
 
 
 def test_analyze_jpeg_without_images(client):

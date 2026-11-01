@@ -7,3 +7,7 @@ outputs/
 
 # Descriptive docs are kept locally only
 *.md
+
+# Stage-2 committee checkpoints exceed GitHub's 100 MiB limit (they live on the Modal Volume)
+models/swin_tiny_stage2.pth
+models/convnext_tiny_stage2.pth
