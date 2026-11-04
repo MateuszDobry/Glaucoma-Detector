@@ -180,7 +180,7 @@
 
 Przedmiotem niniejszej pracy inżynierskiej jest opracowanie, wytrenowanie oraz implementacja systemu wykorzystującego głębokie sieci neuronowe do rozpoznawania stadium zaawansowania jaskry na podstawie zdjęć dna oka. Narzędzie ma wspomagać wstępne badania przesiewowe i~pomagać w~określeniu pilności skierowania pacjenta na specjalistyczną diagnostykę kliniczną. W~celu realizacji tego założenia zgromadzono i~ujednolicono zbiór danych obrazowych oraz przeprowadzono proces uczenia konwolucyjnych sieci neuronowych z~wykorzystaniem uczenia transferowego i~augmentacji danych.
 
-Opracowane rozwiązanie ma postać wieloetapowego potoku przetwarzania, w~którym współpracuje pięć modeli: detektor obszaru tarczy nerwu wzrokowego, model segmentacji naczyń krwionośnych, model segmentacji tarczy i~kielicha nerwu wzrokowego, klasyfikator przesiewowy rozróżniający oczy zdrowe i~dotknięte jaskrą oraz klasyfikator określający stadium choroby (wczesne lub zaawansowane). Wyniki segmentacji pozwalają wyznaczyć pionowy współczynnik stosunku kielicha do tarczy (vCDR) i~są przekazywane do klasyfikatorów jako dodatkowe kanały wejściowe obok barwnego obrazu siatkówki. W~ramach badań zweryfikowano zdolność algorytmów do ekstrakcji cech strukturalnych z~dwuwymiarowych fotografii siatkówki i~przypisywania ich do odpowiednich stadiów choroby - zadania, które w~tradycyjnej diagnostyce najczęściej wymaga trójwymiarowej analizy OCT.
+Opracowane rozwiązanie ma postać wieloetapowego potoku przetwarzania, w~którym współpracuje pięć modeli: detektor obszaru tarczy nerwu wzrokowego, model segmentacji naczyń krwionośnych, model segmentacji tarczy i~kielicha nerwu wzrokowego, klasyfikator przesiewowy rozróżniający oczy zdrowe i~dotknięte jaskrą oraz klasyfikator określający stadium choroby (wczesne lub zaawansowane). Wyniki segmentacji pozwalają wyznaczyć pionowy współczynnik stosunku kielicha do tarczy (vCDR) i~są przekazywane do klasyfikatorów jako dodatkowe kanały wejściowe obok barwnego obrazu siatkówki. W~ramach badań zweryfikowano zdolność algorytmów do ekstrakcji cech strukturalnych z~dwuwymiarowych fotografii siatkówki i~przypisywania ich do odpowiednich stadiów choroby~-- zadania, które w~praktyce klinicznej wymaga badań dodatkowych, przede wszystkim badania pola widzenia (perymetrii) oraz optycznej tomografii koherencyjnej (OCT).
 
 Działanie modeli udostępniono w~postaci aplikacji webowej. Użytkownik przesyła w~niej zdjęcie dna oka za pośrednictwem przeglądarki internetowej, a~analiza wykonywana jest na serwerze wyposażonym w~procesor graficzny. Po kilku sekundach aplikacja prezentuje przejrzysty raport zawierający predykcję stadium choroby wraz z~prawdopodobieństwami, wartość vCDR, wizualizacje segmentacji oraz wizualne uzasadnienie decyzji w~postaci map aktywacji Grad-CAM. Osiągnięte wyniki potwierdzają, że połączenie powszechnie dostępnego obrazowania z~nowoczesnymi narzędziami sztucznej inteligencji stanowi obiecujące rozwiązanie dla telemedycyny, mogące przyspieszyć proces diagnostyczny i~zwiększyć skuteczność masowej profilaktyki.
 
@@ -197,7 +197,7 @@ Działanie modeli udostępniono w~postaci aplikacji webowej. Użytkownik przesy�
 \begin{otherlanguage}{english}
 The subject of this engineering thesis is the development, training, and implementation of a system that uses deep neural networks to recognize the severity stage of glaucoma based on retinal fundus images. The tool is intended to support preliminary screening examinations and to help determine the urgency of referring a patient for specialized clinical diagnostics. To achieve this goal, an image dataset was collected and unified, and convolutional neural networks were trained using transfer learning and data augmentation.
 
-The developed solution is a multi-stage processing pipeline in which five models cooperate: a detector of the optic disc region, a retinal vessel segmentation model, an optic disc and optic cup segmentation model, a screening classifier that distinguishes healthy eyes from eyes affected by glaucoma, and a classifier that determines the disease stage (early or advanced). The segmentation results are used to calculate the vertical cup-to-disc ratio (vCDR) and are passed to the classifiers as additional input channels alongside the colour fundus image. The research verified the ability of the algorithms to extract structural features from two-dimensional retinal photographs and assign them to the appropriate disease stages, a task that in traditional diagnostics typically requires three-dimensional OCT analysis.
+The developed solution is a multi-stage processing pipeline in which five models cooperate: a detector of the optic disc region, a retinal vessel segmentation model, an optic disc and optic cup segmentation model, a screening classifier that distinguishes healthy eyes from eyes affected by glaucoma, and a classifier that determines the disease stage (early or advanced). The segmentation results are used to calculate the vertical cup-to-disc ratio (vCDR) and are passed to the classifiers as additional input channels alongside the colour fundus image. The research verified the ability of the algorithms to extract structural features from two-dimensional retinal photographs and assign them to the appropriate disease stages, a task that in clinical practice requires additional examinations, primarily visual field testing (perimetry) and optical coherence tomography (OCT).
 
 The models were made available as a web application. The user uploads a fundus image through a web browser, and the analysis is performed on a server equipped with a graphics processing unit. Within a few seconds, the application presents a clear report containing the predicted disease stage with its probabilities, the vCDR value, visualizations of the segmentations, and a visual justification of the decision in the form of Grad-CAM activation maps. The achieved results confirm that combining widely accessible imaging with modern artificial intelligence tools is a promising solution for telemedicine, capable of accelerating the diagnostic process and increasing the effectiveness of mass preventive screening.
 
@@ -220,34 +220,34 @@ The models were made available as a web application. The user uploads a fundus i
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}l c X@{}}
-AI       &-& \emph{Artificial Intelligence} - sztuczna inteligencja \\
-AP       &-& \emph{Average Precision} - średnia precyzja, pole pod krzywą precyzji i czułości \\
-AUC      &-& \emph{Area Under the Curve} - pole pod krzywą ROC \\
-CDR      &-& \emph{Cup-to-Disc Ratio} - stosunek wielkości kielicha do wielkości tarczy nerwu wzrokowego \\
-CIoU     &-& \emph{Complete Intersection over Union} - miara dopasowania ramek uwzględniająca odległość środków i proporcje \\
-CLAHE    &-& \emph{Contrast Limited Adaptive Histogram Equalization} - adaptacyjne wyrównanie histogramu z ograniczeniem kontrastu \\
-CNN      &-& \emph{Convolutional Neural Network} - konwolucyjna (splotowa) sieć neuronowa \\
-DFL      &-& \emph{Distribution Focal Loss} - ogniskowa strata rozkładu stosowana w regresji ramek \\
-DL       &-& \emph{Deep Learning} - uczenie głębokie \\
-FN, FP   &-& \emph{False Negative, False Positive} - wyniki fałszywie negatywne i fałszywie pozytywne \\
-FPN      &-& \emph{Feature Pyramid Network} - piramida cech \\
-GPU      &-& \emph{Graphics Processing Unit} - procesor graficzny \\
-Grad-CAM &-& \emph{Gradient-weighted Class Activation Mapping} - metoda wizualizacji obszarów obrazu istotnych dla decyzji sieci \\
-IoU      &-& \emph{Intersection over Union} - stosunek części wspólnej do sumy dwóch obszarów \\
-mAP      &-& \emph{mean Average Precision} - średnia precyzja uśredniona po klasach, miara jakości detekcji \\
-ML       &-& \emph{Machine Learning} - uczenie maszynowe \\
-NMS      &-& \emph{Non-Maximum Suppression} - tłumienie niemaksymalne \\
-OCT      &-& \emph{Optical Coherence Tomography} - optyczna tomografia koherencyjna \\
-PAN      &-& \emph{Path Aggregation Network} - sieć agregacji ścieżek \\
-RNFL     &-& \emph{Retinal Nerve Fiber Layer} - warstwa włókien nerwowych siatkówki \\
-ROC      &-& \emph{Receiver Operating Characteristic} - krzywa charakterystyki odbiornika \\
-ROI      &-& \emph{Region of Interest} - obszar zainteresowania \\
-SPPF     &-& \emph{Spatial Pyramid Pooling - Fast} - szybka wersja przestrzennego łączenia piramidalnego \\
-TAL      &-& \emph{Task-Aligned Assigner} - mechanizm przypisania predykcji dopasowany do zadania \\
-TN, TP   &-& \emph{True Negative, True Positive} - wyniki prawdziwie negatywne i prawdziwie pozytywne \\
-vCDR     &-& \emph{vertical Cup-to-Disc Ratio} - stosunek pionowego wymiaru kielicha do pionowego wymiaru tarczy nerwu wzrokowego \\
-WHO      &-& \emph{World Health Organization} - Światowa Organizacja Zdrowia \\
-YOLO     &-& \emph{You Only Look Once} - rodzina jednoetapowych modeli detekcji obiektów \\
+AI       &-& \emph{Artificial Intelligence}~-- sztuczna inteligencja \\
+AP       &-& \emph{Average Precision}~-- średnia precyzja, pole pod krzywą precyzji i czułości \\
+AUC      &-& \emph{Area Under the Curve}~-- pole pod krzywą ROC \\
+CDR      &-& \emph{Cup-to-Disc Ratio}~-- stosunek wielkości kielicha do wielkości tarczy nerwu wzrokowego \\
+CIoU     &-& \emph{Complete Intersection over Union}~-- miara dopasowania ramek uwzględniająca odległość środków i proporcje \\
+CLAHE    &-& \emph{Contrast Limited Adaptive Histogram Equalization}~-- adaptacyjne wyrównanie histogramu z ograniczeniem kontrastu \\
+CNN      &-& \emph{Convolutional Neural Network}~-- konwolucyjna (splotowa) sieć neuronowa \\
+DFL      &-& \emph{Distribution Focal Loss}~-- ogniskowa strata rozkładu stosowana w regresji ramek \\
+DL       &-& \emph{Deep Learning}~-- uczenie głębokie \\
+FN, FP   &-& \emph{False Negative, False Positive}~-- wyniki fałszywie negatywne i fałszywie pozytywne \\
+FPN      &-& \emph{Feature Pyramid Network}~-- piramida cech \\
+GPU      &-& \emph{Graphics Processing Unit}~-- procesor graficzny \\
+Grad-CAM &-& \emph{Gradient-weighted Class Activation Mapping}~-- metoda wizualizacji obszarów obrazu istotnych dla decyzji sieci \\
+IoU      &-& \emph{Intersection over Union}~-- stosunek części wspólnej do sumy dwóch obszarów \\
+mAP      &-& \emph{mean Average Precision}~-- średnia precyzja uśredniona po klasach, miara jakości detekcji \\
+ML       &-& \emph{Machine Learning}~-- uczenie maszynowe \\
+NMS      &-& \emph{Non-Maximum Suppression}~-- tłumienie niemaksymalne \\
+OCT      &-& \emph{Optical Coherence Tomography}~-- optyczna tomografia koherencyjna \\
+PAN      &-& \emph{Path Aggregation Network}~-- sieć agregacji ścieżek \\
+RNFL     &-& \emph{Retinal Nerve Fiber Layer}~-- warstwa włókien nerwowych siatkówki \\
+ROC      &-& \emph{Receiver Operating Characteristic}~-- krzywa charakterystyki odbiornika \\
+ROI      &-& \emph{Region of Interest}~-- obszar zainteresowania \\
+SPPF     &-& \emph{Spatial Pyramid Pooling - Fast}~-- szybka wersja przestrzennego łączenia piramidalnego \\
+TAL      &-& \emph{Task-Aligned Assigner}~-- mechanizm przypisania predykcji dopasowany do zadania \\
+TN, TP   &-& \emph{True Negative, True Positive}~-- wyniki prawdziwie negatywne i prawdziwie pozytywne \\
+vCDR     &-& \emph{vertical Cup-to-Disc Ratio}~-- stosunek pionowego wymiaru kielicha do pionowego wymiaru tarczy nerwu wzrokowego \\
+WHO      &-& \emph{World Health Organization}~-- Światowa Organizacja Zdrowia \\
+YOLO     &-& \emph{You Only Look Once}~-- rodzina jednoetapowych modeli detekcji obiektów \\
 \end{tabularx}
 
 %% ============================================================
@@ -255,9 +255,9 @@ YOLO     &-& \emph{You Only Look Once} - rodzina jednoetapowych modeli detekcji 
 %% ============================================================
 \chapter{Wstęp}\label{chapter:wstep}
 
-Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~- po zaćmie - drugą najczęstszą przyczyną ślepoty. Szacuje się, że w~2020~roku chorowało na nią około 76~milionów osób, a~ze względu na starzenie się społeczeństw liczba ta może wzrosnąć do około 112~milionów w~2040~roku. Znaczna część chorych nie jest świadoma swojej choroby: według metaanalizy badań populacyjnych w~każdym regionie świata ponad połowa przypadków jaskry pozostaje niewykryta. Wynika to z~faktu, że jaskra w~początkowych etapach rozwija się bezobjawowo, stopniowo zawężając pole widzenia, aż do całkowitej utraty wzroku. Dlatego kluczowe jest jak najszybsze wykrycie choroby oraz określenie stopnia jej zaawansowania, które pozwala dobrać odpowiednie metody hamowania jej postępu.
+Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~-- po zaćmie~-- drugą najczęstszą przyczyną ślepoty. Szacuje się, że w~2020~roku chorowało na nią około 76~milionów osób, a~ze względu na starzenie się społeczeństw liczba ta może wzrosnąć do około 112~milionów w~2040~roku. Znaczna część chorych nie jest świadoma swojej choroby: według metaanalizy badań populacyjnych w~każdym regionie świata ponad połowa przypadków jaskry pozostaje niewykryta. Wynika to z~faktu, że jaskra w~początkowych etapach rozwija się bezobjawowo, stopniowo zawężając pole widzenia, aż do całkowitej utraty wzroku. Dlatego kluczowe jest jak najszybsze wykrycie choroby oraz określenie stopnia jej zaawansowania, które pozwala dobrać odpowiednie metody hamowania jej postępu.
 
-Najczęściej stosowanymi metodami diagnostycznymi są optyczna tomografia koherencyjna (OCT) oraz fotografia dna oka. Pełna diagnostyka wymaga jednak dostępu do drogiej, specjalistycznej aparatury, co znacząco utrudnia prowadzenie masowych badań przesiewowych. Z~drugiej strony dwuwymiarowe zdjęcia dna oka, wykonywane za pomocą funduskamery, są powszechnie dostępne i~stosunkowo tanie do pozyskania. Ocena stopnia zaawansowania choroby wyłącznie na ich podstawie stanowi jednak dla specjalistów duże wyzwanie ze względu na brak informacji o~trójwymiarowej strukturze tarczy nerwu wzrokowego.
+Diagnostyka jaskry opiera się na kilku badaniach: pomiarze ciśnienia wewnątrzgałkowego (tonometrii), badaniu pola widzenia (perymetrii), optycznej tomografii koherencyjnej (OCT) oraz ocenie tarczy nerwu wzrokowego, m.in. na fotografii dna oka. Pełna diagnostyka wymaga jednak dostępu do drogiej, specjalistycznej aparatury, co znacząco utrudnia prowadzenie masowych badań przesiewowych. Z~drugiej strony dwuwymiarowe zdjęcia dna oka, wykonywane za pomocą funduskamery, są powszechnie dostępne i~stosunkowo tanie do pozyskania. Ocena stopnia zaawansowania choroby wyłącznie na ich podstawie stanowi jednak dla specjalistów duże wyzwanie ze względu na brak informacji o~trójwymiarowej strukturze tarczy nerwu wzrokowego.
 
 Z~powodu tych ograniczeń w~ostatnich latach obserwuje się dynamiczny rozwój systemów wspomagania decyzji klinicznych opartych na sztucznej inteligencji, w~szczególności na głębokich sieciach neuronowych analizujących fotografie dna oka. Większość z~tych modeli skupia się na binarnej klasyfikacji pacjenta (chory lub zdrowy), zdecydowanie mniej jest natomiast rozwiązań dla problemu stopniowania zaawansowania jaskry. Istotnym ograniczeniem wielu takich systemów jest również brak wyjaśnienia podejmowanych decyzji, co utrudnia lekarzom zaufanie do ich wyników.
 
@@ -265,7 +265,7 @@ Nawet skuteczny model pozostaje mało użyteczny, jeśli korzystanie z~niego wym
 
 \section{Cel i zakres pracy - Amila Amarasekara}\label{section:cel}
 
-Celem pracy jest opracowanie i~implementacja modelu opartego na głębokich sieciach neuronowych, który klasyfikuje stadium jaskry na podstawie analizy obrazów dna oka, z~wykorzystaniem uczenia transferowego i~technik augmentacji danych, w~celu zwiększenia dostępności narzędzi diagnostycznych w~warunkach ograniczonych zasobów obliczeniowych. Opracowany system ma ułatwić przeprowadzanie masowych badań przesiewowych. Celem praktycznym jest również stworzenie aplikacji webowej, która zapewni łatwy dostęp do funkcjonalności modeli oraz umożliwi przejrzystą interpretację ich wyników.
+Celem pracy jest opracowanie i~implementacja modelu opartego na głębokich sieciach neuronowych, który klasyfikuje stadium jaskry na podstawie analizy obrazów dna oka, z~wykorzystaniem uczenia transferowego i~technik augmentacji danych, w~celu zwiększenia dostępności narzędzi diagnostycznych w~ośrodkach bez dostępu do specjalistycznej aparatury okulistycznej. Opracowany system ma ułatwić przeprowadzanie masowych badań przesiewowych. Celem praktycznym jest również stworzenie aplikacji webowej, która zapewni łatwy dostęp do funkcjonalności modeli oraz umożliwi przejrzystą interpretację ich wyników.
 
 Zakres pracy obejmuje:
 \begin{itemize}
@@ -301,11 +301,11 @@ Przytoczone dane jednoznacznie wskazują na pilne zapotrzebowanie na zautomatyzo
 
 Najistotniejszym obszarem na zdjęciu dna oka pod kątem analizy stopnia zaawansowania jaskry jest tarcza nerwu wzrokowego~\cite{jonas1999}. Jest ona zazwyczaj owalnego kształtu oraz charakteryzuje się zauważalnie większą jasnością w~porównaniu do otaczającej siatkówki. W~obrębie tej struktury anatomicznej wyróżnia się dwa zasadnicze elementy: zewnętrzny brzeg tarczy (ang. \emph{optic disc}) oraz centralne zagłębienie fizjologiczne, zwane kielichem (ang. \emph{optic cup})~\cite{jonas1999, egs2021}.
 
-Na podstawie relacji geometrycznych tych dwóch struktur wyznacza się wskaźnik stosunku wymiaru kielicha do tarczy (ang. \emph{Cup-to-Disc Ratio}, CDR). Parametr ten, mierzony w~pionie (vCDR), w~poziomie bądź jako relacja pól powierzchni, pozwala na wstępne oszacowanie prawdopodobieństwa wystąpienia choroby. Wartości przekraczające zakres $0{,}6$--$0{,}7$ powszechnie uznaje się w~praktyce klinicznej za podejrzane~\cite{egs2021}. Wskaźnik ten nie jest jednak parametrem bezwzględnym, ponieważ również osoby zdrowe mogą posiadać nauralnie większe tarcze. Z~tego względu istotną przesłanką diagnostyczną jest asymetria wartości CDR pomiędzy dwojgiem oczu pacjenta, różnica przekraczająca $0{,}2$ pozwala na przypuszczanie występowania jaskry.~\cite{egs2021}. 
+Na podstawie relacji geometrycznych tych dwóch struktur wyznacza się wskaźnik stosunku wymiaru kielicha do tarczy (ang. \emph{Cup-to-Disc Ratio}, CDR). Parametr ten, mierzony w~pionie (vCDR), w~poziomie bądź jako relacja pól powierzchni, pozwala na wstępne oszacowanie prawdopodobieństwa wystąpienia choroby. Wartości przekraczające zakres $0{,}6$--$0{,}7$ powszechnie uznaje się w~praktyce klinicznej za podejrzane~\cite{egs2021}. Wskaźnik ten nie jest jednak parametrem bezwzględnym, ponieważ również osoby zdrowe mogą mieć naturalnie większe tarcze, a~wraz z~nimi większe kielichy. Z~tego względu istotną przesłanką diagnostyczną jest asymetria wartości CDR między oczami pacjenta: różnica przekraczająca $0{,}2$ może wskazywać na jaskrę~\cite{egs2021}. 
 
-Kolejnymi kluczowymi cechami morfologicznymi są zachowanie reguły ISNT oraz układ pni naczyniowych~\cite{jonas1999}. Pierwszy parametr opisuje prawidłowy rozkład grubości rąbka neuroretinalnego, który w~oku zdrowym jest najgrubszy w~sektorze dolnym (\emph{Inferior}), następnie górnym (\emph{Superior}), nosowym (\emph{Nasal}) i~najcieńszy w~skroniowym (\emph{Temporal})~\cite{harizman2006}. Odstępstwa od tej sekwencji sugerują patologiczny zanik tkanki nerwowej, przy czym automatyzację weryfikacji tej reguły utrudnia konieczność uprzedniej identyfikacji, którego oka (lewego czy prawego) dotyczy analizowany obraz. Druga cecha wynika z~postępującego zapadania się tarczy, utrata tkanki podporowej wymusza przemieszczenie głównych pni naczyniowych w~kierunku nosowym oraz powoduje ich charakterystyczne, ostre załamanie na krawędzi zagłębienia, znane jako objaw bagnetowy (ang. \emph{bayoneting})~\cite{jonas1999}.
+Kolejnymi kluczowymi cechami morfologicznymi są zachowanie reguły ISNT oraz układ pni naczyniowych~\cite{jonas1999}. Pierwszy parametr opisuje prawidłowy rozkład grubości rąbka neuroretinalnego, który w~oku zdrowym jest najgrubszy w~sektorze dolnym (\emph{Inferior}), następnie górnym (\emph{Superior}), nosowym (\emph{Nasal}) i~najcieńszy w~skroniowym (\emph{Temporal})~\cite{harizman2006}. Odstępstwa od tej sekwencji sugerują patologiczny zanik tkanki nerwowej, przy czym automatyzację weryfikacji tej reguły utrudnia konieczność uprzedniej identyfikacji, którego oka (lewego czy prawego) dotyczy analizowany obraz. Druga cecha wynika z~postępującego zapadania się tarczy: utrata tkanki podporowej wymusza przemieszczenie głównych pni naczyniowych w~kierunku nosowym oraz powoduje ich charakterystyczne, ostre załamanie na krawędzi zagłębienia, znane jako objaw bagnetowy (ang. \emph{bayoneting})~\cite{jonas1999}.
 
-Z~perspektywy komputerowej analizy obrazu fotografia dna oka stawia przed algorytmami szereg wyzwań technicznych~\cite{almazroa2015}. Kontrast na granicy kielicha bywa znikomy, a~sama krawędź jest często nieostra lub przesłonięta przez gęstą sieć naczyniową. Jakość obrazów wykazuje dużą zmienność zależną od typu funduskamery, rozdzielczości sensora, precyzji doświetlenia, szerokości źrenicy pacjenta oraz przejrzystości ośrodków optycznych oka. Różnice sprzętowe i~populacyjne prowadzą do istotnego zjawiska przesunięcia dziedziny (ang. \emph{domain shift}), negatywnie wpływającego na generalizację modeli~\cite{wu2023}. Dodatkowo same etykiety referencyjne (ang. \emph{ground truth}) obarczone są niepewnością ponieważ nawet doświadczeni eksperci wykazują zauważalną zmienność subiektywną w~manualnym wyznaczaniu granic struktur tarczy~\cite{almazroa2015}, a~definitywne rozpoznanie kliniczne wymaga uwzględnienia parametrów spoza samego obrazu fotograficznego. Rodzi to bezpośrednie konsekwencje dla procedury przygotowania zbiorów uczących oraz rzetelnej ewaluacji modeli głębokich.
+Z~perspektywy komputerowej analizy obrazu fotografia dna oka stawia przed algorytmami szereg wyzwań technicznych~\cite{almazroa2015}. Kontrast na granicy kielicha bywa znikomy, a~sama krawędź jest często nieostra lub przesłonięta przez gęstą sieć naczyniową. Jakość obrazów wykazuje dużą zmienność zależną od typu funduskamery, rozdzielczości sensora, precyzji doświetlenia, szerokości źrenicy pacjenta oraz przejrzystości ośrodków optycznych oka. Różnice sprzętowe i~populacyjne prowadzą do istotnego zjawiska przesunięcia dziedziny (ang. \emph{domain shift}), negatywnie wpływającego na generalizację modeli~\cite{wu2023}. Dodatkowo same etykiety referencyjne (ang. \emph{ground truth}) obarczone są niepewnością, ponieważ nawet doświadczeni eksperci wykazują zauważalną zmienność subiektywną w~manualnym wyznaczaniu granic struktur tarczy~\cite{almazroa2015}, a~definitywne rozpoznanie kliniczne wymaga uwzględnienia parametrów spoza samego obrazu fotograficznego. Rodzi to bezpośrednie konsekwencje dla procedury przygotowania zbiorów uczących oraz rzetelnej ewaluacji modeli głębokich.
 
 \subsection{Stadia zaawansowania jaskry}\label{subsection:stadia}
 
@@ -344,12 +344,12 @@ Funkcja straty modelu YOLO11 jest ważoną sumą trzech składników:
   L = \lambda_{box} \, L_{box} + \lambda_{cls} \, L_{cls} + \lambda_{dfl} \, L_{dfl},
   \label{eq:yolo_loss}
 \end{equation}
-gdzie $L_{box}$ jest stratą lokalizacji opartą na mierze CIoU (ang. \emph{Complete Intersection over Union})~\cite{zheng2020diou}, $L_{cls}$ - binarną entropią krzyżową dla predykcji klas, a~$L_{dfl}$ - ogniskową stratą rozkładu DFL (ang. \emph{Distribution Focal Loss})~\cite{li2020gfl}. Miara CIoU rozszerza klasyczny współczynnik IoU (opisany w~podrozdziale~\ref{subsection:metryki_detekcji}) o~karę za odległość między środkami ramek oraz za różnicę ich proporcji:
+gdzie $L_{box}$ jest stratą lokalizacji opartą na mierze CIoU (ang. \emph{Complete Intersection over Union})~\cite{zheng2020diou}, $L_{cls}$~-- binarną entropią krzyżową dla predykcji klas, a~$L_{dfl}$~-- ogniskową stratą rozkładu DFL (ang. \emph{Distribution Focal Loss})~\cite{li2020gfl}. Miara CIoU rozszerza klasyczny współczynnik IoU (opisany w~podrozdziale~\ref{subsection:metryki_detekcji}) o~karę za odległość między środkami ramek oraz za różnicę ich proporcji:
 \begin{equation}
   \mathrm{CIoU} = \mathrm{IoU} - \frac{\rho^2(\mathbf{b}, \mathbf{b}^{gt})}{c^2} - \alpha v,
   \label{eq:ciou}
 \end{equation}
-gdzie $\rho(\mathbf{b}, \mathbf{b}^{gt})$ oznacza odległość euklidesową między środkami ramki przewidzianej i~referencyjnej, $c$ - długość przekątnej najmniejszego prostokąta obejmującego obie ramki, $v$ - miarę rozbieżności proporcji szerokości do wysokości obu ramek, a~$\alpha$ - współczynnik wagowy zależny od $v$ i~IoU. Strata $L_{box} = 1 - \mathrm{CIoU}$ dostarcza użytecznego gradientu także wtedy, gdy ramki się nie pokrywają. Strata DFL uczy natomiast model koncentrować rozkład przewidywanej odległości do krawędzi wokół wartości rzeczywistej, co poprawia precyzję lokalizacji granic obiektu. Na wykresach uczenia generowanych przez bibliotekę Ultralytics składniki te oznaczane są odpowiednio jako \texttt{box\_loss}, \texttt{cls\_loss} oraz \texttt{dfl\_loss}.
+gdzie $\rho(\mathbf{b}, \mathbf{b}^{gt})$ oznacza odległość euklidesową między środkami ramki przewidzianej i~referencyjnej, $c$~-- długość przekątnej najmniejszego prostokąta obejmującego obie ramki, $v$~-- miarę rozbieżności proporcji szerokości do wysokości obu ramek, a~$\alpha$~-- współczynnik wagowy zależny od $v$ i~IoU. Strata $L_{box} = 1 - \mathrm{CIoU}$ dostarcza użytecznego gradientu także wtedy, gdy ramki się nie pokrywają. Strata DFL uczy natomiast model koncentrować rozkład przewidywanej odległości do krawędzi wokół wartości rzeczywistej, co poprawia precyzję lokalizacji granic obiektu. Na wykresach uczenia generowanych przez bibliotekę Ultralytics składniki te oznaczane są odpowiednio jako \texttt{box\_loss}, \texttt{cls\_loss} oraz \texttt{dfl\_loss}.
 
 \subsubsection*{Przetwarzanie końcowe}
 
@@ -372,7 +372,7 @@ Ocena detektora wymaga rozstrzygnięcia, czy przewidziana ramka odpowiada obiekt
   \mathrm{IoU}(B_p, B_{gt}) = \frac{|B_p \cap B_{gt}|}{|B_p \cup B_{gt}|}.
   \label{eq:iou}
 \end{equation}
-Współczynnik przyjmuje wartości z~przedziału $[0, 1]$: wartość 0 oznacza ramki rozłączne, a~wartość 1 - ramki identyczne. Predykcję uznaje się za prawdziwie pozytywną (TP), jeżeli wskazuje właściwą klasę, a~jej IoU z~jeszcze nieprzypisaną ramką referencyjną jest nie mniejsze niż przyjęty próg $t$. Predykcje niespełniające tego warunku są wynikami fałszywie pozytywnymi (FP), a~obiekty rzeczywiste, którym nie przypisano żadnej predykcji - wynikami fałszywie negatywnymi (FN). W~zadaniu detekcji nie definiuje się wyników prawdziwie negatywnych, ponieważ liczba obszarów obrazu niezawierających obiektu jest praktycznie nieograniczona.
+Współczynnik przyjmuje wartości z~przedziału $[0, 1]$: wartość 0 oznacza ramki rozłączne, a~wartość 1~-- ramki identyczne. Predykcję uznaje się za prawdziwie pozytywną (TP), jeżeli wskazuje właściwą klasę, a~jej IoU z~jeszcze nieprzypisaną ramką referencyjną jest nie mniejsze niż przyjęty próg $t$. Predykcje niespełniające tego warunku są wynikami fałszywie pozytywnymi (FP), a~obiekty rzeczywiste, którym nie przypisano żadnej predykcji~-- wynikami fałszywie negatywnymi (FN). W~zadaniu detekcji nie definiuje się wyników prawdziwie negatywnych, ponieważ liczba obszarów obrazu niezawierających obiektu jest praktycznie nieograniczona.
 
 Na podstawie tych wielkości wyznacza się precyzję (ang. \emph{precision}) i~czułość (ang. \emph{recall}), a~także ich średnią harmoniczną, czyli miarę F1:
 \begin{equation}
@@ -381,7 +381,7 @@ Na podstawie tych wielkości wyznacza się precyzję (ang. \emph{precision}) i~c
   F_1 = \frac{2 \cdot P \cdot R}{P + R}.
   \label{eq:det_pr}
 \end{equation}
-Precyzja określa, jaka część zwróconych ramek rzeczywiście wskazuje obiekt, a~czułość - jaka część obiektów została wykryta. Wartości obu miar zależą od progu pewności, powyżej którego predykcje są uwzględniane. Podwyższanie progu zwykle zwiększa precyzję kosztem czułości.
+Precyzja określa, jaka część zwróconych ramek rzeczywiście wskazuje obiekt, a~czułość~-- jaka część obiektów została wykryta. Wartości obu miar zależą od progu pewności, powyżej którego predykcje są uwzględniane. Podwyższanie progu zwykle zwiększa precyzję kosztem czułości.
 
 Aby ocenić model niezależnie od wyboru progu pewności, wykorzystuje się krzywą precyzji i~czułości (ang. \emph{precision-recall curve}), otrzymywaną przez uporządkowanie predykcji według malejącej pewności i~wyznaczenie wartości $P$ i~$R$ dla kolejnych progów. Średnia precyzja AP (ang. \emph{Average Precision}) jest polem pod tą krzywą:
 \begin{equation}
@@ -392,8 +392,8 @@ W~praktyce całkę przybliża się sumą wartości interpolowanej precyzji w~ust
 
 Wartość mAP zależy od progu IoU, przy którym predykcja jest uznawana za poprawną. W~pracy stosowane są dwa warianty tej miary:
 \begin{itemize}
-  \item mAP@50 - średnia precyzja przy progu $\mathrm{IoU} \geq 0{,}5$, wprowadzona w~konkursie PASCAL VOC~\cite{everingham2010pascal}; miara ta ocenia przede wszystkim, czy model poprawnie wskazuje położenie obiektu,
-  \item mAP@50-95 - średnia z~wartości mAP wyznaczonych dla dziesięciu progów IoU od 0,50 do 0,95 z~krokiem 0,05, stosowana jako główna miara w~zbiorze COCO~\cite{lin2014coco}; ze względu na wysokie progi IoU w~znacznie większym stopniu nagradza precyzyjne dopasowanie granic ramki.
+  \item mAP@50~-- średnia precyzja przy progu $\mathrm{IoU} \geq 0{,}5$, wprowadzona w~konkursie PASCAL VOC~\cite{everingham2010pascal}; miara ta ocenia przede wszystkim, czy model poprawnie wskazuje położenie obiektu,
+  \item mAP@50-95~-- średnia z~wartości mAP wyznaczonych dla dziesięciu progów IoU od 0,50 do 0,95 z~krokiem 0,05, stosowana jako główna miara w~zbiorze COCO~\cite{lin2014coco}; ze względu na wysokie progi IoU w~znacznie większym stopniu nagradza precyzyjne dopasowanie granic ramki.
 \end{itemize}
 
 \section{Przegląd istniejących rozwiązań}\label{section:istniejace}
@@ -433,7 +433,7 @@ Wartość mAP zależy od progu IoU, przy którym predykcja jest uznawana za popr
 
 \section{Detekcja obszaru tarczy nerwu wzrokowego}\label{section:detekcja}
 
-Zdjęcia wykonywane funduskamerą obejmują znaczną część tylnego bieguna gałki ocznej, a~tarcza nerwu wzrokowego zajmuje na nich niewielki fragment - zwykle mniej niż 2\% wszystkich pikseli. Tymczasem cechy istotne dla oceny jaskry, takie jak kształt i~wielkość kielicha, szerokość rąbka nerwowo-siatkówkowego czy przebieg naczyń na brzegu tarczy, są skupione właśnie w~tym obszarze. Przeskalowanie całego zdjęcia do rozdzielczości wymaganej przez model segmentacji lub klasyfikator spowodowałoby utratę większości tych szczegółów. Dlatego jednym z~pierwszych kroków potoku diagnostycznego jest automatyczne wskazanie na zdjęciu obszaru zainteresowania (ROI) obejmującego tarczę nerwu wzrokowego i~wycięcie go do dalszej analizy. Zadanie to zrealizowano za pomocą detektora obiektów YOLO11, którego zasadę działania opisano w~podrozdziale~\ref{subsection:detekcja_teoria}.
+Zdjęcia wykonywane funduskamerą obejmują znaczną część tylnego bieguna gałki ocznej, a~tarcza nerwu wzrokowego zajmuje na nich niewielki fragment~-- zwykle mniej niż 2\% wszystkich pikseli. Tymczasem cechy istotne dla oceny jaskry, takie jak kształt i~wielkość kielicha, szerokość rąbka nerwowo-siatkówkowego czy przebieg naczyń na brzegu tarczy, są skupione właśnie w~tym obszarze. Przeskalowanie całego zdjęcia do rozdzielczości wymaganej przez model segmentacji lub klasyfikator spowodowałoby utratę większości tych szczegółów. Dlatego jednym z~pierwszych kroków potoku diagnostycznego jest automatyczne wskazanie na zdjęciu obszaru zainteresowania (ROI) obejmującego tarczę nerwu wzrokowego i~wycięcie go do dalszej analizy. Zadanie to zrealizowano za pomocą detektora obiektów YOLO11, którego zasadę działania opisano w~podrozdziale~\ref{subsection:detekcja_teoria}.
 
 \subsection{Wybór modelu}\label{subsection:yolo_model}
 
@@ -496,7 +496,7 @@ Oetykietowane zdjęcia wraz z~ramkami zaimportowano na platformę Roboflow~\cite
   \item zmianę rozmiaru do $512 \times 512$ pikseli metodą rozciągnięcia (ang. \emph{Stretch}), bez zachowania proporcji i~bez dodawania marginesów. Ponieważ współrzędne ramek w~formacie YOLO są znormalizowane względem wymiarów obrazu, operacja ta nie wymaga ich ręcznej korekty.
 \end{itemize}
 
-Zbiór podzielono na trzy rozłączne części: uczącą, walidacyjną i~testową. Zbiór walidacyjny służył do monitorowania przebiegu uczenia i~wyboru najlepszych wag modelu, a~zbiór testowy - wyłącznie do końcowej oceny detektora. Liczebność poszczególnych części przedstawiono w~tabeli~\ref{tab:yolo_podzial}.
+Zbiór podzielono na trzy rozłączne części: uczącą, walidacyjną i~testową. Zbiór walidacyjny służył do monitorowania przebiegu uczenia i~wyboru najlepszych wag modelu, a~zbiór testowy~-- wyłącznie do końcowej oceny detektora. Liczebność poszczególnych części przedstawiono w~tabeli~\ref{tab:yolo_podzial}.
 
 \begin{table}[H]
   \centering
@@ -599,12 +599,12 @@ Pozostałe hiperparametry przyjęły wartości domyślne biblioteki Ultralytics~
 
 Domyślne ustawienie \texttt{optimizer=auto} oznacza, że biblioteka sama wybiera optymalizator na podstawie przewidywanej liczby kroków optymalizacji, obliczanej przy nominalnym rozmiarze partii równym 64 obrazy. Jeżeli przekracza ona 10\,000, stosowany jest algorytm SGD ze współczynnikiem uczenia 0,01. W~przeciwnym razie wybierany jest algorytm AdamW~\cite{loshchilov2019adamw} ze współczynnikiem uczenia dopasowanym do liczby klas $n_c$ według wzoru $\eta_0 = 0{,}002 \cdot 5 / (4 + n_c)$ oraz współczynnikiem $\beta_1 = 0{,}9$~\cite{ultralytics2024trainer}. W~przypadku opisywanego zbioru (6110 obrazów uczących, 50 epok) liczba ta wynosi $\lceil 6110 / 64 \rceil \cdot 50 = 4800$. Zgodnie z~tą regułą wybierany jest więc optymalizator AdamW, a~dla jednej klasy ($n_c = 1$) współczynnik uczenia wynosi $\eta_0 = 0{,}002$. Wartości \texttt{lr0} i~\texttt{momentum} podane w~tabeli~\ref{tab:yolo_hiperparametry} są w~tym trybie zastępowane wartościami dobranymi automatycznie.
 
-Przez pierwsze 3~epoki trwa rozgrzewka (ang. \emph{warm-up}), w~czasie której współczynnik uczenia rośnie liniowo od zera do wartości docelowej, a~współczynnik pędu - od 0,8 do wartości docelowej. Zapobiega to dużym, niestabilnym zmianom wag na początku dostrajania wstępnie wytrenowanej sieci. Następnie współczynnik uczenia maleje liniowo zgodnie z~zależnością:
+Przez pierwsze 3~epoki trwa rozgrzewka (ang. \emph{warm-up}), w~czasie której współczynnik uczenia rośnie liniowo od zera do wartości docelowej, a~współczynnik pędu~-- od 0,8 do wartości docelowej. Zapobiega to dużym, niestabilnym zmianom wag na początku dostrajania wstępnie wytrenowanej sieci. Następnie współczynnik uczenia maleje liniowo zgodnie z~zależnością:
 \begin{equation}
   \eta(e) = \eta_0 \left[ \left(1 - \frac{e}{E}\right)(1 - \mathit{lrf}) + \mathit{lrf} \right],
   \label{eq:yolo_lr}
 \end{equation}
-gdzie $e$ oznacza numer epoki, $E = 50$ - łączną liczbę epok, a~$\mathit{lrf} = 0{,}01$. W~ostatniej epoce współczynnik uczenia spada więc do 1\% wartości początkowej. Przy rozmiarze partii 16 jedna epoka obejmuje $\lceil 6110 / 16 \rceil = 382$ iteracje, a~całe uczenie - 19\,100 iteracji.
+gdzie $e$ oznacza numer epoki, $E = 50$~-- łączną liczbę epok, a~$\mathit{lrf} = 0{,}01$. W~ostatniej epoce współczynnik uczenia spada więc do 1\% wartości początkowej. Przy rozmiarze partii 16 jedna epoka obejmuje $\lceil 6110 / 16 \rceil = 382$ iteracje, a~całe uczenie~-- 19\,100 iteracji.
 
 \subsubsection*{Augmentacja w~trakcie uczenia}
 
@@ -659,7 +659,7 @@ Wyznaczone współrzędne $[c_{y1}:c_{y2},\; c_{x1}:c_{x2}]$ są wycinane jednoc
 
 \subsection{Przebieg uczenia}
 
-Przebieg uczenia detektora YOLO11s w~ciągu 50 epok przedstawiono na rysunku~\ref{fig:yolo_wykresy}. Górny wiersz zawiera wartości trzech składników funkcji straty na zbiorze uczącym (\texttt{box\_loss}, \texttt{cls\_loss}, \texttt{dfl\_loss}) oraz precyzję i~czułość wyznaczane po każdej epoce na zbiorze walidacyjnym. Dolny wiersz przedstawia składniki funkcji straty na zbiorze walidacyjnym oraz miary mAP@50 i~mAP@50-95. Linia niebieska odpowiada wartościom zarejestrowanym w~kolejnych epokach, a~pomarańczowa linia przerywana - wartościom wygładzonym.
+Przebieg uczenia detektora YOLO11s w~ciągu 50 epok przedstawiono na rysunku~\ref{fig:yolo_wykresy}. Górny wiersz zawiera wartości trzech składników funkcji straty na zbiorze uczącym (\texttt{box\_loss}, \texttt{cls\_loss}, \texttt{dfl\_loss}) oraz precyzję i~czułość wyznaczane po każdej epoce na zbiorze walidacyjnym. Dolny wiersz przedstawia składniki funkcji straty na zbiorze walidacyjnym oraz miary mAP@50 i~mAP@50-95. Linia niebieska odpowiada wartościom zarejestrowanym w~kolejnych epokach, a~pomarańczowa linia przerywana~-- wartościom wygładzonym.
 
 \begin{figure}[H]
   \centering
@@ -830,9 +830,7 @@ Almazroa A., Burman R., Raahemifar K., Lakshminarayanan V.,
 Sensors, 2015, vol.~15, nr~9, s.~23617--23667.
 Dostępny online: \url{https://doi.org/10.3390/s150923617}.
 
-\end{thebibliography}
 
-\setlength{\itemsep}{2pt}
 
 \bibitem{girshick2014rcnn}
 R.~Girshick, J.~Donahue, T.~Darrell, J.~Malik, \emph{Rich feature hierarchies for accurate object detection and semantic segmentation}, Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2014, s.~580-587.
