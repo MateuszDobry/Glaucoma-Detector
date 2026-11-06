@@ -280,6 +280,16 @@ Praca nie obejmuje walidacji klinicznej opracowanego rozwiązania ani analizy da
 
 \section{Organizacja pracy}\label{section:organizacja}
 
+Praca składa się z~ośmiu rozdziałów i~dodatku. Rozdział pierwszy przedstawia motywację, cel i~zakres pracy.
+
+W~rozdziale drugim omówiono podstawy teoretyczne. Najpierw opisano jaskrę jako problem medyczny, sposób jej rozpoznawania na zdjęciach dna oka oraz kryteria oceny stadium choroby. Następnie scharakteryzowano metody uczenia głębokiego wykorzystane w~pracy: konwolucyjne sieci neuronowe, transformery wizyjne, uczenie transferowe, architektury klasyfikacji, segmentacji i~detekcji obiektów oraz metodę Grad-CAM. Rozdział zamykają metryki oceny modeli i~przegląd istniejących rozwiązań.
+
+Rozdział trzeci opisuje wykorzystane publiczne zbiory danych, sposób ujednolicenia etykiet stadiów, przetwarzanie wstępne, augmentację oraz podział danych na zbiory uczące, walidacyjne i~testowe.
+
+W~rozdziale czwartym przedstawiono założenia projektowe i~architekturę potoku diagnostycznego. Opracowano dwa warianty potoku, które różnią się budową klasyfikatorów. Pierwszy wykorzystuje konwolucyjne sieci neuronowe z~wielokanałowym wejściem, złożonym z~obrazu barwnego i~masek segmentacji, oraz komitet klasyfikatorów stadium. Drugi opiera się na modelu bazowym dla obrazów siatkówki RETFound i~łączy wykrywanie jaskry z~oceną stadium w~jednym, warstwowym systemie. Rozdział piąty opisuje implementację i~uczenie poszczególnych modeli obu wariantów.
+
+Rozdział szósty zawiera ocenę modeli: wyniki detekcji, segmentacji i~klasyfikacji, ocenę całego potoku, porównanie obu wariantów, analizę błędów oraz analizę map aktywacji Grad-CAM. W~rozdziale siódmym opisano aplikację webową, która udostępnia działanie potoku użytkownikowi. Rozdział ósmy podsumowuje pracę, ocenia realizację celów, wskazuje ograniczenia rozwiązania i~kierunki dalszego rozwoju. Dodatek A~zawiera instrukcję użytkownika aplikacji.
+
 %% ============================================================
 %% ROZDZIAŁ 2 — PODSTAWY TEORETYCZNE
 %% ============================================================
@@ -309,17 +319,115 @@ Z~perspektywy komputerowej analizy obrazu fotografia dna oka stawia przed algory
 
 \subsection{Stadia zaawansowania jaskry}\label{subsection:stadia}
 
+Stopień zaawansowania jaskry określa się w~praktyce klinicznej przede wszystkim na podstawie uszkodzenia czynnościowego, czyli ubytków w~polu widzenia mierzonych perymetrią statyczną~\cite{egs2021}. Podstawową miarą jest wskaźnik MD (ang. \emph{Mean Deviation}), czyli średnie odchylenie czułości siatkówki w~badanych punktach od wartości prawidłowych dla wieku, wyrażone w~decybelach. Im bardziej ujemna wartość MD, tym rozleglejsze uszkodzenie.
+
+Najczęściej stosowanym podziałem jest skala opracowana przez Elizabeth Hodapp, Richarda K. Parrisha II i~Douglasa R. Andersona~\cite{hodapp1993}. Wyróżnia ona trzy stadia:
+\begin{itemize}
+  \item \textbf{wczesne:} MD nie niższe niż $-6$~dB,
+  \item \textbf{umiarkowane:} MD od $-6$ do $-12$~dB,
+  \item \textbf{zaawansowane:} MD poniżej $-12$~dB.
+\end{itemize}
+Klasyfikację uzupełniają kryteria dotyczące liczby punktów o~obniżonej czułości oraz zajęcia centralnych $5^\circ$ pola widzenia. Richard P. Mills i~współautorzy rozszerzyli ten podział do sześciu stadiów, od stanu przedklinicznego do stadium końcowego, w~którym badanie pola widzenia nie jest już możliwe~\cite{mills2006}.
+
+Stopień uszkodzenia można też oceniać strukturalnie, na podstawie wyglądu tarczy nerwu wzrokowego. Przykładem jest skala DDLS (ang. \emph{Disc Damage Likelihood Scale}), która opisuje najwęższe miejsce rąbka nerwowo-siatkówkowego względem średnicy tarczy i~uwzględnia jej wielkość~\cite{spaeth2002}. Ocena strukturalna i~czynnościowa nie zawsze są zgodne. Uszkodzenie strukturalne zwykle wyprzedza ubytki w~polu widzenia: zmiany w~perymetrii pojawiają się dopiero po utracie znacznej części komórek zwojowych siatkówki~\cite{kerrigan2000}. Na drugim końcu skali, w~stadium zaawansowanym, tarcza jest już prawie całkowicie wydrążona i~dalsza utrata funkcji słabo przekłada się na zmiany widoczne na zdjęciu.
+
+Z~tego powodu ocena stadium wyłącznie na podstawie zdjęcia dna oka jest zadaniem trudnym. Model widzi strukturę, a~etykieta stadium najczęściej wynika z~badania czynnościowego. Dodatkowym problemem jest brak jednolitej definicji stadiów w~publicznych zbiorach danych. W~części z~nich stadium wyznaczono na podstawie MD, a~w~innych na podstawie wyglądu tarczy i~warstwy włókien nerwowych. W~niniejszej pracy przyjęto podział na trzy klasy: oko zdrowe, jaskrę wczesną (MD $> -6$~dB) oraz jaskrę zaawansowaną, obejmującą stadia umiarkowane i~zaawansowane (MD $\leq -6$~dB). Taki podział odpowiada schematowi zbioru GAMMA. Sposób sprowadzenia etykiet poszczególnych zbiorów do tego schematu opisano w~podrozdziale~\ref{section:etykiety}.
+
+\textcolor{red}{\textit{Do rozszerzenia o~podejście Antka. Potrzeba info od Antka na temat: skąd wziął etykiety \enquote{wczesna} i~\enquote{zaawansowana} (z~wyglądu tarczy, jak w~zbiorze Kim, czy z~badania pola widzenia).}}
+
 
 
 \section{Uczenie głębokie w analizie obrazów medycznych}\label{section:dl}
 
-\subsection{Konwolucyjne sieci neuronowe}
+\subsection{Konwolucyjne sieci neuronowe}\label{subsection:cnn}
 
-\subsection{Uczenie transferowe i dostrajanie}
+Konwolucyjne sieci neuronowe (ang. \emph{Convolutional Neural Networks}, CNN) są podstawową klasą modeli stosowanych w~analizie obrazów~\cite{lecun1998, goodfellow2016}. Ich zasadniczym elementem jest warstwa splotowa. Zbiór niewielkich filtrów o~wagach uczonych w~trakcie treningu przesuwany jest po obrazie wejściowym, a~każdy filtr wytwarza mapę cech. Wartość mapy cech w~punkcie $(i, j)$ dla filtra $k$ wynosi:
+\begin{equation}
+  y_{i,j}^{(k)} = \sigma\Big( \sum_{c=1}^{C} \sum_{m=0}^{M-1} \sum_{n=0}^{N-1} w_{m,n,c}^{(k)} \, x_{i+m,\, j+n,\, c} + b^{(k)} \Big),
+  \label{eq:splot}
+\end{equation}
+gdzie $x$ to wejście o $C$ kanałach, $w^{(k)}$ i $b^{(k)}$ to wagi i~przesunięcie filtra o~rozmiarze $M \times N$, a $\sigma$ to nieliniowa funkcja aktywacji. Wzór opisuje splot w~postaci stosowanej w~bibliotekach uczenia głębokiego, czyli bez odwracania filtra, z~krokiem 1 i~bez uzupełniania brzegów obrazu~\cite{goodfellow2016}.
 
-\subsection{Architektury klasyfikacyjne}
+Splot ma dwie cechy, które czynią go odpowiednim dla obrazów. Po pierwsze, każdy neuron jest połączony tylko z~lokalnym fragmentem wejścia, co odpowiada lokalnemu charakterowi struktur na obrazie, takich jak krawędzie czy naczynia. Po drugie, te same wagi filtra są używane w~każdym położeniu obrazu. Współdzielenie wag wielokrotnie zmniejsza liczbę parametrów i~sprawia, że cecha rozpoznawana jest niezależnie od miejsca, w~którym występuje.
 
-\subsection{Architektury segmentacji semantycznej}
+Typowa sieć składa się z~wielu następujących po sobie bloków. Każdy blok zawiera warstwę splotową, normalizację wsadową (ang. \emph{batch normalization}), stabilizującą rozkład aktywacji w~trakcie uczenia~\cite{ioffe2015}, oraz funkcję aktywacji, najczęściej ReLU lub jej gładkie odmiany, takie jak SiLU. Rozdzielczość map cech jest stopniowo zmniejszana przez splot z~krokiem większym niż 1 lub przez warstwy łączące (ang. \emph{pooling}). Dzięki temu kolejne warstwy obejmują coraz większy obszar obrazu. Pierwsze warstwy wykrywają proste wzorce, takie jak krawędzie i~zmiany jasności, a~głębsze łączą je w~złożone struktury, np. kontur tarczy nerwu wzrokowego czy przebieg pni naczyniowych.
+
+W~zadaniu klasyfikacji ostatnie mapy cech są uśredniane przestrzennie (ang. \emph{global average pooling}), a~otrzymany wektor trafia do warstwy w~pełni połączonej. Funkcja softmax zamienia jej wyjście na prawdopodobieństwa klas. Parametry sieci wyznacza się, minimalizując funkcję straty, najczęściej entropię krzyżową, za pomocą propagacji wstecznej i~metod gradientowych, takich jak SGD lub AdamW~\cite{loshchilov2019adamw}.
+
+\subsection{Uczenie transferowe i dostrajanie}\label{subsection:transfer}
+
+Głębokie sieci mają miliony parametrów, a~zbiory zdjęć dna oka z~etykietami jaskry liczą zwykle od kilkuset do kilku tysięcy obrazów. Uczenie od zera na tak małych zbiorach prowadzi do przeuczenia. Rozwiązaniem jest uczenie transferowe (ang. \emph{transfer learning}): model najpierw uczy się na dużym zbiorze ze zbliżonej dziedziny, a~następnie jest dostrajany (ang. \emph{fine-tuning}) do zadania docelowego.
+
+Najczęściej punktem wyjścia są wagi wytrenowane na zbiorze ImageNet, liczącym ponad milion obrazów w~tysiącu klas~\cite{deng2009}. Wczesne warstwy takiej sieci wykrywają ogólne cechy obrazu, które dobrze przenoszą się na inne zadania, a~głębsze warstwy są coraz silniej związane z~zadaniem źródłowym~\cite{yosinski2014}. Dlatego przy dostrajaniu stosuje się kilka strategii: zamrożenie części warstw i~uczenie tylko głowicy, dostrajanie całej sieci z~małym współczynnikiem uczenia albo różne współczynniki uczenia dla kolejnych warstw, malejące w~stronę wejścia.
+
+Zdjęcia dna oka różnią się jednak znacznie od fotografii przedmiotów codziennego użytku. Mają inną kolorystykę, stałą budowę i~subtelne cechy diagnostyczne. Odpowiedzią na tę różnicę dziedzin są modele bazowe (ang. \emph{foundation models}) uczone samonadzorowanie na dużych zbiorach obrazów medycznych bez etykiet. W~metodzie MAE (ang. \emph{Masked Autoencoder}) sieć uczy się odtwarzać losowo zasłonięte fragmenty obrazu~\cite{he2022mae}, a~w~metodzie DINOv2 uczy się spójnych reprezentacji różnych widoków tego samego obrazu~\cite{oquab2024dinov2}. Model RETFound został wytrenowany w~ten sposób na około 1,6~mln obrazów siatkówki, zdjęć dna oka i~skanów OCT, i~po dostrojeniu osiąga dobre wyniki w~wielu zadaniach okulistycznych, także przy niewielkiej liczbie etykiet~\cite{zhou2023retfound}.
+
+W~pracy wykorzystano kilka rodzajów inicjalizacji. Detektor YOLO11, wspólny dla obu wariantów potoku, startował z~wag uczonych na zbiorze COCO (podrozdział~\ref{section:detekcja}). W~potoku konwolucyjnym klasyfikatory przyjmują sześć kanałów wejściowych: obraz barwny i~trzy maski segmentacji. Dlatego ich pierwsza warstwa splotowa została rozszerzona z~3 do 6 kanałów. W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, a~sieć analizująca całe zdjęcie z~wag ImageNet.
+
+\textcolor{red}{\textit{Do rozszerzenia o~podejście Antka. Potrzeba info od Antka na temat: jakimi wagami startowały jego sieci (czy z~ImageNet) i~jak dodał do pierwszej warstwy trzy dodatkowe kanały na maski.}}
+
+\subsection{Architektury klasyfikacyjne}\label{subsection:architektury_klas}
+
+W~pracy wykorzystano architektury z~dwóch rodzin: sieci konwolucyjne oraz transformery wizyjne. Poniżej omówiono te, które zastosowano w~potokach diagnostycznych.
+
+\subsubsection*{ResNet}
+Zwiększanie głębokości sieci konwolucyjnych napotyka problem zanikającego gradientu i~degradacji dokładności. Sieć ResNet rozwiązuje go za pomocą połączeń rezydualnych~\cite{he2016resnet}: wyjście bloku ma postać $\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$, więc blok uczy się tylko poprawki względem wejścia. Pozwala to uczyć sieci liczące ponad sto warstw. Architektura ResNet jest też często używana jako enkoder w~sieciach segmentacji.
+
+\subsubsection*{EfficientNet}
+Mingxing Tan i~Quoc V. Le zauważyli, że dokładność sieci najlepiej rośnie, gdy jednocześnie i~w~ustalonych proporcjach zwiększa się jej głębokość, szerokość i~rozdzielczość wejścia~\cite{tan2019efficientnet}. Na tej zasadzie skalowania złożonego zbudowano rodzinę modeli B0--B7. Ich podstawowym elementem jest blok MBConv z~odwróconym wąskim gardłem, splotem głębokim (ang. \emph{depthwise}) i~mechanizmem uwagi kanałowej Squeeze-and-Excitation. Najmniejszy wariant B0 ma około 5,3~mln parametrów i~osiąga dokładność porównywalną z~kilkukrotnie większymi sieciami.
+
+\subsubsection*{Vision Transformer (ViT)}
+Alexey Dosovitskiy i~współautorzy przenieśli architekturę transformera z~przetwarzania języka naturalnego do analizy obrazów~\cite{dosovitskiy2021vit}. Obraz dzielony jest na kwadratowe fragmenty (np. $16 \times 16$ pikseli), które po rzutowaniu liniowym i~dodaniu kodowania pozycji traktowane są jak ciąg tokenów. Kolejne warstwy wykorzystują mechanizm samouwagi~\cite{vaswani2017}:
+\begin{equation}
+  \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left( \frac{Q K^{T}}{\sqrt{d_k}} \right) V,
+  \label{eq:attention}
+\end{equation}
+gdzie $Q$, $K$ i $V$ to macierze zapytań, kluczy i~wartości wyznaczone z~tokenów, a $d_k$ to wymiar kluczy. W~przeciwieństwie do splotu samouwaga od pierwszej warstwy łączy informacje z~całego obrazu. ViT nie ma jednak wbudowanych założeń o~lokalności, dlatego wymaga dużych zbiorów uczących lub wstępnego uczenia samonadzorowanego. Na architekturze ViT opiera się model RETFound, wykorzystany w~drugim wariancie potoku (podrozdział~\ref{subsection:transfer}).
+
+\subsubsection*{Swin Transformer}
+Sieć Swin ogranicza samouwagę do lokalnych okien, które w~kolejnych warstwach są przesuwane, aby informacja mogła przepływać między oknami~\cite{liu2021swin}. Tworzy przy tym hierarchię map cech o~malejącej rozdzielczości, podobnie jak sieci konwolucyjne. Koszt obliczeń rośnie liniowo z~rozmiarem obrazu, a~nie kwadratowo jak w~ViT.
+
+\subsubsection*{ConvNeXt}
+Zhuang Liu i~współautorzy pokazali, że klasyczna sieć konwolucyjna zmodernizowana rozwiązaniami zapożyczonymi z~transformerów osiąga podobne wyniki jak Swin~\cite{liu2022convnext}. Zmiany obejmują m.in. duże filtry $7 \times 7$ w~splocie głębokim, normalizację warstwową, funkcję GELU i~mniejszą liczbę warstw normalizacji i~aktywacji.
+
+\subsubsection*{Zastosowanie w~pracy}
+W~pracy zastosowano dwa podejścia do klasyfikacji.
+\begin{itemize}
+  \item \textbf{Potok konwolucyjny.} Klasyfikator przesiewowy to sieć EfficientNet-B0 z~sześciokanałowym wejściem. Stadium określa komitet trzech sieci: EfficientNet-B0, Swin-T i~ConvNeXt-T, których prawdopodobieństwa są uśredniane. Taki dobór łączy modele o~różnych założeniach, co zwykle zmniejsza korelację ich błędów.
+  \item \textbf{Wariant z~modelem bazowym.} Wycinek tarczy (448~px, kanały barwne i~kanał bezczerwony) analizuje transformer ViT-L/14 z~wagami RETFound, a~całe zdjęcie (512~px) sieć EfficientNet-B0. Cechy z~obu sieci są łączone i~trafiają do głowic wykrywania jaskry i~oceny stadium.
+\end{itemize}
+
+\subsection{Architektury segmentacji semantycznej}\label{subsection:architektury_seg}
+
+Segmentacja semantyczna polega na przypisaniu klasy każdemu pikselowi obrazu. W~pracy służy do wyznaczenia trzech struktur: naczyń krwionośnych, tarczy nerwu wzrokowego i~kielicha. Z~masek tarczy i~kielicha obliczany jest współczynnik vCDR, a~wszystkie maski są dodatkowymi danymi wejściowymi dla klasyfikatorów.
+
+Pierwsze sieci segmentacyjne powstały przez zastąpienie warstw w~pełni połączonych sieci klasyfikacyjnej warstwami splotowymi i~dodanie warstw zwiększających rozdzielczość~\cite{long2015fcn}. Problemem tego podejścia jest utrata szczegółów przestrzennych w~głębokich warstwach, co szczególnie szkodzi przy cienkich strukturach, takich jak drobne naczynia.
+
+\subsubsection*{U-Net}
+Architektura U-Net, zaproponowana do segmentacji obrazów biomedycznych, ma kształt litery U~\cite{ronneberger2015}. Enkoder stopniowo zmniejsza rozdzielczość i~wydobywa cechy, a~dekoder ją odtwarza. Kluczowe są połączenia skrótowe (ang. \emph{skip connections}), które przekazują mapy cech z~enkodera bezpośrednio do dekodera na tym samym poziomie rozdzielczości. Dzięki nim dekoder łączy informację semantyczną z~głębokich warstw z~dokładnym położeniem krawędzi z~warstw płytkich. U-Net dobrze działa nawet przy niewielkiej liczbie obrazów uczących, dlatego stał się standardem w~obrazowaniu medycznym.
+
+\subsubsection*{UNet++}
+W~sieci UNet++ proste połączenia skrótowe zastąpiono zagnieżdżonymi, gęsto połączonymi blokami splotowymi~\cite{zhou2018unetpp}. Mapy cech enkodera są przetwarzane stopniowo, zanim trafią do dekodera. Zmniejsza to różnicę semantyczną między łączonymi mapami i~zwykle poprawia dokładność granic obiektów, co jest istotne przy nieostrej krawędzi kielicha.
+
+W~obu architekturach enkoderem może być dowolna sieć klasyfikacyjna z~wagami wstępnie wytrenowanymi na ImageNet, np. ResNet lub EfficientNet (podrozdział~\ref{subsection:architektury_klas}). Pozwala to wykorzystać uczenie transferowe także w~segmentacji.
+
+\subsubsection*{Funkcja straty}
+Struktury segmentowane na zdjęciu dna oka zajmują niewielką część obrazu: naczynia około 10\% pikseli, a~kielich jeszcze mniej. Przy zwykłej entropii krzyżowej model może osiągnąć niską stratę, oznaczając prawie wszystko jako tło. Dlatego stosuje się stratę Dice~\cite{milletari2016vnet}, opartą na współczynniku podobieństwa masek, albo jej sumę z~binarną entropią krzyżową:
+\begin{equation}
+  L_{Dice} = 1 - \frac{2 \sum_i p_i g_i + \varepsilon}{\sum_i p_i + \sum_i g_i + \varepsilon},
+  \label{eq:dice_loss}
+\end{equation}
+gdzie $p_i$ to przewidziane prawdopodobieństwo dla piksela $i$, $g_i$ to wartość maski referencyjnej, a $\varepsilon$ to mała stała zapobiegająca dzieleniu przez zero.
+
+\subsubsection*{Zastosowanie w~pracy}
+W~pracy zastosowano dwa podejścia do segmentacji.
+\begin{itemize}
+  \item \textbf{Potok konwolucyjny.} Naczynia segmentuje sieć U-Net z~enkoderem ResNet34, a~tarczę i~kielich sieć UNet++ z~enkoderem EfficientNet-B4.
+  \item \textbf{Wariant z~modelem bazowym.} Naczynia segmentuje sieć U-Net z~enkoderem EfficientNet-B4, uczona na fragmentach 768~px obrazu przeskalowanego do 1536~px, ze stratą będącą sumą BCE, Dice i~clDice. Strata clDice dodatkowo nagradza zachowanie ciągłości cienkich naczyń~\cite{shit2021cldice}. Tarczę i~kielich segmentuje zespół sześciu sieci UNet++ z~różnymi enkoderami (EfficientNet-B4 i~EfficientNetV2-M), w~tym dwiema sieciami pracującymi na obrazie we współrzędnych biegunowych. Strata to suma $0{,}6 \cdot L_{Dice}$ i $0{,}4 \cdot L_{BCE}$.
+\end{itemize}
+Szczegóły uczenia opisano w~podrozdziałach~\ref{section:naczynia} i~\ref{section:tarcza}.
+
+\textcolor{red}{\textit{Potrzeba info od Antka na temat: na jakich danych uczył sieci do naczyń i~do tarczy z~kielichem oraz jakiej funkcji straty użył.}}
 
 \subsection{Detekcja obiektów}\label{subsection:detekcja_teoria}
 
@@ -355,7 +463,37 @@ gdzie $\rho(\mathbf{b}, \mathbf{b}^{gt})$ oznacza odległość euklidesową mię
 
 Ponieważ model formułuje predykcje dla tysięcy pozycji jednocześnie, ten sam obiekt jest zwykle wskazywany przez wiele nakładających się ramek. Wynik końcowy otrzymuje się w~dwóch krokach. Najpierw odrzucane są ramki, których współczynnik pewności jest niższy od zadanego progu. Następnie stosowany jest algorytm tłumienia niemaksymalnego NMS (ang. \emph{Non-Maximum Suppression}): spośród ramek, których wzajemne IoU przekracza ustalony próg, zachowywana jest tylko ta o~najwyższym współczynniku pewności.
 
-\subsection{Wyjaśnialność modeli i metoda Grad-CAM}
+\subsection{Wyjaśnialność modeli i metoda Grad-CAM}\label{subsection:gradcam_teoria}
+
+Głębokie sieci neuronowe nie podają uzasadnienia swoich decyzji, a~w~zastosowaniach medycznych lekarz powinien móc ocenić, czy model oparł się na właściwych przesłankach. Metody wyjaśnialności (ang. \emph{explainable artificial intelligence}, XAI) pozwalają m.in. wskazać obszary obrazu, które najbardziej wpłynęły na wynik. W~przypadku jaskry oczekuje się, że będzie to tarcza nerwu wzrokowego i~jej bezpośrednie otoczenie. Mapa skupiona w~innym miejscu może oznaczać, że model nauczył się przypadkowej zależności w~danych.
+
+Najczęściej stosowaną metodą jest Grad-CAM (ang. \emph{Gradient-weighted Class Activation Mapping})~\cite{selvaraju2017}. Wykorzystuje ona mapy cech $A^k$ ostatniej warstwy przestrzennej sieci oraz gradient wyniku $y^c$ dla wybranej klasy $c$. Najpierw dla każdej mapy cech wyznaczana jest waga równa średniemu gradientowi:
+\begin{equation}
+  \alpha_k^c = \frac{1}{Z} \sum_{i} \sum_{j} \frac{\partial y^c}{\partial A_{ij}^k},
+  \label{eq:gradcam_alpha}
+\end{equation}
+gdzie $Z$ to liczba elementów mapy. Następnie mapy są sumowane z~tymi wagami, a~ujemne wartości obcinane:
+\begin{equation}
+  L_{\mathrm{Grad\text{-}CAM}}^c = \mathrm{ReLU}\Big( \sum_k \alpha_k^c A^k \Big).
+  \label{eq:gradcam}
+\end{equation}
+Otrzymaną mapę skaluje się do rozmiaru obrazu wejściowego i~nakłada na niego jako mapę cieplną. Funkcja ReLU zostawia tylko obszary, które zwiększają wynik dla klasy $c$.
+
+Metoda ma kilka ograniczeń, które trzeba uwzględnić przy interpretacji:
+\begin{itemize}
+  \item \textbf{Niska rozdzielczość.} Ostatnie mapy cech mają zwykle rozmiar $7 \times 7$ lub $14 \times 14$, więc mapa wskazuje obszar, a~nie konkretną strukturę.
+  \item \textbf{Wybór warstwy i~celu.} Wynik zależy od tego, z~której warstwy pobiera się mapy oraz względem jakiej wielkości liczy się gradient. Przy kilku klasach lepiej liczyć gradient różnicy wyniku klasy przewidzianej i~konkurencyjnej niż samego wyniku jednej klasy.
+  \item \textbf{Szum.} Mapa bywa niestabilna. Metoda SmoothGrad uśredniająca mapy dla kilku zaszumionych kopii obrazu ogranicza ten efekt~\cite{smilkov2017}. Odmiana Grad-CAM++ lepiej radzi sobie z~kilkoma obszarami istotnymi na jednym obrazie~\cite{chattopadhay2018}.
+  \item \textbf{Transformery.} W~sieci ViT mapy cech to ciąg tokenów. Grad-CAM stosuje się po odrzuceniu tokenu klasy i~ułożeniu pozostałych tokenów w~siatkę odpowiadającą fragmentom obrazu.
+\end{itemize}
+
+Atrakcyjny wygląd mapy nie dowodzi, że wyjaśnia ona działanie modelu. Julius Adebayo i~współautorzy pokazali, że niektóre metody dają podobne mapy nawet dla sieci z~losowymi wagami~\cite{adebayo2018}. Dlatego mapy należy weryfikować. Wykorzystuje się do tego test z~losowymi wagami, w~którym mapa powinna przestać przypominać oryginał, oraz test zasłaniania~\cite{zeiler2014}. W~teście zasłaniania zakrywa się obszar wskazany przez mapę i~sprawdza, czy pewność modelu spada. Obie weryfikacje zastosowano w~pracy, a~ich wyniki przedstawiono w~podrozdziale~\ref{section:gradcam_wyniki}.
+
+W~pracy zastosowano dwa podejścia do wyjaśniania decyzji.
+\begin{itemize}
+  \item \textbf{Potok konwolucyjny.} Dla każdej sieci z~komitetu wyznaczane są równolegle cztery mapy: Grad-CAM, Grad-CAM++, Eigen-CAM, oparta na składowych głównych map cech~\cite{muhammad2020eigencam}, oraz Input~$\times$~Gradient, czyli iloczyn wejścia i~gradientu~\cite{shrikumar2017}. Mapy są rzutowane z~wycinka tarczy na pełne zdjęcie dna oka.
+  \item \textbf{Wariant z~modelem bazowym.} Grad-CAM jest liczony na tokenach ostatniej warstwy transformera ViT-L. Dla każdej mapy mierzony jest udział jej wartości przypadający na tarczę i~pierścień wokół niej. Mapę weryfikuje się testem z~losowymi wagami i~testem zasłaniania tarczy.
+\end{itemize}
 
 \section{Metryki oceny modeli}\label{section:metryki}
 
@@ -900,6 +1038,136 @@ Ultralytics, kod źródłowy modułu \texttt{ultralytics/engine/trainer.py} (met
 
 \bibitem{bochkovskiy2020yolov4}
 A.~Bochkovskiy, C.-Y.~Wang, H.-Y.~M.~Liao, \emph{YOLOv4: Optimal speed and accuracy of object detection}, arXiv preprint arXiv:2004.10934, 2020.
+
+\bibitem{hodapp1993}
+Hodapp E., Parrish R.\,K., Anderson D.\,R.,
+\emph{Clinical Decisions in Glaucoma},
+Mosby, St. Louis, 1993.
+
+\bibitem{kerrigan2000}
+Kerrigan-Baumrind L.\,A., Quigley H.\,A., Pease M.\,E., Kerrigan D.\,F., Mitchell R.\,S.,
+\emph{Number of Ganglion Cells in Glaucoma Eyes Compared with Threshold Visual Field Tests in the Same Persons},
+Investigative Ophthalmology \& Visual Science, 2000, vol.~41, nr~3, s.~741--748.
+
+\bibitem{lecun1998}
+LeCun Y., Bottou L., Bengio Y., Haffner P.,
+\emph{Gradient-Based Learning Applied to Document Recognition},
+Proceedings of the IEEE, 1998, vol.~86, nr~11, s.~2278--2324.
+
+\bibitem{goodfellow2016}
+Goodfellow I., Bengio Y., Courville A.,
+\emph{Deep Learning},
+MIT Press, Cambridge, 2016.
+
+\bibitem{ioffe2015}
+Ioffe S., Szegedy C.,
+\emph{Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift},
+International Conference on Machine Learning (ICML), 2015, s.~448--456.
+
+\bibitem{deng2009}
+Deng J., Dong W., Socher R., Li L.-J., Li K., Fei-Fei L.,
+\emph{ImageNet: A Large-Scale Hierarchical Image Database},
+IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2009, s.~248--255.
+
+\bibitem{yosinski2014}
+Yosinski J., Clune J., Bengio Y., Lipson H.,
+\emph{How Transferable Are Features in Deep Neural Networks?},
+Advances in Neural Information Processing Systems (NeurIPS), 2014, vol.~27.
+
+\bibitem{he2022mae}
+He K., Chen X., Xie S., Li Y., Doll\'ar P., Girshick R.,
+\emph{Masked Autoencoders Are Scalable Vision Learners},
+IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022, s.~16000--16009.
+
+\bibitem{oquab2024dinov2}
+Oquab M., Darcet T., Moutakanni T. i in.,
+\emph{DINOv2: Learning Robust Visual Features without Supervision},
+Transactions on Machine Learning Research, 2024.
+
+\bibitem{zhou2023retfound}
+Zhou Y., Chia M.\,A., Wagner S.\,K. i in.,
+\emph{A Foundation Model for Generalizable Disease Detection from Retinal Images},
+Nature, 2023, vol.~622, s.~156--163.
+
+\bibitem{he2016resnet}
+He K., Zhang X., Ren S., Sun J.,
+\emph{Deep Residual Learning for Image Recognition},
+IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, s.~770--778.
+
+\bibitem{tan2019efficientnet}
+Tan M., Le Q.\,V.,
+\emph{EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks},
+International Conference on Machine Learning (ICML), 2019, s.~6105--6114.
+
+\bibitem{dosovitskiy2021vit}
+Dosovitskiy A., Beyer L., Kolesnikov A. i in.,
+\emph{An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+International Conference on Learning Representations (ICLR), 2021.
+
+\bibitem{vaswani2017}
+Vaswani A., Shazeer N., Parmar N. i in.,
+\emph{Attention Is All You Need},
+Advances in Neural Information Processing Systems (NeurIPS), 2017, vol.~30.
+
+\bibitem{liu2021swin}
+Liu Z., Lin Y., Cao Y. i in.,
+\emph{Swin Transformer: Hierarchical Vision Transformer Using Shifted Windows},
+IEEE/CVF International Conference on Computer Vision (ICCV), 2021, s.~10012--10022.
+
+\bibitem{liu2022convnext}
+Liu Z., Mao H., Wu C.-Y., Feichtenhofer C., Darrell T., Xie S.,
+\emph{A ConvNet for the 2020s},
+IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022, s.~11976--11986.
+
+\bibitem{long2015fcn}
+Long J., Shelhamer E., Darrell T.,
+\emph{Fully Convolutional Networks for Semantic Segmentation},
+IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2015, s.~3431--3440.
+
+\bibitem{zhou2018unetpp}
+Zhou Z., Rahman Siddiquee M.\,M., Tajbakhsh N., Liang J.,
+\emph{UNet++: A Nested U-Net Architecture for Medical Image Segmentation},
+Deep Learning in Medical Image Analysis (DLMIA), Lecture Notes in Computer Science, vol.~11045, Springer, 2018, s.~3--11.
+
+\bibitem{milletari2016vnet}
+Milletari F., Navab N., Ahmadi S.-A.,
+\emph{V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation},
+International Conference on 3D Vision (3DV), 2016, s.~565--571.
+
+\bibitem{shit2021cldice}
+Shit S., Paetzold J.\,C., Sekuboyina A. i in.,
+\emph{clDice -- a Novel Topology-Preserving Loss Function for Tubular Structure Segmentation},
+IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2021, s.~16560--16569.
+
+\bibitem{smilkov2017}
+Smilkov D., Thorat N., Kim B., Vi\'egas F., Wattenberg M.,
+\emph{SmoothGrad: Removing Noise by Adding Noise},
+arXiv preprint arXiv:1706.03825, 2017.
+
+\bibitem{chattopadhay2018}
+Chattopadhay A., Sarkar A., Howlader P., Balasubramanian V.\,N.,
+\emph{Grad-CAM++: Generalized Gradient-Based Visual Explanations for Deep Convolutional Networks},
+IEEE Winter Conference on Applications of Computer Vision (WACV), 2018, s.~839--847.
+
+\bibitem{muhammad2020eigencam}
+Muhammad M.\,B., Yeasin M.,
+\emph{Eigen-CAM: Class Activation Map Using Principal Components},
+International Joint Conference on Neural Networks (IJCNN), 2020.
+
+\bibitem{shrikumar2017}
+Shrikumar A., Greenside P., Kundaje A.,
+\emph{Learning Important Features Through Propagating Activation Differences},
+International Conference on Machine Learning (ICML), 2017, s.~3145--3153.
+
+\bibitem{adebayo2018}
+Adebayo J., Gilmer J., Muelly M., Goodfellow I., Hardt M., Kim B.,
+\emph{Sanity Checks for Saliency Maps},
+Advances in Neural Information Processing Systems (NeurIPS), 2018, vol.~31.
+
+\bibitem{zeiler2014}
+Zeiler M.\,D., Fergus R.,
+\emph{Visualizing and Understanding Convolutional Networks},
+European Conference on Computer Vision (ECCV), Lecture Notes in Computer Science, vol.~8689, Springer, 2014, s.~818--833.
 
 \end{thebibliography}
 
