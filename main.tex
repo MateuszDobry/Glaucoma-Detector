@@ -497,20 +497,92 @@ W~pracy zastosowano dwa podejścia do wyjaśniania decyzji.
 
 \section{Metryki oceny modeli}\label{section:metryki}
 
-\subsection{Metryki klasyfikacji}
+W~celu przeprowadzenia wiarygodnej analizy wyników systemu komputerowego wspomagania diagnostyki medycznej kluczowy jest wybór odpowiednich metryk ewaluacyjnych. Istotne jest, aby uwzględniały one niezrównoważenie klas chorobowych oraz wysoki koszt wyników fałszywie ujemnych, które oznaczają przeoczenie choroby. Ponieważ poszczególne moduły potoku diagnostycznego realizują różne zadania, ewaluację podzielono na trzy obszary: ocenę klasyfikatorów przesiewowego i~stopniującego (podrozdziały~\ref{subsection:metryki_klasyfikacji} i~\ref{subsection:roc}), ocenę dokładności geometrycznej segmentacji struktur anatomicznych dna oka (podrozdział~\ref{subsection:metryki_segmentacji}) oraz ocenę detekcji obszaru tarczy nerwu wzrokowego (podrozdział~\ref{subsection:metryki_detekcji}).
 
-\subsection{Krzywa ROC i pole pod krzywą}
+\subsection{Metryki klasyfikacji - Antoni Naczke}\label{subsection:metryki_klasyfikacji}
 
-\subsection{Metryki segmentacji}
+Podstawą oceny klasyfikatora binarnego jest macierz pomyłek, zestawiająca klasy przewidziane z~rzeczywistymi~\cite{fawcett2006}. W~zadaniu przesiewowym klasą pozytywną jest jaskra, a~w~zadaniu oceny stadium jaskra zaawansowana. Wyróżnia się cztery rodzaje wyników: prawdziwie pozytywne (ang. \emph{true positive}, TP), fałszywie pozytywne (ang. \emph{false positive}, FP), prawdziwie negatywne (ang. \emph{true negative}, TN) i~fałszywie negatywne (ang. \emph{false negative}, FN). Najbardziej intuicyjną miarą jest trafność (ang. \emph{accuracy}), czyli odsetek poprawnie zaklasyfikowanych przypadków:
+\begin{equation}
+  ACC = \frac{TP + TN}{TP + TN + FP + FN}.
+  \label{eq:acc}
+\end{equation}
+
+Przy niezrównoważonych klasach trafność może być jednak myląca. Jeżeli 95\% zdjęć w~zbiorze przedstawia oczy zdrowe, a~zaledwie 5\% oczy chorych, to model uznający każde zdjęcie za zdrowe uzyska trafność 95\%, choć nie wykryje żadnego przypadku jaskry. Pełniejszy obraz dają czułość (ang. \emph{sensitivity}), czyli odsetek wykrytych przypadków choroby, oraz swoistość (ang. \emph{specificity}), czyli odsetek poprawnie rozpoznanych przypadków zdrowych~\cite{altman1994}:
+\begin{equation}
+  SE = \frac{TP}{TP + FN}, \qquad
+  SP = \frac{TN}{TN + FP}.
+  \label{eq:se_sp}
+\end{equation}
+W~badaniach przesiewowych istotniejsza jest czułość, ponieważ przeoczenie jaskry jest znacznie poważniejszym błędem niż skierowanie zdrowej osoby na dodatkową wizytę okulistyczną. Wyniki niezależne od proporcji klas w~zbiorze testowym pozwala porównywać trafność zrównoważona (ang. \emph{balanced accuracy}):
+\begin{equation}
+  BACC = \frac{SE + SP}{2}.
+  \label{eq:bacc}
+\end{equation}
+
+Uzupełnieniem jest miara F1, czyli średnia harmoniczna precyzji $P = \frac{TP}{TP+FP}$ i~czułości~\cite{sokolova2009}. Wyznacza się ją dla każdej klasy osobno, a~następnie uśrednia, otrzymując miarę F1-macro, w~której każda klasa jest jednakowo istotna:
+\begin{equation}
+  F_1^{macro} = \frac{1}{K} \sum_{k=1}^{K} \frac{2 \, P_k \, SE_k}{P_k + SE_k},
+  \label{eq:f1macro}
+\end{equation}
+gdzie $K$ oznacza liczbę klas.
+
+Żadna z~omówionych miar nie opisuje w~pełni jakości klasyfikatora, dlatego w~pracy wyniki przedstawiono jako ich zestaw, wraz z~macierzą pomyłek. Wszystkie te miary mają jednak wspólne ograniczenie: zależą od progu decyzyjnego, powyżej którego wynik modelu uznaje się za pozytywny. Ten sam model może więc osiągać różne wartości czułości i~swoistości w~zależności od przyjętego progu. Ocenę niezależną od jego wyboru umożliwia krzywa ROC, omówiona w~kolejnym podrozdziale.
+
+\subsection{Krzywa ROC i pole pod krzywą - Antoni Naczke}\label{subsection:roc}
+
+Klasyfikator przypisuje pacjenta do danej klasy, porównując zwrócone przez model prawdopodobieństwo klasy pozytywnej z~progiem decyzyjnym. Próg ten bezpośrednio wpływa na czułość i~swoistość: jego obniżenie sprawia, że model częściej wskazuje chorobę, co zwiększa czułość kosztem swoistości. Krzywa ROC (ang. \emph{Receiver Operating Characteristic}) przedstawia tę zależność dla wszystkich możliwych progów. Każdy próg wyznacza jeden punkt wykresu, na którego osi pionowej odkłada się czułość, a~na osi poziomej odsetek wyników fałszywie pozytywnych, równy $1 - SP$ (rysunek~\ref{fig:roc_przyklad}). Klasyfikator losowy daje krzywą pokrywającą się z~przekątną wykresu, a~klasyfikator idealny przechodzi przez jego lewy górny róg.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{img/roc_przyklad.pdf}
+  \caption{Przykładowe krzywe ROC dwóch klasyfikatorów o~różnej zdolności rozdzielania klas oraz krzywa klasyfikatora losowego (dane syntetyczne, opracowanie własne)}
+  \label{fig:roc_przyklad}
+\end{figure}
+
+Pole pod krzywą ROC nazywane jest AUC (ang. \emph{Area Under the Curve}) i~przyjmuje wartości z~przedziału $[0, 1]$. Można je interpretować jako prawdopodobieństwo, że losowo wybrany przypadek pozytywny otrzyma od modelu wyższy wynik niż losowo wybrany przypadek negatywny:
+\begin{equation}
+  AUC = \frac{1}{n_{+} \, n_{-}} \sum_{i \in \mathcal{P}} \sum_{j \in \mathcal{N}} \mathbf{1}\left( s_i, s_j \right),
+  \label{eq:auc}
+\end{equation}
+gdzie $\mathcal{P}$ i~$\mathcal{N}$ to zbiory przypadków pozytywnych i~negatywnych o~liczebnościach $n_{+}$ i~$n_{-}$, $s_i$ to wynik modelu dla przypadku $i$, a~funkcja $\mathbf{1}(s_i, s_j)$ przyjmuje wartość 1, gdy $s_i > s_j$, wartość $\frac{1}{2}$ przy remisie i~0 w~pozostałych przypadkach. Wartość 0,5 odpowiada klasyfikatorowi losowemu, a~wartość 1 idealnemu rozdzieleniu klas.
+
+\subsection{Metryki segmentacji - Antoni Naczke}\label{subsection:metryki_segmentacji}
+
+Skuteczność segmentacji ocenia się poprzez porównanie piksel po pikselu maski przewidzianej $A$ z~maską referencyjną $B$ (ang. \emph{ground truth}). Jedną z~podstawowych metryk podobieństwa dwóch masek jest współczynnik IoU (ang. \emph{Intersection over Union}), definiowany jako stosunek liczby pikseli wspólnych do liczby pikseli należących do którejkolwiek z~masek:
+\begin{equation}
+  \mathrm{IoU}(A, B) = \frac{|A \cap B|}{|A \cup B|} = \frac{TP}{TP + FP + FN},
+  \label{eq:iou}
+\end{equation}
+gdzie TP, FP i~FN liczone są na poziomie pikseli. Wartość 0 oznacza maski rozłączne, a~wartość 1 maski identyczne.
+
+W~obrazowaniu medycznym częściej stosowany jest jednak współczynnik Dice~\cite{taha2015}, w~którym część wspólna masek liczona jest podwójnie:
+\begin{equation}
+  \mathrm{Dice}(A, B) = \frac{2 \, |A \cap B|}{|A| + |B|} = \frac{2 \, TP}{2 \, TP + FP + FN}.
+  \label{eq:dice}
+\end{equation}
+Dzięki temu przywiązuje on mniejszą wagę do niewielkich błędów, a~jego wartość jest zawsze większa lub równa wartości IoU.
+
+Żadna z~tych miar nie uwzględnia pikseli prawdziwie negatywnych. Jest to ich zaleta, ponieważ segmentowane struktury zajmują zwykle nie więcej niż około 10\% obrazu. Zwykła trafność pikselowa byłaby w~takim przypadku sztucznie zawyżona przez dominujące tło i~przekraczałaby 90\% nawet dla pustej maski.
+
+W~przypadku segmentacji naczyń krwionośnych istotne jest, aby model wykrywał również cienkie naczynia, nie przerywając ich ciągłości. Utrata kilku pikseli w~miejscu przerwania naczynia nieznacznie zmienia wartość Dice, lecz dla analizy struktury sieci naczyniowej ma istotne znaczenie. Dlatego dodatkowo stosuje się miarę clDice~\cite{shit2021cldice}, która porównuje szkielety masek. Dla szkieletów $S_A$ i~$S_B$ masek $A$ i~$B$:
+\begin{equation}
+  T_{prec} = \frac{|S_A \cap B|}{|S_A|}, \qquad
+  T_{sens} = \frac{|S_B \cap A|}{|S_B|}, \qquad
+  \mathrm{clDice} = \frac{2 \, T_{prec} \, T_{sens}}{T_{prec} + T_{sens}}.
+  \label{eq:cldice}
+\end{equation}
+Wartość $T_{prec}$ określa, jaka część szkieletu przewidzianych naczyń leży wewnątrz maski referencyjnej, a~wartość $T_{sens}$ określa, jaka część szkieletu naczyń referencyjnych została pokryta przez predykcję.
+
+W~przypadku segmentacji tarczy i~kielicha istotna jest nie tylko jakość masek, wykorzystywanych jako dodatkowe wejście klasyfikatorów, lecz również dokładność wyznaczanego na ich podstawie współczynnika vCDR (podrozdział~\ref{subsection:diagnostyka}). Do jej oceny wykorzystano średni błąd bezwzględny (ang. \emph{Mean Absolute Error}, MAE):
+\begin{equation}
+  \mathrm{MAE}_{vCDR} = \frac{1}{N} \sum_{i=1}^{N} \left| vCDR_i - \widehat{vCDR}_i \right|,
+  \label{eq:mae_vcdr}
+\end{equation}
+gdzie $vCDR_i$ to wartość wyznaczona z~maski referencyjnej, $\widehat{vCDR}_i$ to wartość wyznaczona z~maski przewidzianej dla obrazu $i$, a~$N$ to liczba obrazów. Miara ta wyrażona jest w~tych samych jednostkach co vCDR, dzięki czemu można ją bezpośrednio odnieść do wartości stosowanych klinicznie, na przykład do progu asymetrii między oczami wynoszącego 0,2.
 
 \subsection{Metryki detekcji}\label{subsection:metryki_detekcji}
 
-Ocena detektora wymaga rozstrzygnięcia, czy przewidziana ramka odpowiada obiektowi rzeczywistemu. Podstawową miarą zgodności dwóch ramek jest współczynnik IoU (ang. \emph{Intersection over Union}), definiowany jako stosunek pola części wspólnej ramki przewidzianej $B_p$ i~ramki referencyjnej $B_{gt}$ do pola ich sumy:
-\begin{equation}
-  \mathrm{IoU}(B_p, B_{gt}) = \frac{|B_p \cap B_{gt}|}{|B_p \cup B_{gt}|}.
-  \label{eq:iou}
-\end{equation}
-Współczynnik przyjmuje wartości z~przedziału $[0, 1]$: wartość 0 oznacza ramki rozłączne, a~wartość 1~-- ramki identyczne. Predykcję uznaje się za prawdziwie pozytywną (TP), jeżeli wskazuje właściwą klasę, a~jej IoU z~jeszcze nieprzypisaną ramką referencyjną jest nie mniejsze niż przyjęty próg $t$. Predykcje niespełniające tego warunku są wynikami fałszywie pozytywnymi (FP), a~obiekty rzeczywiste, którym nie przypisano żadnej predykcji~-- wynikami fałszywie negatywnymi (FN). W~zadaniu detekcji nie definiuje się wyników prawdziwie negatywnych, ponieważ liczba obszarów obrazu niezawierających obiektu jest praktycznie nieograniczona.
+Ocena detektora wymaga rozstrzygnięcia, czy przewidziana ramka odpowiada obiektowi rzeczywistemu. Podstawową miarą zgodności ramki przewidzianej $B_p$ i~ramki referencyjnej $B_{gt}$ jest współczynnik IoU, zdefiniowany wzorem~\eqref{eq:iou}, w~którym zbiorami są obszary obu ramek. Współczynnik przyjmuje wartości z~przedziału $[0, 1]$: wartość 0 oznacza ramki rozłączne, a~wartość 1~-- ramki identyczne. Predykcję uznaje się za prawdziwie pozytywną (TP), jeżeli wskazuje właściwą klasę, a~jej IoU z~jeszcze nieprzypisaną ramką referencyjną jest nie mniejsze niż przyjęty próg $t$. Predykcje niespełniające tego warunku są wynikami fałszywie pozytywnymi (FP), a~obiekty rzeczywiste, którym nie przypisano żadnej predykcji~-- wynikami fałszywie negatywnymi (FN). W~zadaniu detekcji nie definiuje się wyników prawdziwie negatywnych, ponieważ liczba obszarów obrazu niezawierających obiektu jest praktycznie nieograniczona.
 
 Na podstawie tych wielkości wyznacza się precyzję (ang. \emph{precision}) i~czułość (ang. \emph{recall}), a~także ich średnią harmoniczną, czyli miarę F1:
 \begin{equation}
@@ -801,7 +873,7 @@ Przebieg uczenia detektora YOLO11s w~ciągu 50 epok przedstawiono na rysunku~\re
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{yolo11_wykresy_uczenia.png}
+  \includegraphics[width=\textwidth]{img/yolo11_wykresy_uczenia.png}
   \caption{Przebieg uczenia detektora YOLO11s: składniki funkcji straty na zbiorze uczącym (\texttt{train}) i~walidacyjnym (\texttt{val}) oraz miary jakości detekcji na zbiorze walidacyjnym w~kolejnych epokach}
   \label{fig:yolo_wykresy}
 \end{figure}
@@ -1168,6 +1240,30 @@ Advances in Neural Information Processing Systems (NeurIPS), 2018, vol.~31.
 Zeiler M.\,D., Fergus R.,
 \emph{Visualizing and Understanding Convolutional Networks},
 European Conference on Computer Vision (ECCV), Lecture Notes in Computer Science, vol.~8689, Springer, 2014, s.~818--833.
+
+\bibitem{fawcett2006}
+Fawcett T.,
+\emph{An Introduction to ROC Analysis},
+Pattern Recognition Letters, 2006, vol.~27, nr~8, s.~861--874.
+Dostępny online: \url{https://doi.org/10.1016/j.patrec.2005.10.010}.
+
+\bibitem{altman1994}
+Altman D.\,G., Bland J.\,M.,
+\emph{Diagnostic Tests 1: Sensitivity and Specificity},
+BMJ, 1994, vol.~308, nr~6943, s.~1552.
+Dostępny online: \url{https://doi.org/10.1136/bmj.308.6943.1552}.
+
+\bibitem{sokolova2009}
+Sokolova M., Lapalme G.,
+\emph{A Systematic Analysis of Performance Measures for Classification Tasks},
+Information Processing \& Management, 2009, vol.~45, nr~4, s.~427--437.
+Dostępny online: \url{https://doi.org/10.1016/j.ipm.2009.03.002}.
+
+\bibitem{taha2015}
+Taha A.\,A., Hanbury A.,
+\emph{Metrics for Evaluating 3D Medical Image Segmentation: Analysis, Selection, and Tool},
+BMC Medical Imaging, 2015, vol.~15, art.~29.
+Dostępny online: \url{https://doi.org/10.1186/s12880-015-0068-x}.
 
 \end{thebibliography}
 
