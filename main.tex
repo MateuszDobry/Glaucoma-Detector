@@ -317,7 +317,7 @@ Kolejnymi kluczowymi cechami morfologicznymi są zachowanie reguły ISNT oraz uk
 
 Z~perspektywy komputerowej analizy obrazu fotografia dna oka stawia przed algorytmami szereg wyzwań technicznych~\cite{almazroa2015}. Kontrast na granicy kielicha bywa znikomy, a~sama krawędź jest często nieostra lub przesłonięta przez gęstą sieć naczyniową. Jakość obrazów wykazuje dużą zmienność zależną od typu funduskamery, rozdzielczości sensora, precyzji doświetlenia, szerokości źrenicy pacjenta oraz przejrzystości ośrodków optycznych oka. Różnice sprzętowe i~populacyjne prowadzą do istotnego zjawiska przesunięcia dziedziny (ang. \emph{domain shift}), negatywnie wpływającego na generalizację modeli~\cite{wu2023}. Dodatkowo same etykiety referencyjne (ang. \emph{ground truth}) obarczone są niepewnością, ponieważ nawet doświadczeni eksperci wykazują zauważalną zmienność subiektywną w~manualnym wyznaczaniu granic struktur tarczy~\cite{almazroa2015}, a~definitywne rozpoznanie kliniczne wymaga uwzględnienia parametrów spoza samego obrazu fotograficznego. Rodzi to bezpośrednie konsekwencje dla procedury przygotowania zbiorów uczących oraz rzetelnej ewaluacji modeli głębokich.
 
-\subsection{Stadia zaawansowania jaskry}\label{subsection:stadia}
+\subsection{Stadia zaawansowania jaskry - Mateusz Dobry, Antoni Naczke}\label{subsection:stadia}
 
 Stopień zaawansowania jaskry określa się w~praktyce klinicznej przede wszystkim na podstawie uszkodzenia czynnościowego, czyli ubytków w~polu widzenia mierzonych perymetrią statyczną~\cite{egs2021}. Podstawową miarą jest wskaźnik MD (ang. \emph{Mean Deviation}), czyli średnie odchylenie czułości siatkówki w~badanych punktach od wartości prawidłowych dla wieku, wyrażone w~decybelach. Im bardziej ujemna wartość MD, tym rozleglejsze uszkodzenie.
 
@@ -325,15 +325,13 @@ Najczęściej stosowanym podziałem jest skala opracowana przez Elizabeth Hodapp
 \begin{itemize}
   \item \textbf{wczesne:} MD nie niższe niż $-6$~dB,
   \item \textbf{umiarkowane:} MD od $-6$ do $-12$~dB,
-  \item \textbf{zaawansowane:} MD poniżej $-12$~dB.
+  \item \textbf{ciężka:} MD poniżej $-12$~dB.
 \end{itemize}
 Klasyfikację uzupełniają kryteria dotyczące liczby punktów o~obniżonej czułości oraz zajęcia centralnych $5^\circ$ pola widzenia. Richard P. Mills i~współautorzy rozszerzyli ten podział do sześciu stadiów, od stanu przedklinicznego do stadium końcowego, w~którym badanie pola widzenia nie jest już możliwe~\cite{mills2006}.
 
-Stopień uszkodzenia można też oceniać strukturalnie, na podstawie wyglądu tarczy nerwu wzrokowego. Przykładem jest skala DDLS (ang. \emph{Disc Damage Likelihood Scale}), która opisuje najwęższe miejsce rąbka nerwowo-siatkówkowego względem średnicy tarczy i~uwzględnia jej wielkość~\cite{spaeth2002}. Ocena strukturalna i~czynnościowa nie zawsze są zgodne. Uszkodzenie strukturalne zwykle wyprzedza ubytki w~polu widzenia: zmiany w~perymetrii pojawiają się dopiero po utracie znacznej części komórek zwojowych siatkówki~\cite{kerrigan2000}. Na drugim końcu skali, w~stadium zaawansowanym, tarcza jest już prawie całkowicie wydrążona i~dalsza utrata funkcji słabo przekłada się na zmiany widoczne na zdjęciu.
+Stopień uszkodzenia można też oceniać strukturalnie, na podstawie wyglądu tarczy nerwu wzrokowego. Przykładem jest skala DDLS (ang. \emph{Disc Damage Likelihood Scale}), która opisuje najwęższe miejsce rąbka nerwowo-siatkówkowego względem średnicy tarczy i~uwzględnia jej wielkość~\cite{spaeth2002}. Ocena strukturalna i~czynnościowa nie zawsze są zgodne. Uszkodzenie strukturalne zwykle wyprzedza ubytki w~polu widzenia: zmiany w~perymetrii pojawiają się dopiero po utracie znacznej części komórek zwojowych siatkówki~\cite{kerrigan2000}. Na drugim końcu skali, w~ciężkim stadium, tarcza jest już prawie całkowicie wydrążona i~dalsza utrata funkcji słabo przekłada się na zmiany widoczne na zdjęciu.
 
-Z~tego powodu ocena stadium wyłącznie na podstawie zdjęcia dna oka jest zadaniem trudnym. Model widzi strukturę, a~etykieta stadium najczęściej wynika z~badania czynnościowego. Dodatkowym problemem jest brak jednolitej definicji stadiów w~publicznych zbiorach danych. W~części z~nich stadium wyznaczono na podstawie MD, a~w~innych na podstawie wyglądu tarczy i~warstwy włókien nerwowych. W~niniejszej pracy przyjęto podział na trzy klasy: oko zdrowe, jaskrę wczesną (MD $> -6$~dB) oraz jaskrę zaawansowaną, obejmującą stadia umiarkowane i~zaawansowane (MD $\leq -6$~dB). Taki podział odpowiada schematowi zbioru GAMMA. Sposób sprowadzenia etykiet poszczególnych zbiorów do tego schematu opisano w~podrozdziale~\ref{section:etykiety}.
-
-\textcolor{red}{\textit{Do rozszerzenia o~podejście Antka. Potrzeba info od Antka na temat: skąd wziął etykiety \enquote{wczesna} i~\enquote{zaawansowana} (z~wyglądu tarczy, jak w~zbiorze Kim, czy z~badania pola widzenia).}}
+Z~tego powodu ocena stadium wyłącznie na podstawie zdjęcia dna oka jest zadaniem trudnym. Model widzi strukturę, a~etykieta stadium najczęściej wynika z~badania czynnościowego. Dodatkowym problemem jest brak jednolitej definicji stadiów w~publicznych zbiorach danych. W~części z~nich stadium wyznaczono na podstawie MD, a~w~innych na podstawie wyglądu tarczy i~warstwy włókien nerwowych. W~niniejszej pracy przyjęto podział na trzy klasy: oko zdrowe, jaskrę wczesną (MD $\geq -6$~dB) oraz jaskrę zaawansowaną, obejmującą stadia umiarkowane i~ciężkie (MD $< -6$~dB). Z~klinicznego punktu widzenia najistotniejsze jest odróżnienie stadium wczesnego, w~którym leczenie pozwala zachować niemal pełną funkcję wzrokową, od stadiów, w~których doszło już do znacznej i~nieodwracalnej utraty pola widzenia i~które wymagają intensywniejszego leczenia oraz częstszej kontroli~\cite{egs2021}. Połączenie stadiów umiarkowanego i~ciężkiego wynikało również z~charakteru danych: część zbiorów nie zawiera wartości MD, co uniemożliwia ich rozróżnienie. W~zbiorach bez wyników badania pola widzenia wykorzystano etykiety nadane przez ich autorów. Sposób sprowadzenia etykiet poszczególnych zbiorów do tego schematu opisano w~podrozdziale~\ref{section:etykiety}.
 
 
 
@@ -354,24 +352,22 @@ Typowa sieć składa się z~wielu następujących po sobie bloków. Każdy blok 
 
 W~zadaniu klasyfikacji ostatnie mapy cech są uśredniane przestrzennie (ang. \emph{global average pooling}), a~otrzymany wektor trafia do warstwy w~pełni połączonej. Funkcja softmax zamienia jej wyjście na prawdopodobieństwa klas. Parametry sieci wyznacza się, minimalizując funkcję straty, najczęściej entropię krzyżową, za pomocą propagacji wstecznej i~metod gradientowych, takich jak SGD lub AdamW~\cite{loshchilov2019adamw}.
 
-\subsection{Uczenie transferowe i dostrajanie}\label{subsection:transfer}
+\subsection{Uczenie transferowe i dostrajanie - Mateusz Dobry, Antoni Naczke}\label{subsection:transfer}
 
 Głębokie sieci mają miliony parametrów, a~zbiory zdjęć dna oka z~etykietami jaskry liczą zwykle od kilkuset do kilku tysięcy obrazów. Uczenie od zera na tak małych zbiorach prowadzi do przeuczenia. Rozwiązaniem jest uczenie transferowe (ang. \emph{transfer learning}): model najpierw uczy się na dużym zbiorze ze zbliżonej dziedziny, a~następnie jest dostrajany (ang. \emph{fine-tuning}) do zadania docelowego.
 
 Najczęściej punktem wyjścia są wagi wytrenowane na zbiorze ImageNet, liczącym ponad milion obrazów w~tysiącu klas~\cite{deng2009}. Wczesne warstwy takiej sieci wykrywają ogólne cechy obrazu, które dobrze przenoszą się na inne zadania, a~głębsze warstwy są coraz silniej związane z~zadaniem źródłowym~\cite{yosinski2014}. Dlatego przy dostrajaniu stosuje się kilka strategii: zamrożenie części warstw i~uczenie tylko głowicy, dostrajanie całej sieci z~małym współczynnikiem uczenia albo różne współczynniki uczenia dla kolejnych warstw, malejące w~stronę wejścia.
 
-Zdjęcia dna oka różnią się jednak znacznie od fotografii przedmiotów codziennego użytku. Mają inną kolorystykę, stałą budowę i~subtelne cechy diagnostyczne. Odpowiedzią na tę różnicę dziedzin są modele bazowe (ang. \emph{foundation models}) uczone samonadzorowanie na dużych zbiorach obrazów medycznych bez etykiet. W~metodzie MAE (ang. \emph{Masked Autoencoder}) sieć uczy się odtwarzać losowo zasłonięte fragmenty obrazu~\cite{he2022mae}, a~w~metodzie DINOv2 uczy się spójnych reprezentacji różnych widoków tego samego obrazu~\cite{oquab2024dinov2}. Model RETFound został wytrenowany w~ten sposób na około 1,6~mln obrazów siatkówki, zdjęć dna oka i~skanów OCT, i~po dostrojeniu osiąga dobre wyniki w~wielu zadaniach okulistycznych, także przy niewielkiej liczbie etykiet~\cite{zhou2023retfound}.
+Alternatywą dla uczenia nadzorowanego na ImageNet są modele bazowe (ang. \emph{foundation models}), uczone samonadzorowanie na bardzo dużych zbiorach obrazów bez etykiet. W~metodzie MAE (ang. \emph{Masked Autoencoder}) sieć uczy się odtwarzać losowo zasłonięte fragmenty obrazu~\cite{he2022mae}, a~w~metodzie DINOv2 uczy się spójnych reprezentacji różnych widoków tego samego obrazu~\cite{oquab2024dinov2}. Modele takie mogą być uczone na obrazach ogólnych, jak DINOv2 na zbiorze LVD-142M liczącym 142~mln zdjęć, albo na obrazach z~jednej dziedziny. Zdjęcia dna oka różnią się znacznie od fotografii przedmiotów codziennego użytku: mają inną kolorystykę, stałą budowę i~subtelne cechy diagnostyczne. Dlatego powstały modele bazowe uczone wyłącznie na obrazach okulistycznych. Model RETFound został wytrenowany na około 1,6~mln zdjęć dna oka i~skanów OCT i~po dostrojeniu osiąga dobre wyniki w~wielu zadaniach okulistycznych, także przy niewielkiej liczbie etykiet~\cite{zhou2023retfound}.
 
-W~pracy wykorzystano kilka rodzajów inicjalizacji. Detektor YOLO11, wspólny dla obu wariantów potoku, startował z~wag uczonych na zbiorze COCO (podrozdział~\ref{section:detekcja}). W~potoku konwolucyjnym klasyfikatory przyjmują sześć kanałów wejściowych: obraz barwny i~trzy maski segmentacji. Dlatego ich pierwsza warstwa splotowa została rozszerzona z~3 do 6 kanałów. W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, a~sieć analizująca całe zdjęcie z~wag ImageNet.
+W~pracy wykorzystano kilka rodzajów inicjalizacji. Detektor YOLO11, wspólny dla obu wariantów potoku, startował z~wag uczonych na zbiorze COCO (podrozdział~\ref{section:detekcja}). W~wariancie wielokanałowym klasyfikator stadium tworzą sieci DINOv2 (ViT-S/14) z~wagami uzyskanymi samonadzorowanie na zbiorze LVD-142M~\cite{oquab2024dinov2} oraz ConvNeXt V2 Tiny z~wagami wstępnie uczonymi metodą FCMAE i~dostrojonymi na zbiorze ImageNet~\cite{woo2023convnextv2}. Obie sieci dostrajano w~całości, z~współczynnikiem uczenia malejącym w~stronę wejścia. Wejście obu sieci ma sześć kanałów: trzy kanały barwne wycinka tarczy oraz maski naczyń, rąbka nerwowo-siatkówkowego i~kielicha. Pierwszą warstwę sieci, w~transformerze odpowiadającą projekcji fragmentów obrazu, rozszerzono z~3 do 6 kanałów w~taki sposób, że kanały R, G i~B zachowują swoje wytrenowane filtry, a~filtry kanałów masek inicjalizowane są uśrednionym filtrem kanałów barwnych przemnożonym przez 0,25. Mała skala początkowa sprawia, że na początku uczenia maski tylko nieznacznie zaburzają cechy wyuczone na obrazach, a~ich znaczenie sieć ustala w~trakcie dostrajania. W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, a~sieć analizująca całe zdjęcie z~wag ImageNet.
 
-\textcolor{red}{\textit{Do rozszerzenia o~podejście Antka. Potrzeba info od Antka na temat: jakimi wagami startowały jego sieci (czy z~ImageNet) i~jak dodał do pierwszej warstwy trzy dodatkowe kanały na maski.}}
+\subsection{Architektury klasyfikacyjne - Mateusz Dobry, Antoni Naczke}\label{subsection:architektury_klas}
 
-\subsection{Architektury klasyfikacyjne}\label{subsection:architektury_klas}
-
-W~pracy wykorzystano architektury z~dwóch rodzin: sieci konwolucyjne oraz transformery wizyjne. Poniżej omówiono te, które zastosowano w~potokach diagnostycznych.
+W~pracy wykorzystano architektury z~dwóch rodzin: sieci konwolucyjne oraz transformery wizyjne. Poniżej omówiono architektury zastosowane w~potokach diagnostycznych oraz te, na których są one oparte.
 
 \subsubsection*{ResNet}
-Zwiększanie głębokości sieci konwolucyjnych napotyka problem zanikającego gradientu i~degradacji dokładności. Sieć ResNet rozwiązuje go za pomocą połączeń rezydualnych~\cite{he2016resnet}: wyjście bloku ma postać $\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$, więc blok uczy się tylko poprawki względem wejścia. Pozwala to uczyć sieci liczące ponad sto warstw. Architektura ResNet jest też często używana jako enkoder w~sieciach segmentacji.
+Zwiększanie głębokości sieci konwolucyjnych napotyka problem zanikającego gradientu i~degradacji dokładności. Sieć ResNet rozwiązuje go za pomocą połączeń rezydualnych~\cite{he2016resnet}: wyjście bloku ma postać $\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$, więc blok uczy się tylko poprawki względem wejścia. Pozwala to uczyć sieci liczące ponad sto warstw. Połączenia rezydualne stały się standardowym elementem późniejszych architektur, w~tym opisanych poniżej.
 
 \subsubsection*{EfficientNet}
 Mingxing Tan i~Quoc V. Le zauważyli, że dokładność sieci najlepiej rośnie, gdy jednocześnie i~w~ustalonych proporcjach zwiększa się jej głębokość, szerokość i~rozdzielczość wejścia~\cite{tan2019efficientnet}. Na tej zasadzie skalowania złożonego zbudowano rodzinę modeli B0--B7. Ich podstawowym elementem jest blok MBConv z~odwróconym wąskim gardłem, splotem głębokim (ang. \emph{depthwise}) i~mechanizmem uwagi kanałowej Squeeze-and-Excitation. Najmniejszy wariant B0 ma około 5,3~mln parametrów i~osiąga dokładność porównywalną z~kilkukrotnie większymi sieciami.
@@ -382,24 +378,21 @@ Alexey Dosovitskiy i~współautorzy przenieśli architekturę transformera z~prz
   \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left( \frac{Q K^{T}}{\sqrt{d_k}} \right) V,
   \label{eq:attention}
 \end{equation}
-gdzie $Q$, $K$ i $V$ to macierze zapytań, kluczy i~wartości wyznaczone z~tokenów, a $d_k$ to wymiar kluczy. W~przeciwieństwie do splotu samouwaga od pierwszej warstwy łączy informacje z~całego obrazu. ViT nie ma jednak wbudowanych założeń o~lokalności, dlatego wymaga dużych zbiorów uczących lub wstępnego uczenia samonadzorowanego. Na architekturze ViT opiera się model RETFound, wykorzystany w~drugim wariancie potoku (podrozdział~\ref{subsection:transfer}).
-
-\subsubsection*{Swin Transformer}
-Sieć Swin ogranicza samouwagę do lokalnych okien, które w~kolejnych warstwach są przesuwane, aby informacja mogła przepływać między oknami~\cite{liu2021swin}. Tworzy przy tym hierarchię map cech o~malejącej rozdzielczości, podobnie jak sieci konwolucyjne. Koszt obliczeń rośnie liniowo z~rozmiarem obrazu, a~nie kwadratowo jak w~ViT.
+gdzie $Q$, $K$ i $V$ to macierze zapytań, kluczy i~wartości wyznaczone z~tokenów, a $d_k$ to wymiar kluczy. W~przeciwieństwie do splotu samouwaga od pierwszej warstwy łączy informacje z~całego obrazu. ViT nie ma jednak wbudowanych założeń o~lokalności, dlatego wymaga dużych zbiorów uczących lub wstępnego uczenia samonadzorowanego. Na architekturze ViT opierają się modele RETFound i~DINOv2, wykorzystane w~obu wariantach potoku (podrozdział~\ref{subsection:transfer}).
 
 \subsubsection*{ConvNeXt}
-Zhuang Liu i~współautorzy pokazali, że klasyczna sieć konwolucyjna zmodernizowana rozwiązaniami zapożyczonymi z~transformerów osiąga podobne wyniki jak Swin~\cite{liu2022convnext}. Zmiany obejmują m.in. duże filtry $7 \times 7$ w~splocie głębokim, normalizację warstwową, funkcję GELU i~mniejszą liczbę warstw normalizacji i~aktywacji.
+Zhuang Liu i~współautorzy pokazali, że klasyczna sieć konwolucyjna zmodernizowana rozwiązaniami zapożyczonymi z~transformerów osiąga wyniki porównywalne z~transformerami wizyjnymi~\cite{liu2022convnext}. Zmiany obejmują m.in. duże filtry $7 \times 7$ w~splocie głębokim, normalizację warstwową, funkcję GELU i~mniejszą liczbę warstw normalizacji i~aktywacji. W~wersji ConvNeXt V2 sieć jest wstępnie uczona samonadzorowanie metodą FCMAE (ang. \emph{Fully Convolutional Masked Autoencoder}), analogiczną do MAE, a~do bloku dodano warstwę globalnej normalizacji odpowiedzi (ang. \emph{Global Response Normalization}), która zwiększa zróżnicowanie cech między kanałami~\cite{woo2023convnextv2}.
 
 \subsubsection*{Zastosowanie w~pracy}
 W~pracy zastosowano dwa podejścia do klasyfikacji.
 \begin{itemize}
-  \item \textbf{Potok konwolucyjny.} Klasyfikator przesiewowy to sieć EfficientNet-B0 z~sześciokanałowym wejściem. Stadium określa komitet trzech sieci: EfficientNet-B0, Swin-T i~ConvNeXt-T, których prawdopodobieństwa są uśredniane. Taki dobór łączy modele o~różnych założeniach, co zwykle zmniejsza korelację ich błędów.
   \item \textbf{Wariant z~modelem bazowym.} Wycinek tarczy (448~px, kanały barwne i~kanał bezczerwony) analizuje transformer ViT-L/14 z~wagami RETFound, a~całe zdjęcie (512~px) sieć EfficientNet-B0. Cechy z~obu sieci są łączone i~trafiają do głowic wykrywania jaskry i~oceny stadium.
+  \item \textbf{Wariant wielokanałowy.} Wykrywanie jaskry realizuje klasyfikator przesiewowy wariantu z~modelem bazowym. Stadium określa komitet dwóch sieci: transformera DINOv2 (ViT-S/14) i~sieci konwolucyjnej ConvNeXt V2 Tiny, których prawdopodobieństwa są uśredniane. Wejście obu sieci składa się z~obrazu barwnego wycinka tarczy i~trzech masek segmentacji, a~ich cechy są łączone z~cechami geometrycznymi tarczy, takimi jak vCDR i~szerokość rąbka w~sektorach. Taki dobór łączy modele o~różnych założeniach, co zwykle zmniejsza korelację ich błędów.
 \end{itemize}
 
 \subsection{Architektury segmentacji semantycznej}\label{subsection:architektury_seg}
 
-Segmentacja semantyczna polega na przypisaniu klasy każdemu pikselowi obrazu. W~pracy służy do wyznaczenia trzech struktur: naczyń krwionośnych, tarczy nerwu wzrokowego i~kielicha. Z~masek tarczy i~kielicha obliczany jest współczynnik vCDR, a~wszystkie maski są dodatkowymi danymi wejściowymi dla klasyfikatorów.
+Segmentacja semantyczna polega na przypisaniu klasy każdemu pikselowi obrazu. W~pracy służy do wyznaczenia trzech struktur: naczyń krwionośnych, tarczy nerwu wzrokowego i~kielicha. Z~masek tarczy i~kielicha obliczany jest współczynnik vCDR, a~w~wariancie wielokanałowym wszystkie maski są dodatkowymi danymi wejściowymi klasyfikatora stadium.
 
 Pierwsze sieci segmentacyjne powstały przez zastąpienie warstw w~pełni połączonych sieci klasyfikacyjnej warstwami splotowymi i~dodanie warstw zwiększających rozdzielczość~\cite{long2015fcn}. Problemem tego podejścia jest utrata szczegółów przestrzennych w~głębokich warstwach, co szczególnie szkodzi przy cienkich strukturach, takich jak drobne naczynia.
 
@@ -420,14 +413,7 @@ Struktury segmentowane na zdjęciu dna oka zajmują niewielką część obrazu: 
 gdzie $p_i$ to przewidziane prawdopodobieństwo dla piksela $i$, $g_i$ to wartość maski referencyjnej, a $\varepsilon$ to mała stała zapobiegająca dzieleniu przez zero.
 
 \subsubsection*{Zastosowanie w~pracy}
-W~pracy zastosowano dwa podejścia do segmentacji.
-\begin{itemize}
-  \item \textbf{Potok konwolucyjny.} Naczynia segmentuje sieć U-Net z~enkoderem ResNet34, a~tarczę i~kielich sieć UNet++ z~enkoderem EfficientNet-B4.
-  \item \textbf{Wariant z~modelem bazowym.} Naczynia segmentuje sieć U-Net z~enkoderem EfficientNet-B4, uczona na fragmentach 768~px obrazu przeskalowanego do 1536~px, ze stratą będącą sumą BCE, Dice i~clDice. Strata clDice dodatkowo nagradza zachowanie ciągłości cienkich naczyń~\cite{shit2021cldice}. Tarczę i~kielich segmentuje zespół sześciu sieci UNet++ z~różnymi enkoderami (EfficientNet-B4 i~EfficientNetV2-M), w~tym dwiema sieciami pracującymi na obrazie we współrzędnych biegunowych. Strata to suma $0{,}6 \cdot L_{Dice}$ i $0{,}4 \cdot L_{BCE}$.
-\end{itemize}
-Szczegóły uczenia opisano w~podrozdziałach~\ref{section:naczynia} i~\ref{section:tarcza}.
-
-\textcolor{red}{\textit{Potrzeba info od Antka na temat: na jakich danych uczył sieci do naczyń i~do tarczy z~kielichem oraz jakiej funkcji straty użył.}}
+Oba warianty potoku korzystają z~tych samych modeli segmentacji. Naczynia segmentuje sieć U-Net z~enkoderem EfficientNet-B4, uczona na fragmentach 768~px obrazu przeskalowanego do 1536~px, ze stratą będącą sumą BCE, Dice i~clDice. Strata clDice dodatkowo nagradza zachowanie ciągłości cienkich naczyń~\cite{shit2021cldice}. Tarczę i~kielich segmentuje zespół sześciu sieci UNet++ z~różnymi enkoderami (EfficientNet-B4 i~EfficientNetV2-M), w~tym dwiema sieciami pracującymi na obrazie we współrzędnych biegunowych. Strata to suma $0{,}6 \cdot L_{Dice}$ i $0{,}4 \cdot L_{BCE}$. W~wariancie wielokanałowym maski naczyń, rąbka i~kielicha stanowią dodatkowe kanały wejściowe klasyfikatora stadium. Szczegóły uczenia opisano w~podrozdziałach~\ref{section:naczynia} i~\ref{section:tarcza}.
 
 \subsection{Detekcja obiektów}\label{subsection:detekcja_teoria}
 
@@ -534,7 +520,7 @@ Klasyfikator przypisuje pacjenta do danej klasy, porównując zwrócone przez mo
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{img/roc_przyklad.pdf}
+  \includegraphics[width=0.6\textwidth]{img/roc_przyklad.png}
   \caption{Przykładowe krzywe ROC dwóch klasyfikatorów o~różnej zdolności rozdzielania klas oraz krzywa klasyfikatora losowego (dane syntetyczne, opracowanie własne)}
   \label{fig:roc_przyklad}
 \end{figure}
@@ -1181,11 +1167,6 @@ Vaswani A., Shazeer N., Parmar N. i in.,
 \emph{Attention Is All You Need},
 Advances in Neural Information Processing Systems (NeurIPS), 2017, vol.~30.
 
-\bibitem{liu2021swin}
-Liu Z., Lin Y., Cao Y. i in.,
-\emph{Swin Transformer: Hierarchical Vision Transformer Using Shifted Windows},
-IEEE/CVF International Conference on Computer Vision (ICCV), 2021, s.~10012--10022.
-
 \bibitem{liu2022convnext}
 Liu Z., Mao H., Wu C.-Y., Feichtenhofer C., Darrell T., Xie S.,
 \emph{A ConvNet for the 2020s},
@@ -1264,6 +1245,11 @@ Taha A.\,A., Hanbury A.,
 \emph{Metrics for Evaluating 3D Medical Image Segmentation: Analysis, Selection, and Tool},
 BMC Medical Imaging, 2015, vol.~15, art.~29.
 Dostępny online: \url{https://doi.org/10.1186/s12880-015-0068-x}.
+
+\bibitem{woo2023convnextv2}
+Woo S., Debnath S., Hu R., Chen X., Liu Z., Kweon I.\,S., Xie S.,
+\emph{ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders},
+IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023, s.~16133--16142.
 
 \end{thebibliography}
 
