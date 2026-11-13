@@ -592,16 +592,91 @@ Wartość mAP zależy od progu IoU, przy którym predykcja jest uznawana za popr
   \item mAP@50-95~-- średnia z~wartości mAP wyznaczonych dla dziesięciu progów IoU od 0,50 do 0,95 z~krokiem 0,05, stosowana jako główna miara w~zbiorze COCO~\cite{lin2014coco}; ze względu na wysokie progi IoU w~znacznie większym stopniu nagradza precyzyjne dopasowanie granic ramki.
 \end{itemize}
 
-\section{Przegląd istniejących rozwiązań}\label{section:istniejace}
+\section{Przegląd istniejących rozwiązań - Antoni Naczke}\label{section:istniejace}
 
 %% ============================================================
 %% ROZDZIAŁ 3 — DANE
 %% ============================================================
 \chapter{Dane}\label{chapter:dane}
+Kolosalny wpływ na jakość modeli uczenia głębokiego mają dane na który owe modele są trenowane oraz oceniane. W przypadku oceniania stadium jaskry jest to szczególnie istotne ponieważ dane pochodzą z różnych ośrodków, są wykonane inneymi funduskamerami a etykiety mogą powstawać na podstawie różnych kryteriów. W niniejszym rozdziale opisano wykorzystane
+zbiory danych oraz sposób ujednolicenia etykiet stadiów. Następnie przedstawiono przetwarzanie wstępne obrazów, zastosowaną augmentację oraz sposób podziału danych na zbiory uczące, walidacyjne i testowe.
 
-\section{Charakterystyka wykorzystanych zbiorów danych}\label{section:zbiory}
+\section{Charakterystyka wykorzystanych zbiorów danych - Antoni Naczke}\label{section:zbiory}
 
-\section{Etykietowanie stadiów jaskry}\label{section:etykiety}
+W~celu stworzenia niniejszego systemu uczono wiele modeli, które wymagały różnych rodzajów etykiet, dlatego konieczne było wykorzystanie licznych, zróżnicowanych zbiorów danych. Detektor potrzebuje informacji o~położeniu tarczy nerwu wzrokowego, modele segmentacji masek naczyń, tarczy i~kielicha, klasyfikator przesiewowy podziału na oczy zdrowe i~oczy z~jaskrą, a~klasyfikator stadium oznaczenia jaskry wczesnej i~zaawansowanej. Wszystkie wykorzystane zbiory danych są publicznie dostępne do celów naukowych.
+
+Do uczenia detektora obszaru tarczy nerwu wzrokowego wykorzystano zbiór G1020~\cite{bajwa2020g1020}, opisany w~podrozdziale~\ref{subsection:yolo_dane}.
+
+\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: na jakich zbiorach uczył segmentację naczyń oraz segmentację tarczy i~kielicha.}}
+
+\subsubsection*{Dane klasyfikatora przesiewowego}
+W~celu wytrenowania klasyfikatora przesiewowego wykorzystano siedem publicznych zbiorów: HVD~\cite{ahn2018}, G1020~\cite{bajwa2020g1020}, ORIGA~\cite{zhang2010origa}, REFUGE~\cite{orlando2020refuge}, REFUGE2~\cite{fang2022refuge2}, PAPILA~\cite{kovalyk2022papila} i~Chákṣu~\cite{kumar2023chaksu}. Zbiory te powstały w~placówkach na całym świecie, a~znajdujące się w~nich zdjęcia zostały wykonane różnymi funduskamerami, dzięki czemu dane wejściowe modelu są bardzo zróżnicowane. Etykiety \enquote{oko zdrowe} i~\enquote{jaskra} zostały nadane przez autorów zbiorów na podstawie diagnozy klinicznej. Wyjątkiem jest zbiór PAPILA, w~którym do klasy \enquote{jaskra} zaliczono również oczy z~podejrzeniem jaskry. W~badaniu przesiewowym takie przypadki także wymagają skierowania na pełną diagnostykę okulistyczną, dlatego potraktowano je jako wynik pozytywny.
+
+W~większości zbiorów zdjęć oczu z~jaskrą jest znacznie mniej niż zdjęć oczu zdrowych. Aby klasyfikator nie faworyzował liczniejszej klasy, w~każdym zbiorze losowo wybrano tyle zdjęć oczu zdrowych, ile było zdjęć oczu z~jaskrą, tak aby obie klasy występowały w~proporcji 1:1. Liczbę zdjęć w~poszczególnych zbiorach z~podziałem na klasy przedstawiono w~tabeli~\ref{tab:zbiory_przesiew}.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Zbiór źródłowy & Oko zdrowe & Jaskra & Razem \\
+    \midrule
+    HVD     & 756 & 756 & 1512 \\
+    G1020   & 296 & 296 & 592 \\
+    ORIGA   & 168 & 168 & 336 \\
+    REFUGE  & 160 & 160 & 320 \\
+    REFUGE2 & 160 & 160 & 320 \\
+    PAPILA  & 155 & 155 & 310 \\
+    Chákṣu  & 77  & 77  & 154 \\
+    \midrule
+    Razem   & 1772 & 1772 & 3544 \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:zbiory_przesiew}
+  \caption{Liczba zdjęć wykorzystanych do uczenia klasyfikatora przesiewowego}
+\end{table}
+
+\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jak podzielił te dane na zbiór uczący, walidacyjny i~testowy (proporcje, czy podział był po pacjentach, czy z~zachowaniem proporcji źródeł).}}
+
+\subsubsection*{Dane klasyfikatora stadium}
+Do uczenia i~oceny klasyfikatora stadium wykorzystano zbiory HVD i~GRAPE, a~zbiór GAMMA posłużył jako zewnętrzny zbiór testowy. Liczbę zdjęć w~poszczególnych klasach zestawiono w~tabeli~\ref{tab:zbiory_stadium}, a~sposób wyznaczenia etykiet stadium opisano w~podrozdziale~\ref{section:etykiety}.
+
+Zbiór HVD (ang. \emph{Harvard Dataverse}), zawiera 1542 zdjęcia dna oka wykonane w~Kim's Eye Hospital w~Seulu i~udostępnione w~repozytorium Harvard Dataverse~\cite{ahn2018}. Zbiór obejmuje 786 zdjęć oczu zdrowych, 289 zdjęć oczu z~jaskrą wczesną i~467 zdjęć oczu z~jaskrą zaawansowaną. Stadium choroby zostało określone przez autorów zbioru. Zbiór nie zawiera wyników badania pola widzenia ani identyfikatorów pacjentów. Jest wykorzystywany przez oba klasyfikatory. W~klasyfikatorze stadium użyto losowo wybranych 336 zdjęć z~jaskrą zaawansowaną, aby ograniczyć przewagę liczebną tej klasy.
+
+Zbiór GRAPE~\cite{huang2023grape} powstał z~myślą o~badaniu postępu jaskry i~zawiera dane 263 oczu 144 pacjentów obserwowanych przez kilka lat. Dla każdej wizyty udostępniono wynik badania pola widzenia, wykonanego perymetrem Octopus 900 w~programie G1, a~dla części wizyt również zdjęcie dna oka. Zbiór zawiera ponadto dane kliniczne pacjentów, takie jak wiek i~ciśnienie wewnątrzgałkowe, oraz etykiety progresji choroby, nie zawiera natomiast oznaczenia stadium. W~pracy wykorzystano zdjęcia z~pierwszej wizyty każdego oka.
+
+Zbiór GAMMA~\cite{wu2023} został przygotowany na potrzeby wyzwania dotyczącego oceny stadium jaskry na podstawie zdjęć dna oka i~skanów OCT. Każdy przypadek zawiera parę badań tego samego oka oraz etykietę jednej z~trzech klas: oko zdrowe, jaskra wczesna albo jaskra zaawansowana. W~pracy wykorzystano wyłącznie zdjęcia dna oka ze 100 przypadków udostępnionych wraz z~etykietami: 50 oczu zdrowych i~50 oczu z~jaskrą. Zbiór nie był wykorzystywany na żadnym etapie uczenia ani doboru modeli, a do zewnetrznej oceny jakości proponowanego rozwiązania. Dla klasyfikatora stadium GAMMA jest zbiorem z~innego ośrodka niż dane uczące. Pochodzi jednak z~tego samego ośrodka i~tych samych funduskamer co część zbioru REFUGE2, dlatego dla klasyfikatora przesiewowego nie stanowi w~pełni niezależnego testu zewnętrznego.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Zbiór & Jaskra wczesna & Jaskra zaawansowana & Razem \\
+    \midrule
+    HVD   & 289 & 336 & 625 \\
+    GRAPE & 142 & 120 & 262 \\
+    \midrule
+    Razem & 431 & 456 & 887 \\
+    \midrule
+    GAMMA & 26  & 24  & 50 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Liczba zdjęć oczu z~jaskrą wykorzystanych przez klasyfikator stadium.}
+  \label{tab:zbiory_stadium}
+\end{table}
+
+\section{Etykietowanie stadiów jaskry - Antoni Naczke}\label{section:etykiety}
+Etykiety stadium zaawansowania jaskry w~wykorzystanych zbiorach zostały albo nadane przez ich autorów, albo wyznaczone na podstawie badania pola widzenia. Z~tego powodu przed uczeniem konieczne było sprowadzenie etykiet do wspólnego schematu, opisanego w~podrozdziale~\ref{subsection:stadia}.
+
+\subsubsection*{Etykiety nadane przez autorów zbioru}
+W~zbiorze HVD~\cite{ahn2018} stadium zostało określone na podstawie zgodnej oceny dwóch specjalistów. Jako jaskrę wczesną oznaczono oczy z~jaskrowymi ubytkami warstwy włókien nerwowych widocznymi na zdjęciach w~świetle bezczerwiennym, przy braku ubytków w~polu widzenia. Jako jaskrę zaawansowaną oznaczono oczy z~niemal całkowitym wydrążeniem tarczy nerwu wzrokowego, z~ciężkim ubytkiem pola widzenia w~obrębie centralnych $10^\circ$ lub bez niego. Zbiór nie zawiera wartości MD, dlatego wykorzystano etykiety nadane przez autorów.
+
+W~zbiorze GAMMA~\cite{wu2023} stadium zostało określone przez autorów na podstawie wartości MD z~tym samym progiem $-6$~dB, dlatego jego etykiety wykorzystano bez zmian.
+
+\subsubsection*{Etykiety wyznaczone na podstawie pola widzenia}
+Zbiór GRAPE~\cite{huang2023grape} nie zawiera oznaczenia stadium ani wskaźnika MD, udostępnia natomiast czułość siatkówki w~poszczególnych punktach pola widzenia. Wartość MD oszacowano więc samodzielnie na podstawie badania wykonanego podczas tej samej wizyty co zdjęcie. Obliczono średnią czułość w~59 punktach pola widzenia z~pominięciem dwóch punktów plamki ślepej, przy czym punkty bez percepcji bodźca przyjęto jako 0~dB. Od średniej czułości odjęto wartość prawidłową dla wieku pacjenta, malejącą o~0,064~dB na rok. Poziom wartości prawidłowej dobrano tak, aby średnie MD całej kohorty było równe wartości $-7{,}11$~dB podanej przez autorów zbioru. Oczy z~oszacowanym MD poniżej $-6$~dB zaliczono do jaskry zaawansowanej, a~pozostałe do wczesnej.
+
+\subsubsection*{Konsekwencje różnych definicji stadium}
+Ujednolicenie progu nie usuwa wszystkich różnic pomiędzy zbiorami. Największym problemem jest to, że w~zbiorze GRAPE granica między klasami wynika z~badania czynnościowego, a~w~zbiorze HVD głównie z~oceny struktury dna oka, obejmującej przypadki skrajne. W~efekcie jaskra wczesna ze zbioru GRAPE może obejmować oczy z~niewielkimi ubytkami w~polu widzenia, a~jaskra zaawansowana także stadium umiarkowane, w~którym tarcza nie jest jeszcze całkowicie wydrążona. Z~tego powodu w~rozdziale~\ref{chapter:wyniki} wyniki klasyfikatora stadium przedstawiono również osobno dla każdego źródła danych.
 
 \section{Preprocessing i normalizacja danych}\label{section:preprocessing}
 
@@ -1250,6 +1325,47 @@ Dostępny online: \url{https://doi.org/10.1186/s12880-015-0068-x}.
 Woo S., Debnath S., Hu R., Chen X., Liu Z., Kweon I.\,S., Xie S.,
 \emph{ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders},
 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023, s.~16133--16142.
+
+\bibitem{ahn2018}
+Ahn J.\,M., Kim S., Ahn K.\,S., Cho S.\,H., Lee K.\,B., Kim U.\,S.,
+\emph{A Deep Learning Model for the Detection of Both Advanced and Early Glaucoma Using Fundus Photography},
+PLoS ONE, 2018, vol.~13, nr~11, e0207982.
+Dostępny online: \url{https://doi.org/10.1371/journal.pone.0207982}.
+
+\bibitem{huang2023grape}
+Huang X., Kong X., Shen Z., Ouyang J., Li Y., Jin K., Ye J.,
+\emph{GRAPE: A Multi-Modal Dataset of Longitudinal Follow-Up Visual Field and Fundus Images for Glaucoma Management},
+Scientific Data, 2023, vol.~10, art.~520.
+Dostępny online: \url{https://doi.org/10.1038/s41597-023-02424-4}.
+
+\bibitem{zhang2010origa}
+Zhang Z., Yin F.\,S., Liu J., Wong W.\,K., Tan N.\,M., Lee B.\,H., Cheng J., Wong T.\,Y.,
+\emph{ORIGA-light: An Online Retinal Fundus Image Database for Glaucoma Analysis and Research},
+Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2010, s.~3065--3068.
+
+\bibitem{orlando2020refuge}
+Orlando J.\,I., Fu H., Barbosa Breda J. i~in.,
+\emph{REFUGE Challenge: A Unified Framework for Evaluating Automated Methods for Glaucoma Assessment from Fundus Photographs},
+Medical Image Analysis, 2020, vol.~59, art.~101570.
+Dostępny online: \url{https://doi.org/10.1016/j.media.2019.101570}.
+
+\bibitem{fang2022refuge2}
+Fang H., Li F., Wu J. i~in.,
+\emph{REFUGE2 Challenge: A Treasure Trove for Multi-Dimension Analysis and Evaluation in Glaucoma Screening},
+arXiv:2202.08994, 2022.
+Dostępny online: \url{https://arxiv.org/abs/2202.08994}.
+
+\bibitem{kovalyk2022papila}
+Kovalyk O., Morales-Sánchez J., Verdú-Monedero R., Sellés-Navarro I., Palazón-Cabanes A., Sancho-Gómez J.\,L.,
+\emph{PAPILA: Dataset with Fundus Images and Clinical Data of Both Eyes of the Same Patient for Glaucoma Assessment},
+Scientific Data, 2022, vol.~9, art.~291.
+Dostępny online: \url{https://doi.org/10.1038/s41597-022-01388-1}.
+
+\bibitem{kumar2023chaksu}
+Kumar J.\,R.\,H., Seelamantula C.\,S., Mohan N.\,J. i~in.,
+\emph{Ch\'ak\d{s}u: A Glaucoma Specific Fundus Image Database},
+Scientific Data, 2023, vol.~10, art.~70.
+Dostępny online: \url{https://doi.org/10.1038/s41597-023-01943-4}.
 
 \end{thebibliography}
 
