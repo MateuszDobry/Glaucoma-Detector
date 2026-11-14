@@ -282,7 +282,7 @@ Praca nie obejmuje walidacji klinicznej opracowanego rozwiązania ani analizy da
 
 Praca składa się z~ośmiu rozdziałów i~dodatku. Rozdział pierwszy przedstawia motywację, cel i~zakres pracy.
 
-W~rozdziale drugim omówiono podstawy teoretyczne. Najpierw opisano jaskrę jako problem medyczny, sposób jej rozpoznawania na zdjęciach dna oka oraz kryteria oceny stadium choroby. Następnie scharakteryzowano metody uczenia głębokiego wykorzystane w~pracy: konwolucyjne sieci neuronowe, transformery wizyjne, uczenie transferowe, architektury klasyfikacji, segmentacji i~detekcji obiektów oraz metodę Grad-CAM. Rozdział zamykają metryki oceny modeli i~przegląd istniejących rozwiązań.
+Rozdział drugi omawia przegląd teoretyczny. Najpierw opisano jaskrę jako problem medyczny, sposób jej rozpoznawania na zdjęciach dna oka oraz kryteria oceny stadium choroby. Następnie scharakteryzowano metody uczenia głębokiego wykorzystane w~pracy: konwolucyjne sieci neuronowe, transformery wizyjne, uczenie transferowe, architektury klasyfikacji, segmentacji i~detekcji obiektów oraz metodę Grad-CAM. Rozdział zamykają metryki oceny modeli i~przegląd istniejących rozwiązań.
 
 Rozdział trzeci opisuje wykorzystane publiczne zbiory danych, sposób ujednolicenia etykiet stadiów, przetwarzanie wstępne, augmentację oraz podział danych na zbiory uczące, walidacyjne i~testowe.
 
@@ -291,9 +291,9 @@ W~rozdziale czwartym przedstawiono założenia projektowe i~architekturę potoku
 Rozdział szósty zawiera ocenę modeli: wyniki detekcji, segmentacji i~klasyfikacji, ocenę całego potoku, porównanie obu wariantów, analizę błędów oraz analizę map aktywacji Grad-CAM. W~rozdziale siódmym opisano aplikację webową, która udostępnia działanie potoku użytkownikowi. Rozdział ósmy podsumowuje pracę, ocenia realizację celów, wskazuje ograniczenia rozwiązania i~kierunki dalszego rozwoju. Dodatek A~zawiera instrukcję użytkownika aplikacji.
 
 %% ============================================================
-%% ROZDZIAŁ 2 — PODSTAWY TEORETYCZNE
+%% ROZDZIAŁ 2 — Przegląd teoretyczny
 %% ============================================================
-\chapter{Podstawy teoretyczne}\label{chapter:teoria}
+\chapter{Przegląd teoretyczny}\label{chapter:teoria}
 
 Niniejszy rozdział stanowi wprowadzenie do zagadnień teoretycznych niezbędnych do zrozumienia dalszej części pracy. Przedstawiono w~nim jaskrę jako problem medyczny i~epidemiologiczny oraz omówiono metody diagnostyki i~oceny stopnia zaawansowania schorzenia na podstawie obrazów dna oka. Kolejno scharakteryzowano metody uczenia głębokiego wykorzystywane w~analizie obrazów medycznych wraz z~metrykami stosowanymi do ewaluacji jakości modeli. Całość zamyka przegląd dotychczasowych rozwiązań z~zakresu automatycznej detekcji i~klasyfikacji jaskry.
 
@@ -593,6 +593,36 @@ Wartość mAP zależy od progu IoU, przy którym predykcja jest uznawana za popr
 \end{itemize}
 
 \section{Przegląd istniejących rozwiązań - Antoni Naczke}\label{section:istniejace}
+Zdecydowana większość prac, których tematyką jest automatyczna analiza zdjęć dna oka, skupia się na klasyfikacji binarnej: rozpoznaniu, czy oko jest zdrowe, czy dotknięte jaskrą. Publikacji skupiających się na stworzeniu rozwiązania do stopniowania zaawansowania choroby jest dużo mniej. Poniżej omówiono metody zastosowane w~pracach najbliższych tematyce niniejszej pracy.
+
+\subsubsection*{Deep Learning Ensemble Method for Classifying Glaucoma Stages Using Fundus Photographs and Convolutional Neural Networks}
+Cho i~współautorzy użyli 3460 zdjęć od 2204 pacjentów wykonanych w~dwóch szpitalach w~Korei Południowej~\cite{cho2021}. Stadium określono na podstawie wyglądu tarczy i~wartości MD według skali Hodappa, a~każdą etykietę zweryfikowało niezależnie trzech specjalistów. Jaskrę przedperymetryczną i~łagodną połączono w~klasę jaskry wczesnej, a~umiarkowaną i~ciężką w~klasę jaskry późnej, co odpowiada granicy $-6$~dB. Na wejście sieci podawano kanał bezczerwony zdjęcia o~rozmiarze $299 \times 299$ pikseli, przetworzony jednym z~kilku filtrów obrazu, m.in. wyrównaniem histogramu, filtrem medianowym lub wyostrzaniem. Łącząc dwie architektury (Inception-v3 i~Inception-ResNet-v2), różną liczbę warstw w~pełni połączonych i~różne filtry, uzyskano 56 modeli, których prawdopodobieństwa uśredniano w~komitecie. Model oceniono w~10-krotnej walidacji krzyżowej z~podziałem na poziomie oczu, przy czym do zbioru włączano oba oczy tego samego pacjenta.
+
+\subsubsection*{Multi-Stage Glaucoma Classification Using Pre-Trained Convolutional Neural Networks and Voting-Based Classifier Fusion}
+Velpula i~Sharma zastosowali komitet pięciu sieci konwolucyjnych uczonych wstępnie na zbiorze ImageNet: ResNet50, AlexNet, VGG19, DenseNet-201 i~Inception-ResNet-v2, których ostateczny wynik wyznaczano przez głosowanie większościowe~\cite{velpula2023}. Na zbiorach HVD i~Drishti przeprowadzili klasyfikację trójklasową, obejmującą te same klasy co w~niniejszej pracy: oko zdrowe, jaskrę wczesną i~zaawansowaną. Zbiór Drishti zawiera wyłącznie podział na oczy zdrowe i~chore, dlatego autorzy wyznaczyli w~nim stadia na podstawie współczynnika CDR, przyjmując progi 0,41 i~0,5. Takie etykiety opisują wygląd tarczy, a~nie stopień uszkodzenia czynnościowego. Ponadto wartość CDR różni się znacznie również u~osób zdrowych (podrozdział~\ref{subsection:diagnostyka}), więc oko z~naturalnie dużym kielichem może zostać błędnie oznaczone jako chore. Modele oceniono w~5-krotnej walidacji krzyżowej wewnątrz każdego zbioru.
+
+\subsubsection*{Machine Learning Technology in the Classification of Glaucoma Severity Using Fundus Photographs}
+Thanapaisal i~współautorzy zebrali 2940 zdjęć od 1789 pacjentów z~dwóch szpitali w~Tajlandii i~określili stadium na podstawie pełnych kryteriów Hodappa, uwzględniających wartość MD, liczbę uszkodzonych punktów pola widzenia i~ich odległość od punktu fiksacji~\cite{thanapaisal2025}. Etykiety nadawało trzech specjalistów, a~przypadki sporne rozstrzygał czwarty. Ze względu na małą liczbę przypadków łagodnych połączono je z~umiarkowanymi, uzyskując trzy klasy: oko zdrowe, jaskrę łagodną lub umiarkowaną oraz jaskrę ciężką. Granica między klasami chorobowymi odpowiada więc wartości MD równej $-12$~dB. Z~każdego zdjęcia wycinano obszar tarczy nerwu wzrokowego i~skalowano go do $224 \times 224$ pikseli. Wykorzystano sieć EfficientNet-B7 uczoną wstępnie na zbiorze ImageNet: najpierw uczono wyłącznie nową warstwę klasyfikującą, a~następnie dostrajano ostatnie 39\% warstw sieci. Do oceny wydzielono zbiór testowy liczący 186 zdjęć, w~którym każde zdjęcie pochodziło od innego pacjenta.
+
+\subsubsection*{Porównanie wyników}
+
+Wyniki omówionych prac zestawiono w~tabeli~\ref{tab:istniejace}. Choć wszystkie trzy prace klasyfikują stadium jaskry, ich bezpośrednie porównanie nie jest możliwe, ponieważ różnią się definicją stadiów, zbiorami danych i~sposobem oceny modeli. Sama trafność nie pokazuje też, jak modele radzą sobie z~poszczególnymi stadiami. W~pracy Velpuli i~Sharmy model na zbiorze HVD poprawnie rozpoznał jedynie około 57\% przypadków jaskry wczesnej, mimo trafności przekraczającej 85\%. Z~kolei Thanapaisal i~współautorzy wskazują, że najczęstszym błędem ich modelu było zaliczenie jaskry ciężkiej do klasy łagodnej lub umiarkowanej, co tłumaczą rozbieżnością między wyglądem tarczy a~wynikiem badania pola widzenia. Wszystkie podane wyniki uzyskano na danych z~tych samych ośrodków co dane uczące, nie wiadomo więc, jak modele poradziłyby sobie ze zdjęciami wykonanymi innymi funduskamerami. Dlatego w~niniejszej pracy model sprawdzono dodatkowo na zewnętrznym zbiorze GAMMA.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}p{2.6cm}p{2.9cm}p{3.2cm}p{3.6cm}r@{}}
+    \toprule
+    Praca & Dane & Klasy & Sposób oceny & Trafność \\
+    \midrule
+    Cho i~in.~\cite{cho2021} & niepubliczne, 3460 zdjęć & zdrowe, wczesna, późna ($-6$~dB) & walidacja krzyżowa po oczach & 88,1\% \\
+    Velpula i~Sharma~\cite{velpula2023} & HVD, 1542 zdjęcia & zdrowe, wczesna, zaawansowana & walidacja krzyżowa & 85,4\% \\
+    Thanapaisal i~in.~\cite{thanapaisal2025} & niepubliczne, 2940 zdjęć & zdrowe, łagodna lub umiarkowana, ciężka ($-12$~dB) & wydzielony zbiór testowy & 87,1\% \\
+    \bottomrule
+  \end{tabular}
+  \caption{Porównanie prac dotyczących oceny stadium jaskry na podstawie zdjęć dna oka}
+  \label{tab:istniejace}
+\end{table}
 
 %% ============================================================
 %% ROZDZIAŁ 3 — DANE
@@ -1366,6 +1396,24 @@ Kumar J.\,R.\,H., Seelamantula C.\,S., Mohan N.\,J. i~in.,
 \emph{Ch\'ak\d{s}u: A Glaucoma Specific Fundus Image Database},
 Scientific Data, 2023, vol.~10, art.~70.
 Dostępny online: \url{https://doi.org/10.1038/s41597-023-01943-4}.
+
+\bibitem{cho2021}
+Cho H., Hwang Y.\,H., Chung J.\,K., Lee K.\,B., Park J.\,S., Kim H.-G., Jeong J.\,H.,
+\emph{Deep Learning Ensemble Method for Classifying Glaucoma Stages Using Fundus Photographs and Convolutional Neural Networks},
+Current Eye Research, 2021, vol.~46, nr~10, s.~1516--1524.
+Dostępny online: \url{https://doi.org/10.1080/02713683.2021.1900268}.
+
+\bibitem{velpula2023}
+Velpula V.\,K., Sharma L.\,D.,
+\emph{Multi-Stage Glaucoma Classification Using Pre-Trained Convolutional Neural Networks and Voting-Based Classifier Fusion},
+Frontiers in Physiology, 2023, vol.~14, art.~1175881.
+Dostępny online: \url{https://doi.org/10.3389/fphys.2023.1175881}.
+
+\bibitem{thanapaisal2025}
+Thanapaisal S., Uttakit P., Ittharat W., Suvannachart P., Supasai P., Polpinit P., Sirikarn P., Hanpinitsak P.,
+\emph{Machine Learning Technology in the Classification of Glaucoma Severity Using Fundus Photographs},
+Scientific Reports, 2025, vol.~15, art.~26151.
+Dostępny online: \url{https://doi.org/10.1038/s41598-025-11697-1}.
 
 \end{thebibliography}
 
