@@ -713,6 +713,19 @@ Ujednolicenie progu nie usuwa wszystkich różnic pomiędzy zbiorami. Największ
 \section{Augmentacja danych}\label{section:augmentacja}
 
 \section{Podział danych}\label{section:podzial}
+Odpowiedni podział danych jest kluczowy zarówno dla uczenia modeli, jak i~dla wiarygodnej oceny ich działania. Szczególnym zagrożeniem jest wyciek danych (ang. \emph{data leakage}), czyli sytuacja, w~której zdjęcia tego samego pacjenta pojawiają się jednocześnie w~zbiorze uczącym i~testowym. Model może wtedy zapamiętać cechy konkretnego pacjenta zamiast rozpoznawać cechy choroby, przez co uzyskane wyniki są zawyżone.
+
+\subsubsection*{Dane klasyfikatora przesiewowego}
+\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jak podzielono dane klasyfikatora przesiewowego na zbiór uczący, walidacyjny i~testowy (proporcje, czy podział był na poziomie pacjentów, czy z~zachowaniem proporcji klas i~źródeł).}}
+
+\subsubsection*{Dane klasyfikatora stadium}
+W~celu uczenia oraz ewaluacji klasyfikatora stadium zaawansowania choroby zastosowano 5-krotną walidację krzyżową (ang. \emph{5-fold cross-validation})~\cite{kohavi1995}. Polega ona na podzieleniu całego zbioru na pięć części o~podobnej liczebności, a~następnie pięciokrotnym uczeniu modelu, przy czym za każdym razem inna część stanowi zbiór testowy, a~pozostałe służą do uczenia i~walidacji. Metoda ta pozwala na małym zbiorze danych trafniej ocenić jakość modelu, ponieważ wynik w~mniejszym stopniu zależy od tego, które zdjęcia przypadkowo trafią do zbioru testowego.
+
+W~każdym podziale około 70\% danych stanowi zbiór uczący, 20\% zbiór testowy, a~pozostałe 10\% zbiór walidacyjny, na podstawie którego wybierana jest najlepsza epoka uczenia. Przy 887 zdjęciach oznacza to około 620 zdjęć uczących, 90 walidacyjnych i~177 testowych. Podział zachowywał proporcje klas w~każdej części (ang. \emph{stratified group k-fold}), a~zdjęcia jednego pacjenta umieszczano zawsze w~tej samej części.
+
+\subsubsection*{Zewnętrzny zbiór testowy}
+Zbiór GAMMA celowo nie był wykorzystywany do uczenia klasyfikatora stadium, dlatego posłużył wyłącznie do jego oceny. Pochodzi on z~innego ośrodka niż dane uczące tego klasyfikatora, co pozwala ocenić skuteczność modelu na danych spoza rozkładu uczącego. Zbiór wykorzystano również do oceny całego potoku, z~zastrzeżeniem opisanym w~podrozdziale~\ref{section:zbiory}.
+
 
 %% ============================================================
 %% ROZDZIAŁ 4 — PROJEKT POTOKU DIAGNOSTYCZNEGO
@@ -1372,6 +1385,7 @@ Dostępny online: \url{https://doi.org/10.1038/s41597-023-02424-4}.
 Zhang Z., Yin F.\,S., Liu J., Wong W.\,K., Tan N.\,M., Lee B.\,H., Cheng J., Wong T.\,Y.,
 \emph{ORIGA-light: An Online Retinal Fundus Image Database for Glaucoma Analysis and Research},
 Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2010, s.~3065--3068.
+Dostępny online: \url{https://doi.org/10.1109/IEMBS.2010.5626137}.
 
 \bibitem{orlando2020refuge}
 Orlando J.\,I., Fu H., Barbosa Breda J. i~in.,
@@ -1414,6 +1428,12 @@ Thanapaisal S., Uttakit P., Ittharat W., Suvannachart P., Supasai P., Polpinit P
 \emph{Machine Learning Technology in the Classification of Glaucoma Severity Using Fundus Photographs},
 Scientific Reports, 2025, vol.~15, art.~26151.
 Dostępny online: \url{https://doi.org/10.1038/s41598-025-11697-1}.
+
+\bibitem{kohavi1995}
+Kohavi R.,
+\emph{A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection},
+Proceedings of the 14th International Joint Conference on Artificial Intelligence (IJCAI), 1995, s.~1137--1144.
+Dostępny online: \url{https://ijcai.org/proceedings/1995/147}.
 
 \end{thebibliography}
 
