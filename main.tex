@@ -661,8 +661,8 @@ W~większości zbiorów zdjęć oczu z~jaskrą jest znacznie mniej niż zdjęć 
     Razem   & 1772 & 1772 & 3544 \\
     \bottomrule
   \end{tabular}
-  \label{tab:zbiory_przesiew}
   \caption{Liczba zdjęć wykorzystanych do uczenia klasyfikatora przesiewowego}
+  \label{tab:zbiory_przesiew}
 \end{table}
 
 \textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jak podzielił te dane na zbiór uczący, walidacyjny i~testowy (proporcje, czy podział był po pacjentach, czy z~zachowaniem proporcji źródeł).}}
@@ -708,11 +708,51 @@ Zbiór GRAPE~\cite{huang2023grape} nie zawiera oznaczenia stadium ani wskaźnika
 \subsubsection*{Konsekwencje różnych definicji stadium}
 Ujednolicenie progu nie usuwa wszystkich różnic pomiędzy zbiorami. Największym problemem jest to, że w~zbiorze GRAPE granica między klasami wynika z~badania czynnościowego, a~w~zbiorze HVD głównie z~oceny struktury dna oka, obejmującej przypadki skrajne. W~efekcie jaskra wczesna ze zbioru GRAPE może obejmować oczy z~niewielkimi ubytkami w~polu widzenia, a~jaskra zaawansowana także stadium umiarkowane, w~którym tarcza nie jest jeszcze całkowicie wydrążona. Z~tego powodu w~rozdziale~\ref{chapter:wyniki} wyniki klasyfikatora stadium przedstawiono również osobno dla każdego źródła danych.
 
-\section{Preprocessing i normalizacja danych}\label{section:preprocessing}
+\section{Preprocessing i normalizacja danych - Antoni Naczke}\label{section:preprocessing}
+Zdjęcia w~wykorzystanych zbiorach różnią się od siebie rozdzielczością, kadrowaniem oraz funduskamerą, którą zostały wykonane. Dlatego przed podaniem ich na wejście sieci konieczne było sprowadzenie ich do jednolitej postaci, wyodrębnienie obszaru istotnego diagnostycznie oraz odrzucenie zdjęć, których nie udało się poprawnie przetworzyć.
 
-\section{Augmentacja danych}\label{section:augmentacja}
+\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jak przetwarzano zdjęcia na potrzeby klasyfikatora przesiewowego (rozmiar wejścia, kanał bezczerwony, normalizacja).}}
 
-\section{Podział danych}\label{section:podzial}
+\subsubsection*{Dane klasyfikatora stadium}
+W~przypadku danych wykorzystywanych do uczenia klasyfikatora stadium zaawansowania jaskry zdjęcia w~pierwszej kolejności przycinano tak, aby przedstawiały najważniejszy obszar, czyli tarczę nerwu wzrokowego wraz z~jej otoczeniem. Obszar ten lokalizowano za pomocą detektora YOLO (podrozdział~\ref{section:detekcja}). Zdjęcia ze zbioru HVD pomijały ten etap, ponieważ zbiór zawiera gotowe wycinki tarczy przygotowane przez jego autorów.
+
+Każdy wycinek przetwarzano następnie modelami segmentacji, które wyznaczały maski naczyń krwionośnych, tarczy oraz kielicha (podrozdział~\ref{subsection:architektury_seg}). Na wejście klasyfikatora podawano maskę naczyń, maskę kielicha oraz maskę rąbka nerwowo-siatkówkowego, otrzymaną przez odjęcie maski kielicha od maski tarczy. Kolejne etapy przetwarzania przedstawiono na rysunku~\ref{fig:segmentacja}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/segmentcja.png}
+  \caption{Etapy przetwarzania zdjęcia: (a)~zdjęcie z~ramką detektora YOLO, (b)~wycinek tarczy, (c)--(f)~maski naczyń, tarczy, kielicha i~rąbka, (g)~maski nałożone na wycinek, (h)~pomiar vCDR}
+  \label{fig:segmentacja}
+\end{figure}
+
+W~celu wyeliminowania błędów detekcji i~segmentacji przeprowadzano automatyczną kontrolę jakości. Zdjęcia, na których detektor nie odnalazł tarczy, maska tarczy zajmowała poniżej 2\% lub powyżej 90\% wycinka, maska kielicha była pusta albo kielich wypełniał całą tarczę, uznawano za błędne i~odrzucano.
+
+Wycinki i~maski skalowano do rozmiaru wejścia sieci: $224 \times 224$ pikseli dla sieci DINOv2 i~$384 \times 384$ pikseli dla sieci ConvNeXt V2. Do skalowania zdjęć wykorzystano uśrednianie pikseli, a~do skalowania masek metodę najbliższego sąsiada, która zachowuje ich binarny charakter. Kanały barwne normalizowano, odejmując średnią i~dzieląc przez odchylenie standardowe. Obie wartości wyznaczano wyłącznie na zbiorze uczącym danego podziału, aby informacja ze zbioru testowego nie wpływała na uczenie. Maski przeskalowano do przedziału $[-1, 1]$.
+
+
+\section{Augmentacja danych - Antoni Naczke}\label{section:augmentacja}
+Głównym celem augmentacji jest sztuczne zwiększenie różnorodności danych uczących. Polega ona na stosowaniu podczas uczenia losowych przekształceń zdjęć, zarówno geometrycznych, jak i~barwnych. Pozwala to ograniczać przeuczenie, które jest szczególnie groźne przy niewielkich zbiorach danych. Augmentację stosowano wyłącznie do zbiorów uczących.
+
+\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jakiej augmentacji użyto przy uczeniu klasyfikatora przesiewowego.}}
+
+\subsubsection*{Dane klasyfikatora stadium}
+Ze względu na niewielką liczbę danych zdecydowano się zastosować augmentację danych. Każde zdjęcie trafiało w~kolejnych epokach do sieci w~nieco innej postaci, dzięki czemu ograniczano przeuczenie. Augmentację stosowano wyłącznie do zbioru uczącego.
+
+Pierwszy typ augmentacji obejmował przekształcenia geometryczne: odbicie poziome, obrót o~kąt z~przedziału $\pm 15^\circ$, zmianę skali w~zakresie $\pm 10\%$ oraz przesunięcie o~co najwyżej 5\% rozmiaru obrazu. Wszystkie te przekształcenia wykonywano jednocześnie na zdjęciu i~na jego maskach. Celowo pominięto odbicie pionowe, które zamieniłoby miejscami sektor górny i~dolny tarczy, naruszając zależności opisane regułą ISNT (podrozdział~\ref{subsection:diagnostyka}). Właśnie w~tych sektorach zanik rąbka pojawia się najwcześniej. Odbicie poziome nie stanowi takiego problemu, ponieważ zamienia jedynie sektor nosowy ze skroniowym, co odpowiada różnicy między okiem prawym a~lewym.
+
+Drugi typ augmentacji polegał na zmianie wyglądu zdjęcia: losowej zmianie jasności, kontrastu i~korekcji gamma, niewielkich zmianach proporcji kolorów oraz rozmyciu. Przekształcenia te stosowano wyłącznie do kanałów barwnych, a~nie do masek. Symulują one różnice między funduskamerami i~warunkami wykonania zdjęcia.
+
+Dodatkowo z~prawdopodobieństwem 50\% maski tarczy i~kielicha losowo poszerzano lub zwężano o~jeden lub dwa piksele. Maski są wynikiem automatycznej segmentacji i~zawierają błędy, a~takie zaburzenie uczy model, aby nie polegał na ich dokładnym przebiegu. Przykłady wszystkich przekształceń przedstawiono na rysunku~\ref{fig:augmentacja}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/augmentacja.png}
+    \caption{Przykłady augmentacji wycinka tarczy. Żółty kontur oznacza maskę tarczy, niebieski maskę kielicha, a~linia przerywana w~panelu (f) kontury przed zaburzeniem. Panel (h) przedstawia niestosowane odbicie pionowe}
+  \label{fig:augmentacja}
+\end{figure}
+
+
+\section{Podział danych - Antoni Naczke}\label{section:podzial}
 Odpowiedni podział danych jest kluczowy zarówno dla uczenia modeli, jak i~dla wiarygodnej oceny ich działania. Szczególnym zagrożeniem jest wyciek danych (ang. \emph{data leakage}), czyli sytuacja, w~której zdjęcia tego samego pacjenta pojawiają się jednocześnie w~zbiorze uczącym i~testowym. Model może wtedy zapamiętać cechy konkretnego pacjenta zamiast rozpoznawać cechy choroby, przez co uzyskane wyniki są zawyżone.
 
 \subsubsection*{Dane klasyfikatora przesiewowego}
