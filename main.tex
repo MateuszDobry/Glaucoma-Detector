@@ -487,7 +487,16 @@ W~celu przeprowadzenia wiarygodnej analizy wyników systemu komputerowego wspoma
 
 \subsection{Metryki klasyfikacji - Antoni Naczke}\label{subsection:metryki_klasyfikacji}
 
-Podstawą oceny klasyfikatora binarnego jest macierz pomyłek, zestawiająca klasy przewidziane z~rzeczywistymi~\cite{fawcett2006}. W~zadaniu przesiewowym klasą pozytywną jest jaskra, a~w~zadaniu oceny stadium jaskra zaawansowana. Wyróżnia się cztery rodzaje wyników: prawdziwie pozytywne (ang. \emph{true positive}, TP), fałszywie pozytywne (ang. \emph{false positive}, FP), prawdziwie negatywne (ang. \emph{true negative}, TN) i~fałszywie negatywne (ang. \emph{false negative}, FN). Najbardziej intuicyjną miarą jest trafność (ang. \emph{accuracy}), czyli odsetek poprawnie zaklasyfikowanych przypadków:
+Podstawą oceny klasyfikatora binarnego jest macierz pomyłek, zestawiająca klasy przewidziane z~rzeczywistymi~\cite{fawcett2006}. W~zadaniu przesiewowym klasą pozytywną jest jaskra, a~w~zadaniu oceny stadium jaskra zaawansowana. Wyróżnia się cztery rodzaje wyników: prawdziwie pozytywne (ang. \emph{true positive}, TP), fałszywie pozytywne (ang. \emph{false positive}, FP), prawdziwie negatywne (ang. \emph{true negative}, TN) i~fałszywie negatywne (ang. \emph{false negative}, FN).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{img/macierz_pomylek.png}
+  \caption{Macierz pomyłek klasyfikatora binarnego (opracowanie własne)}
+  \label{fig:macierz_pomylek}
+\end{figure}
+
+Najbardziej intuicyjną miarą jest trafność (ang. \emph{accuracy}), czyli odsetek poprawnie zaklasyfikowanych przypadków:
 \begin{equation}
   ACC = \frac{TP + TN}{TP + TN + FP + FN}.
   \label{eq:acc}
@@ -727,7 +736,12 @@ Każdy wycinek przetwarzano następnie modelami segmentacji, które wyznaczały 
 
 W~celu wyeliminowania błędów detekcji i~segmentacji przeprowadzano automatyczną kontrolę jakości. Zdjęcia, na których detektor nie odnalazł tarczy, maska tarczy zajmowała poniżej 2\% lub powyżej 90\% wycinka, maska kielicha była pusta albo kielich wypełniał całą tarczę, uznawano za błędne i~odrzucano.
 
-Wycinki i~maski skalowano do rozmiaru wejścia sieci: $224 \times 224$ pikseli dla sieci DINOv2 i~$384 \times 384$ pikseli dla sieci ConvNeXt V2. Do skalowania zdjęć wykorzystano uśrednianie pikseli, a~do skalowania masek metodę najbliższego sąsiada, która zachowuje ich binarny charakter. Kanały barwne normalizowano, odejmując średnią i~dzieląc przez odchylenie standardowe. Obie wartości wyznaczano wyłącznie na zbiorze uczącym danego podziału, aby informacja ze zbioru testowego nie wpływała na uczenie. Maski przeskalowano do przedziału $[-1, 1]$.
+Wycinki i~maski skalowano do rozmiaru wejścia sieci: $224 \times 224$ pikseli dla sieci DINOv2 i~$384 \times 384$ pikseli dla sieci ConvNeXt V2. Do skalowania zdjęć wykorzystano uśrednianie pikseli, a~do skalowania masek metodę najbliższego sąsiada, która zachowuje ich binarny charakter. Każdy kanał normalizowano według wzoru
+\begin{equation}
+  x' = \frac{x - \mu}{\sigma},
+  \label{eq:normalizacja}
+\end{equation}
+gdzie $x$ to wartość piksela, a~$\mu$ i~$\sigma$ to średnia i~odchylenie standardowe kanału. Dla kanałów barwnych obie wartości wyznaczano wyłącznie na zbiorze uczącym danego podziału, aby informacja ze zbioru testowego nie wpływała na uczenie. Dla masek, których piksele przyjmują tylko wartości 0 i~1, przyjęto $\mu = \sigma = 0{,}5$, co przeprowadza je do wartości $-1$ i~$+1$. Dzięki temu wartości masek mają podobną skalę jak znormalizowane kanały barwne, skupione wokół zera, i~żaden rodzaj kanału nie dominuje na wejściu sieci.
 
 
 \section{Augmentacja danych - Antoni Naczke}\label{section:augmentacja}
@@ -771,14 +785,93 @@ Zbiór GAMMA celowo nie był wykorzystywany do uczenia klasyfikatora stadium, dl
 %% ROZDZIAŁ 4 — PROJEKT POTOKU DIAGNOSTYCZNEGO
 %% ============================================================
 \chapter{Projekt potoku diagnostycznego}\label{chapter:projekt}
+Na podstawie przyjętych celów, przeglądu metod przedstawionego w~rozdziale~\ref{chapter:teoria} oraz dostępnych danych opisanych w~rozdziale~\ref{chapter:dane} zaprojektowano potok diagnostyczny, którego założenia i~budowę przedstawiono w~niniejszym rozdziale. Implementację i~uczenie poszczególnych modeli opisano w~rozdziale~\ref{chapter:modele}.
 
-\section{Założenia projektowe}\label{section:zalozenia}
+\section{Założenia projektowe - Antoni Naczke}\label{section:zalozenia}
+Założeniem potoku diagnostycznego była możliwość przeprowadzenia badania przesiewowego wyłącznie na podstawie zdjęcia dna oka. Przyjęcie tego typu danych wejściowych zamiast wyników perymetrii, OCT czy pomiaru ciśnienia wewnątrzgałkowego zwiększa dostępność systemu, ponieważ zdjęcie dna oka jest badaniem szybkim i~stosunkowo tanim.
 
-\section{Architektura potoku przetwarzania}\label{section:architektura}
+Mając na uwadze różnorodność ośrodków, w~których wykonywane są zdjęcia dna oka, dołożono starań, aby potok był możliwie uniwersalny. Aby ograniczyć zależność systemu od takich czynników jak oświetlenie czy model funduskamery, zdjęcia analizowane są również na podstawie masek struktur anatomicznych. Maski opisują wyłącznie kształt i~położenie struktur, bez informacji o~barwie i~jasności, dlatego w~mniejszym stopniu zależą od warunków wykonania zdjęcia.
 
-\section{Wielokanałowa reprezentacja wejścia klasyfikatorów}\label{section:wejscie}
+Istotnym aspektem w~planowaniu rozwiązania była wyjaśnialność modeli decyzyjnych. Potok zaprojektowano tak, aby użytkownik poza wynikiem klasyfikacji otrzymywał również wyniki pośrednie, takie jak maski segmentacji i~wartość współczynnika vCDR, które pozwalają ocenić podjętą decyzję. Dodatkowo zastosowano mapy aktywacji, które wskazują obszary zdjęcia istotne dla decyzji modeli i~umożliwiają wizualną analizę działania potoku.
+
+\section{Architektura potoku przetwarzania - Antoni Naczke}\label{section:architektura}
+System diagnostyczny ma postać potoku, w którym zdjęcie pacjenta jest analizowane przez kolejne etapy detekcji, segmentacji oraz klasyfikacji. Finalny wynik potoku trafia do raportu końcowego. Schemat architektury przedstawiono na rysunku~\ref{fig:schemat_potoku}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/schemat_potoku.png}
+  \caption{Schemat potoku diagnostycznego}
+  \label{fig:schemat_potoku}
+\end{figure}
+
+Modułowa budowa systemu pozwala dobrać do każdego kroku potoku model odpowiedni dla jego zadania. Dodatkową zaletą takiego rozwiązania jest możliwość wykorzystania osobnych zbiorów danych do uczenia poszczególnych modeli, dzięki czemu każdy z~nich skupia się wyłącznie na swoim zadaniu.
+
+Pierwszym krokiem potoku jest lokalizacja obszaru tarczy nerwu wzrokowego (ROI), wykonywana za pomocą modelu YOLO11 (podrozdział~\ref{section:detekcja}). Następnie przeprowadzana jest segmentacja naczyń krwionośnych (podrozdział~\ref{section:naczynia}) oraz tarczy i~kielicha (podrozdział~\ref{section:tarcza}), w~wyniku której uzyskuje się maski tych struktur dla wyciętego obszaru.
+
+Klasyfikacja została podzielona na dwa etapy. Pierwszy z~nich odpowiada za przesiew zdjęcia pod kątem występowania choroby. W~przypadku wyniku negatywnego, czyli braku objawów jaskry, potok przechodzi bezpośrednio do wyznaczenia map wyjaśnialności i~utworzenia raportu. Wykrycie jaskry powoduje uruchomienie klasyfikatora stadium, po którym potok również kończy się modułem wyjaśnialności i~raportem.
+
+Moduł wyjaśnialności (podrozdział~\ref{section:gradcam_impl}) wyznacza mapy aktywacji wskazujące obszary zdjęcia istotne dla decyzji klasyfikatora. Dla oka zdrowego tworzone są mapy Grad-CAM obu modeli klasyfikatora przesiewowego. Dla oka z~jaskrą wyznaczane są mapy Grad-CAM dla sieci DINOv2 i~LayerCAM dla sieci ConvNeXt V2 oraz ich połączenie. Mapy prezentowane są użytkownikowi w~raporcie końcowym, który zawiera również diagnozę, wyniki segmentacji oraz parametry geometryczne tarczy i~kielicha.
+
+\section{Wielokanałowa reprezentacja wejścia klasyfikatorów - Antoni Naczke}\label{section:wejscie}
+Ocena stadium jaskry w~proponowanym systemie opiera się na wielokanałowej analizie zdjęcia dna oka. Obejmuje ona równocześnie budowę oka, czyli strukturę tarczy, kielicha oraz naczyń krwionośnych, jak i~jego zabarwienie. Ponieważ informacje te otrzymuje już na wejściu, klasyfikator nie musi uczyć się lokalizowania struktur i~może skupić się na analizie ich związku wraz z zaawansowaniem choroby.
+
+\subsection*{Składowe wejścia}
+
+Wejście klasyfikatora stadium składa się z~sześciu kanałów zestawionych w~tabeli~\ref{tab:kanaly}. Wszystkie dotyczą tego samego wycinka obrazu obejmującego tarczę nerwu wzrokowego.
+
+\begin{table}[H]
+  \centering
+  \caption{Kanały wejściowe klasyfikatora stadium jaskry}
+  \label{tab:kanaly}
+  \begin{tabular}{lll}
+    \toprule
+    Kanał & Zawartość & Źródło \\
+    \midrule
+    R, G, B & obraz barwny wycinka tarczy & zdjęcie dna oka \\
+    VES & maska naczyń krwionośnych & model segmentacji naczyń \\
+    NRR & maska rąbka nerwowo-siatkówkowego & różnica masek tarczy i~kielicha \\
+    CUP & maska kielicha & model segmentacji tarczy i~kielicha \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Sposób wyznaczenia wycinka tarczy, jego rozdzielczość oraz normalizację kanałów opisano w~podrozdziale~\ref{section:preprocessing}. Maski tarczy i~kielicha wyznacza model segmentacji opisany w~podrozdziale~\ref{section:tarcza}, bezpośrednio na wycinku. Maskę rąbka otrzymuje się jako część tarczy nienależącą do kielicha:
+\begin{equation}
+  M_{NRR} = M_{D} \wedge \neg M_{C},
+  \label{eq:nrr}
+\end{equation}
+gdzie $M_{D}$ i~$M_{C}$ to binarne maski tarczy i~kielicha. Rąbek podano jako osobny kanał, a~nie samą tarczę, ponieważ to jego zwężanie jest bezpośrednim objawem utraty włókien nerwowych. Maskę naczyń wyznacza model z~podrozdziału~\ref{section:naczynia} na całym zdjęciu, po czym wycina się ją tą samą ramką co obraz barwny, dzięki czemu wszystkie kanały pokrywają się piksel w~piksel. Przykład kolejnych etapów przygotowania wejścia pokazano na rysunku~\ref{fig:segmentacja}.
+
+\subsection*{Dostosowanie pierwszej warstwy sieci}
+Ponieważ modele wykorzystane do stopniowania jaskry zostały wstępnie wyuczone na obrazach trójkanałowych (R, G i~B), należało rozszerzyć ich pierwszą warstwę splotową (w~transformerze warstwę rzutowania fragmentów obrazu na tokeny) do sześciu kanałów, tak aby wykorzystywały wszystkie dostępne dane. Kanały barwne zachowały swoje wyuczone filtry, a~filtry nowych kanałów zainicjowano średnią filtrów barwnych, czyli filtrem odpowiadającym obrazowi w~skali szarości, przemnożoną przez 0,25. W~początkowej fazie uczenia maski mają więc niewielki wpływ na cechy wyznaczane przez sieć, a~ich udział sieć ustala sama w~trakcie dostrajania. Rozwiązanie to zapobiega zaburzeniu wiedzy przeniesionej z~uczenia wstępnego w~pierwszych epokach.
+
+\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: wejście klasyfikatora przesiewowego (jakie obrazy trafiają do każdej sieci: wycinek tarczy czy całe zdjęcie, rozdzielczość, dodatkowe kanały, np. kanał zielony po CLAHE), jeśli ma się znaleźć w~tym podrozdziale.}}
+
 
 \section{Narzędzia i środowisko obliczeniowe}\label{section:narzedzia}
+Wszystkie elementy systemu zostały zaimplementowane w języku Python. Do nauki modeli wykorzystano procesory graficzne w środowisku Google Colab oraz na komputerach dużej mocy Centrum Informatycznego Trójmiejskiej Akademickiej Sieci Komputerowej (CI TASK). Najważniejsze biblioteki wykorzystane w~projekcie zestawiono w~tabeli~\ref{tab:biblioteki}, a~technologie wykorzystane w~aplikacji webowej opisano w~podrozdziale~\ref{section:technologie}.
+
+\begin{table}[H]
+  \centering
+  \caption{Biblioteki wykorzystane w~projekcie}
+  \label{tab:biblioteki}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    Biblioteka & Zastosowanie \\
+    \midrule
+        PyTorch & budowa i~uczenie sieci neuronowych, wyznaczanie map aktywacji Grad-CAM i~LayerCAM \\
+    timm & sieci DINOv2 i~ConvNeXt V2 wraz z~wagami z~uczenia wstępnego \\
+    Segmentation Models PyTorch & modele segmentacji U-Net i~UNet++ \\
+    Ultralytics & detektor YOLO11 \\
+    OpenCV & wczytywanie i~przetwarzanie obrazów, operacje na maskach \\
+    NumPy, pandas & operacje na danych i~zestawianie wyników \\
+    scikit-learn & podział danych w~walidacji krzyżowej, obliczanie metryk \\
+    Matplotlib & wykresy i~wizualizacje \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: dodatkowe biblioteki użyte przy detekcji, segmentacji i~klasyfikacji przesiewowej, jeśli nie ma ich w~tabeli.}}
 
 %% ============================================================
 %% ROZDZIAŁ 5 — IMPLEMENTACJA I UCZENIE MODELI
