@@ -331,7 +331,7 @@ Klasyfikację uzupełniają kryteria dotyczące liczby punktów o~obniżonej czu
 
 Stopień uszkodzenia można też oceniać strukturalnie, na podstawie wyglądu tarczy nerwu wzrokowego. Przykładem jest skala DDLS (ang. \emph{Disc Damage Likelihood Scale}), która opisuje najwęższe miejsce rąbka nerwowo-siatkówkowego względem średnicy tarczy i~uwzględnia jej wielkość~\cite{spaeth2002}. Ocena strukturalna i~czynnościowa nie zawsze są zgodne. Uszkodzenie strukturalne zwykle wyprzedza ubytki w~polu widzenia: zmiany w~perymetrii pojawiają się dopiero po utracie znacznej części komórek zwojowych siatkówki~\cite{kerrigan2000}. Na drugim końcu skali, w~ciężkim stadium, tarcza jest już prawie całkowicie wydrążona i~dalsza utrata funkcji słabo przekłada się na zmiany widoczne na zdjęciu.
 
-Z~tego powodu ocena stadium wyłącznie na podstawie zdjęcia dna oka jest zadaniem trudnym. Model widzi strukturę, a~etykieta stadium najczęściej wynika z~badania czynnościowego. Dodatkowym problemem jest brak jednolitej definicji stadiów w~publicznych zbiorach danych. W~części z~nich stadium wyznaczono na podstawie MD, a~w~innych na podstawie wyglądu tarczy i~warstwy włókien nerwowych. W~niniejszej pracy przyjęto podział na trzy klasy: oko zdrowe, jaskrę wczesną (MD $\geq -6$~dB) oraz jaskrę zaawansowaną, obejmującą stadia umiarkowane i~ciężkie (MD $< -6$~dB). Taki podział odpowiada schematowi zbioru GAMMA~\cite{wu2023}. Z~klinicznego punktu widzenia najistotniejsze jest odróżnienie stadium wczesnego, w~którym leczenie pozwala zachować niemal pełną funkcję wzrokową, od stadiów, w~których doszło już do znacznej i~nieodwracalnej utraty pola widzenia i~które wymagają intensywniejszego leczenia oraz częstszej kontroli~\cite{egs2021}. Połączenie stadiów umiarkowanego i~ciężkiego wynikało również z~charakteru danych: część zbiorów nie zawiera wartości MD, co uniemożliwia ich rozróżnienie. W~zbiorach bez wyników badania pola widzenia wykorzystano etykiety nadane przez ich autorów. Sposób sprowadzenia etykiet poszczególnych zbiorów do tego schematu opisano w~podrozdziale~\ref{section:etykiety}.
+Z~tego powodu ocena stadium wyłącznie na podstawie zdjęcia dna oka jest zadaniem trudnym. Model widzi strukturę, a~etykieta stadium najczęściej wynika z~badania czynnościowego. Dodatkowym problemem jest brak jednolitej definicji stadiów w~publicznych zbiorach danych. W~części z~nich stadium wyznaczono na podstawie MD, a~w~innych na podstawie wyglądu tarczy i~warstwy włókien nerwowych. W~niniejszej pracy przyjęto podział na trzy klasy: oko zdrowe, jaskrę wczesną (MD $\geq -6$~dB) oraz jaskrę zaawansowaną, obejmującą stadia umiarkowane i~ciężkie (MD $< -6$~dB). Z~klinicznego punktu widzenia najistotniejsze jest odróżnienie stadium wczesnego, w~którym leczenie pozwala zachować niemal pełną funkcję wzrokową, od stadiów, w~których doszło już do znacznej i~nieodwracalnej utraty pola widzenia i~które wymagają intensywniejszego leczenia oraz częstszej kontroli~\cite{egs2021}. Połączenie stadiów umiarkowanego i~ciężkiego wynikało również z~charakteru danych: część zbiorów nie zawiera wartości MD, co uniemożliwia ich rozróżnienie. W~zbiorach bez wyników badania pola widzenia wykorzystano etykiety nadane przez ich autorów. Sposób sprowadzenia etykiet poszczególnych zbiorów do tego schematu opisano w~podrozdziale~\ref{section:etykiety}.
 
 
 
@@ -387,7 +387,7 @@ Zhuang Liu i~współautorzy pokazali, że klasyczna sieć konwolucyjna zmoderniz
 Komitet modeli (ang. \emph{ensemble}) łączy predykcje kilku sieci, najczęściej przez uśrednienie prawdopodobieństw. Gdy błędy członków komitetu są słabo skorelowane, uśrednienie zmniejsza wariancję predykcji i~zwykle poprawia wynik względem pojedynczej sieci, a~rozrzut predykcji członków może służyć jako miara niepewności~\cite{lakshminarayanan2017}. W~walidacji krzyżowej $k$-krotnej zbiór dzieli się na $k$~części i~uczy $k$~modeli, z~których każdy jest oceniany na innej części~\cite{kohavi1995}. Modele uzyskane w~kolejnych podziałach mogą następnie tworzyć komitet. Dodatkowo predykcje można uśrednić po prostych przekształceniach obrazu wejściowego, np. odbiciu poziomym, wykonywanych w~czasie wnioskowania (ang. \emph{test-time augmentation}, TTA).
 
 \subsubsection*{Uczenie wielozadaniowe}
-W~uczeniu wielozadaniowym jedna sieć ma kilka głowic uczonych jednocześnie na powiązanych zadaniach, a~funkcja straty jest ważoną sumą strat poszczególnych zadań~\cite{caruana1997}. Zadanie pomocnicze działa jak regularyzacja: wymusza reprezentacje użyteczne także poza zadaniem głównym, co pomaga przy małej liczbie etykiet. W~wariancie wielokanałowym klasyfikator stadium ma głowicę pomocniczą przewidującą znormalizowaną wartość MD z~badania pola widzenia, z~wagą 0,5 w~funkcji straty.
+W~uczeniu wielozadaniowym jedna sieć ma kilka głowic uczonych jednocześnie na powiązanych zadaniach, a~funkcja straty jest ważoną sumą strat poszczególnych zadań~\cite{caruana1997}. Zadanie pomocnicze działa jak regularyzacja: wymusza reprezentacje użyteczne także poza zadaniem głównym, co pomaga przy małej liczbie etykiet.
 
 \subsubsection*{Zastosowanie w~pracy}
 W~pracy zastosowano dwa podejścia do klasyfikacji.
@@ -476,17 +476,19 @@ Metoda ma kilka ograniczeń, które trzeba uwzględnić przy interpretacji:
   \item \textbf{Niska rozdzielczość.} Ostatnie mapy cech mają zwykle rozmiar $7 \times 7$ lub $14 \times 14$, więc mapa wskazuje obszar, a~nie konkretną strukturę.
   \item \textbf{Wybór warstwy i~celu.} Wynik zależy od tego, z~której warstwy pobiera się mapy oraz względem jakiej wielkości liczy się gradient. Przy kilku klasach lepiej liczyć gradient różnicy wyniku klasy przewidzianej i~konkurencyjnej niż samego wyniku jednej klasy.
   \item \textbf{Szum.} Mapa bywa niestabilna. Metoda SmoothGrad uśredniająca mapy dla kilku zaszumionych kopii obrazu ogranicza ten efekt~\cite{smilkov2017}. Odmiana Grad-CAM++ lepiej radzi sobie z~kilkoma obszarami istotnymi na jednym obrazie~\cite{chattopadhay2018}.
-  \item \textbf{Rozdzielczość.} Mapa ostatniej warstwy ma niską rozdzielczość. Odmiana LayerCAM, zaproponowana przez Peng-Tao Jianga i~współautorów, zamiast jednej wagi dla całego kanału waży każdą pozycję mapy cech jej własnym dodatnim gradientem. Dzięki temu metodę można stosować także w~płytszych warstwach o~większej rozdzielczości, co daje dokładniejszą lokalizację~\cite{jiang2021layercam}. Istnieją też metody niewymagające gradientów, jak Eigen-CAM, oparta na składowych głównych map cech~\cite{muhammad2020eigencam}, oraz metody przypisujące istotność pojedynczym pikselom wejścia, jak Input~$\times$~Gradient~\cite{shrikumar2017}.
   \item \textbf{Transformery.} W~sieci ViT mapy cech to ciąg tokenów. Grad-CAM stosuje się po odrzuceniu tokenu klasy i~ułożeniu pozostałych tokenów w~siatkę odpowiadającą fragmentom obrazu.
 \end{itemize}
 
-Atrakcyjny wygląd mapy nie dowodzi, że wyjaśnia ona działanie modelu. Julius Adebayo i~współautorzy pokazali, że niektóre metody dają podobne mapy nawet dla sieci z~losowymi wagami~\cite{adebayo2018}. Dlatego mapy należy weryfikować. Wykorzystuje się do tego test z~losowymi wagami, w~którym mapa powinna przestać przypominać oryginał, oraz test zasłaniania~\cite{zeiler2014}. W~teście zasłaniania zakrywa się obszar wskazany przez mapę i~sprawdza, czy pewność modelu spada. Obie weryfikacje zastosowano w~pracy, a~ich wyniki przedstawiono w~podrozdziale~\ref{section:gradcam_wyniki}.
+Metodą łagodzącą niską rozdzielczość jest LayerCAM~\cite{jiang2021layercam}. Zamiast jednej wagi dla całej mapy cech wykorzystuje ona gradient w~każdym punkcie osobno, zachowując tylko wartości dodatnie:
+\begin{equation}
+  L_{\mathrm{LayerCAM}}^c = \mathrm{ReLU}\Big( \sum_k \mathrm{ReLU}\Big(\frac{\partial y^c}{\partial A^k}\Big) \odot A^k \Big),
+  \label{eq:layercam}
+\end{equation}
+gdzie $\odot$ oznacza mnożenie element po elemencie. Pozwala to na wyznaczanie map również dla wcześniejszych warstw konwolucyjnych, które mają większą rozdzielczość przestrzenną. W~transformerach wizyjnych metoda nie daje jednak przewagi, ponieważ w~tej architekturze wszystkie warstwy mają siatki tokenów o~takim samym rozmiarze. Istnieją również metody niewymagające gradientów, jak Eigen-CAM, oparta na składowych głównych map cech~\cite{muhammad2020eigencam}, oraz metody przypisujące istotność pojedynczym pikselom wejścia, jak Input~$\times$~Gradient~\cite{shrikumar2017}.
 
-W~pracy zastosowano dwa podejścia do wyjaśniania decyzji.
-\begin{itemize}
-  \item \textbf{System końcowy.} Dla sieci DINOv2 wyznaczana jest mapa Grad-CAM, a~dla sieci ConvNeXt V2 mapa LayerCAM~\cite{jiang2021layercam}. Obie mapy są łączone i~rzutowane z~wycinka tarczy na pełne zdjęcie dna oka.
-  \item \textbf{Wariant z~modelem bazowym.} Grad-CAM jest liczony na tokenach ostatniej warstwy transformera ViT-L. Dla każdej mapy mierzony jest udział jej wartości przypadający na tarczę i~pierścień wokół niej. Mapę weryfikuje się testem z~losowymi wagami i~testem zasłaniania tarczy.
-\end{itemize}
+Atrakcyjny wygląd mapy nie dowodzi, że wyjaśnia ona działanie modelu. Adebayo i~in. pokazali, że niektóre metody dają podobne mapy nawet dla sieci z~losowymi wagami~\cite{adebayo2018}. Dlatego mapy należy weryfikować. Wykorzystuje się do tego test z~losowymi wagami, w~którym mapa powinna przestać przypominać oryginał, oraz test zasłaniania~\cite{zeiler2014}. W~teście zasłaniania zakrywa się obszar wskazany przez mapę i~sprawdza, czy pewność modelu spada.
+
+W~systemie końcowym wykorzystano metodę Grad-CAM dla klasyfikatora przesiewowego i~sieci DINOv2 oraz metodę LayerCAM dla sieci ConvNeXt V2, a~sposób wyznaczania i~łączenia map opisano w~podrozdziale~\ref{section:gradcam_impl}. W~wariancie z~modelem bazowym mapy Grad-CAM wyznaczane są na tokenach ostatniej warstwy transformera ViT-L i~weryfikowane testem z~losowymi wagami oraz testem zasłaniania tarczy.
 
 \section{Metryki oceny modeli}\label{section:metryki}
 
@@ -769,7 +771,7 @@ Głównym celem augmentacji jest sztuczne zwiększenie różnorodności danych u
 Przy uczeniu klasyfikatora przesiewowego stosowano odbicie poziome (z~prawdopodobieństwem 0,5), przekształcenie afiniczne z~obrotem o~kąt z~przedziału $\pm 12^\circ$, zmianą skali o~$\pm 10\%$ i~przesunięciem o~co najwyżej 4\% (0,7), losową korekcję gamma albo zmianę jasności i~kontrastu o~$\pm 20\%$ (0,7), niewielkie zmiany odcienia i~nasycenia (0,3) oraz kompresję JPEG o~jakości 60--95 (0,2), symulującą zdjęcia przesyłane z~innych ośrodków. Podobnie jak w~klasyfikatorze stadium nie stosowano odbicia pionowego.
 
 \subsubsection*{Dane klasyfikatora stadium}
-Ze względu na niewielką liczbę danych zdecydowano się zastosować augmentację danych. Każde zdjęcie trafiało w~kolejnych epokach do sieci w~nieco innej postaci, dzięki czemu ograniczano przeuczenie. Augmentację stosowano wyłącznie do zbioru uczącego.
+Ze względu na niewielką liczbę danych zaawansowania stopnia jaskry zdecydowano się zastosować parę technik augmentacji danych. Każde zdjęcie trafiało w~kolejnych epokach do sieci w~nieco innej postaci, dzięki czemu ograniczano przeuczenie. Augmentację stosowano wyłącznie do zbioru uczącego.
 
 Pierwszy typ augmentacji obejmował przekształcenia geometryczne: odbicie poziome, obrót o~kąt z~przedziału $\pm 15^\circ$, zmianę skali w~zakresie $\pm 10\%$ oraz przesunięcie o~co najwyżej 5\% rozmiaru obrazu. Wszystkie te przekształcenia wykonywano jednocześnie na zdjęciu i~na jego maskach. Celowo pominięto odbicie pionowe, które zamieniłoby miejscami sektor górny i~dolny tarczy, naruszając zależności opisane regułą ISNT (podrozdział~\ref{subsection:diagnostyka}). Właśnie w~tych sektorach zanik rąbka pojawia się najwcześniej. Odbicie poziome nie stanowi takiego problemu, ponieważ zamienia jedynie sektor nosowy ze skroniowym, co odpowiada różnicy między okiem prawym a~lewym.
 
@@ -829,12 +831,16 @@ Pierwszym krokiem potoku jest lokalizacja obszaru tarczy nerwu wzrokowego (ROI),
 
 Klasyfikacja została podzielona na dwa etapy. Pierwszy z~nich odpowiada za przesiew zdjęcia pod kątem występowania choroby. W~przypadku wyniku negatywnego, czyli braku objawów jaskry, potok przechodzi bezpośrednio do wyznaczenia map wyjaśnialności i~utworzenia raportu. Wykrycie jaskry powoduje uruchomienie klasyfikatora stadium, po którym potok również kończy się modułem wyjaśnialności i~raportem.
 
-Moduł wyjaśnialności (podrozdział~\ref{section:gradcam_impl}) wyznacza mapy aktywacji wskazujące obszary zdjęcia istotne dla decyzji klasyfikatora. Dla oka zdrowego tworzone są mapy Grad-CAM obu modeli klasyfikatora przesiewowego. Dla oka z~jaskrą wyznaczane są mapy Grad-CAM dla sieci DINOv2 i~LayerCAM dla sieci ConvNeXt V2 oraz ich połączenie. Mapy prezentowane są użytkownikowi w~raporcie końcowym, który zawiera również diagnozę, wyniki segmentacji oraz parametry geometryczne tarczy i~kielicha.
+Moduł wyjaśnialności (podrozdział~\ref{section:gradcam_impl}) wyznacza mapy aktywacji wskazujące obszary zdjęcia istotne dla decyzji klasyfikatora. Dla oka zdrowego tworzone są mapy Grad-CAM obu gałęzi klasyfikatora przesiewowego. Dla oka z~jaskrą wyznaczane są mapy Grad-CAM dla sieci DINOv2 i~LayerCAM dla sieci ConvNeXt V2 oraz ich połączenie. Mapy prezentowane są użytkownikowi w~raporcie końcowym, który zawiera również diagnozę, wyniki segmentacji oraz parametry geometryczne tarczy i~kielicha.
 
-\section{Wielokanałowa reprezentacja wejścia klasyfikatorów - Antoni Naczke}\label{section:wejscie}
-Ocena stadium jaskry w~proponowanym systemie opiera się na wielokanałowej analizie zdjęcia dna oka. Obejmuje ona równocześnie budowę oka, czyli strukturę tarczy, kielicha oraz naczyń krwionośnych, jak i~jego zabarwienie. Ponieważ informacje te otrzymuje już na wejściu, klasyfikator nie musi uczyć się lokalizowania struktur i~może skupić się na analizie ich związku wraz z zaawansowaniem choroby.
+\section{Wielokanałowa reprezentacja wejścia klasyfikatorów - Antoni Naczke, Mateusz Dobry}\label{section:wejscie}
 
-\subsection*{Składowe wejścia}
+Oba klasyfikatory w~proponowanym systemie wykorzystują wielokanałową analizę zdjęcia dna oka. Klasyfikator przesiewowy opiera się na dwóch wejściach: wycinku tarczy, w~którym do kanałów barwnych dołączono kanał bezczerwony, oraz całym zdjęciu. Ocena stadium jaskry wykorzystuje natomiast równocześnie budowę oka, czyli strukturę tarczy, kielicha oraz naczyń krwionośnych, jak i~jego zabarwienie. Ponieważ informacje o~położeniu struktur klasyfikator stadium otrzymuje już na wejściu, nie musi uczyć się ich lokalizowania i~może skupić się na analizie ich związku ze stadium zaawansowania choroby.
+
+\subsection*{Wejście klasyfikatora przesiewowego}
+Klasyfikator przesiewowy otrzymuje dwa obrazy. Wycinek tarczy o~rozmiarze $448 \times 448$ pikseli, złożony z~trzech kanałów barwnych i~kanału bezczerwonego, analizuje transformer DINOv2 ViT-L/14, a~całe zdjęcie o~rozmiarze $512 \times 512$ pikseli sieć EfficientNet-B0 (podrozdział~\ref{subsection:architektury_klas}). Przetwarzanie obu obrazów opisano w~podrozdziale~\ref{section:preprocessing}.
+
+\subsection*{Wejście klasyfikatora stadium}
 
 Wejście klasyfikatora stadium składa się z~sześciu kanałów zestawionych w~tabeli~\ref{tab:kanaly}. Wszystkie dotyczą tego samego wycinka obrazu obejmującego tarczę nerwu wzrokowego.
 
@@ -859,13 +865,10 @@ Sposób wyznaczenia wycinka tarczy, jego rozdzielczość oraz normalizację kana
   M_{NRR} = M_{D} \wedge \neg M_{C},
   \label{eq:nrr}
 \end{equation}
-gdzie $M_{D}$ i~$M_{C}$ to binarne maski tarczy i~kielicha. Rąbek podano jako osobny kanał, a~nie samą tarczę, ponieważ to jego zwężanie jest bezpośrednim objawem utraty włókien nerwowych. Maskę naczyń wyznacza model z~podrozdziału~\ref{section:naczynia} na całym zdjęciu, po czym wycina się ją tą samą ramką co obraz barwny, dzięki czemu wszystkie kanały pokrywają się piksel w~piksel. Przykład kolejnych etapów przygotowania wejścia pokazano na rysunku~\ref{fig:segmentacja}.
+gdzie $M_{D}$ i~$M_{C}$ to binarne maski tarczy i~kielicha. Rąbek podano jako osobny kanał, a~nie samą tarczę, ponieważ to jego zwężanie jest bezpośrednim objawem utraty włókien nerwowych. Maskę naczyń wyznacza model z~podrozdziału~\ref{section:naczynia} na całym zdjęciu, po czym wycina się ją tą samą ramką co obraz barwny, dzięki czemu wszystkie kanały pokrywają się piksel w~piksel. Przykład kolejnych etapów przygotowania wejścia pokazano na rysunku~\ref{fig:segmentacja}. Udział poszczególnych kanałów w~decyzji sieci regulowany jest dodatkowo przez bramkę kanałową opisaną w~podrozdziale~\ref{section:grading}.
 
 \subsection*{Dostosowanie pierwszej warstwy sieci}
-Ponieważ modele wykorzystane do stopniowania jaskry zostały wstępnie wyuczone na obrazach trójkanałowych (R, G i~B), należało rozszerzyć ich pierwszą warstwę splotową (w~transformerze warstwę rzutowania fragmentów obrazu na tokeny) do sześciu kanałów, tak aby wykorzystywały wszystkie dostępne dane. Kanały barwne zachowały swoje wyuczone filtry, a~filtry nowych kanałów zainicjowano średnią filtrów barwnych, czyli filtrem odpowiadającym obrazowi w~skali szarości, przemnożoną przez 0,25. W~początkowej fazie uczenia maski mają więc niewielki wpływ na cechy wyznaczane przez sieć, a~ich udział sieć ustala sama w~trakcie dostrajania. Rozwiązanie to zapobiega zaburzeniu wiedzy przeniesionej z~uczenia wstępnego w~pierwszych epokach. Przed siecią umieszczono dodatkowo bramkę kanałową w~postaci bloku Squeeze-and-Excitation, która na podstawie średnich wartości kanałów skaluje każdy z~nich w~zakresie $1 \pm 0{,}35$. Jej ostatnia warstwa jest inicjalizowana zerami, dzięki czemu na początku uczenia bramka nie zmienia wejścia. Bloki SE zaproponowali Jie Hu i~współautorzy jako sposób skalowania kanałów wagami wyznaczonymi z~ich uśrednionych aktywacji~\cite{hu2018senet}.
-
-\subsection*{Wejście klasyfikatora przesiewowego}
-Wejście klasyfikatora przesiewowego również jest wielokanałowe. Wycinek tarczy o~rozmiarze $448 \times 448$ pikseli, złożony z~trzech kanałów barwnych i~kanału bezczerwonego, analizuje transformer DINOv2 ViT-L/14, a~całe zdjęcie o~rozmiarze $512 \times 512$ pikseli sieć EfficientNet-B0 (podrozdział~\ref{subsection:architektury_klas}). Przetwarzanie obu obrazów opisano w~podrozdziale~\ref{section:preprocessing}.
+Ponieważ modele wykorzystane do stopniowania jaskry zostały wstępnie wyuczone na obrazach trójkanałowych (R, G i~B), należało rozszerzyć ich pierwszą warstwę splotową (w~transformerze warstwę rzutowania fragmentów obrazu na tokeny) do sześciu kanałów, tak aby wykorzystywały wszystkie dostępne dane. Kanały barwne zachowały swoje wyuczone filtry, a~filtry nowych kanałów zainicjowano średnią filtrów barwnych, czyli filtrem odpowiadającym obrazowi w~skali szarości, przemnożoną przez 0,25. W~początkowej fazie uczenia maski mają więc niewielki wpływ na cechy wyznaczane przez sieć, a~ich udział sieć ustala sama w~trakcie dostrajania. Rozwiązanie to zapobiega zaburzeniu wiedzy przeniesionej z~uczenia wstępnego w~pierwszych epokach.
 
 
 \section{Narzędzia i środowisko obliczeniowe}\label{section:narzedzia}
@@ -1114,7 +1117,75 @@ Wyznaczone współrzędne $[c_{y1}:c_{y2},\; c_{x1}:c_{x2}]$ są wycinane jednoc
 
 \subsection{Redukcja przeuczenia}
 
-\section{Implementacja mechanizmu Grad-CAM}\label{section:gradcam_impl}
+\section{Implementacja map aktywacji - Antoni Naczke}\label{section:gradcam_impl}
+W~niniejszym podrozdziale opisano sposób wyznaczania map aktywacji wykorzystywanych w~module wyjaśnialności, którego rolę w~potoku przedstawiono w~podrozdziale~\ref{section:architektura}.
+
+\subsection{Mechanizm wyznaczania map}\label{subsection:cam_mechanizm}
+Do wyznaczenia map potrzebne są aktywacje wybranych warstw sieci oraz ich gradienty. W~tym celu wykorzystano mechanizm uchwytów (ang. \emph{hooks}) biblioteki PyTorch. Uchwyt to funkcja dołączana do wybranej warstwy, która zbiera te informacje podczas przetwarzania zdjęcia i~propagacji wstecznej.
+
+W~obu metodach gradient liczony jest względem różnicy wyników obu klas, a~nie względem samego wyniku przewidzianej klasy:
+\begin{equation}
+  s = y^{c} - y^{\bar{c}},
+  \label{eq:cam_cel}
+\end{equation}
+gdzie $c$ to klasa przewidziana przez model, a~$\bar{c}$ klasa przeciwna. Różnica ta odpowiada logarytmowi ilorazu szans obu klas, dlatego mapy wskazują obszary przemawiające za przewidzianą klasą, a~nie obszary ogólnie zwiększające aktywność sieci.
+
+\subsection{Metody Grad-CAM i~LayerCAM}\label{subsection:cam_metody}
+W~sieci DINOv2 aktywacje pobierane są na wejściu ostatniego bloku transformera. Aby nie zaburzać obrazu mapy aktywacji, usuwane są tokeny specjalne (token klasy i~tokeny rejestrów), a~pozostałe zostają ułożone w~siatkę $16 \times 16$ odpowiadającą fragmentom obrazu o~rozmiarze $14 \times 14$ pikseli. Na podstawie tak powstałego układu wyznaczana jest mapa za pomocą wzorów~\eqref{eq:gradcam_alpha} i~\eqref{eq:gradcam}: każda mapa cech otrzymuje wagę równą średniemu gradientowi, a~mapy są sumowane z~tymi wagami i~obcinane funkcją ReLU. Implementację przedstawiono na listingu~\ref{lst:gradcam}.
+
+\begin{lstlisting}[language=Python, caption={Wyznaczanie mapy Grad-CAM z~wykorzystaniem uchwytów biblioteki PyTorch}, label={lst:gradcam}]
+def grad_cam(net, x, g, target):
+    layer, reshape = cam_layer(net)   # warstwa i zamiana wyjścia na siatkę
+    store = {}
+
+    def fwd_hook(_m, _i, out):
+        store["a"] = out              # aktywacje w przejściu w przód
+        out.register_hook(lambda grad: store.__setitem__("g", grad))
+
+    h = layer.register_forward_hook(fwd_hook)
+    with torch.enable_grad():
+        logit = net(x.clone().requires_grad_(True), g).float()
+        score = logit[0, target] - logit[0, 1 - target]   # różnica logitów obu klas
+        net.zero_grad(set_to_none=True)
+        score.backward()
+    h.remove()
+
+    a, gr = reshape(store["a"]), reshape(store["g"])
+    alpha = gr.mean(dim=(2, 3), keepdim=True)      # wagi map cech
+    cam = F.relu((alpha * a).sum(1))[0]           # suma ważona i ReLU
+    cam = cam.detach().cpu().numpy()
+    return cam / cam.max() if cam.max() > 0 else cam
+\end{lstlisting}
+
+Funkcja ta jest również wykorzystywana dla obu gałęzi klasyfikatora przesiewowego. Klasyfikator ten zwraca pojedynczy wynik odpowiadający logarytmowi ilorazu szans, dlatego gradient liczony jest bezpośrednio względem niego, ze znakiem ujemnym dla zdjęć uznanych za zdrowe. Mapa wskazuje wtedy obszary, które przekonały model o~braku jaskry.
+
+W~sieci ConvNeXt V2 wykorzystano metodę LayerCAM, a~uchwyty zostały założone na dwóch ostatnich etapach sieci, które przy wejściu $384 \times 384$ pikseli mają siatki $24 \times 24$ i~$12 \times 12$. Implementacja ta różni się od wcześniejszej metody sposobem ważenia. LayerCAM zakłada mnożenie każdego punktu mapy przez dodatnią część gradientu danego punktu, zgodnie ze wzorem~\eqref{eq:layercam}.. Mapa każdego etapu jest skalowana do rozmiaru wejścia i~normalizowana do wartości maksymalnej, a~następnie mapy obu etapów są uśredniane. Dzięki wykorzystaniu również przedostatniego etapu sieci uzyskuje się mapę o~dwukrotnie większej rozdzielczości niż przy stosowaniu Grad-CAM.
+
+
+Implementację metody LayerCAM przedstawiono w~uproszczonej postaci na listingu~\ref{lst:layercam}. Rejestracja uchwytów i~propagacja wsteczna przebiegają tak samo jak na listingu~\ref{lst:gradcam}, a~różnica dotyczy sposobu ważenia map cech.
+
+\begin{lstlisting}[language=Python, caption={Wyznaczanie mapy LayerCAM dla sieci ConvNeXt V2}, label={lst:layercam}]
+layers = [net.backbone.stages[-2], net.backbone.stages[-1]]  # siatki 24x24 i 12x12
+# ... uchwyty zapisują aktywacje A[i] i gradienty G[i] każdej warstwy ...
+score = logit[0, target] - logit[0, 1 - target]
+score.backward()
+
+maps = []
+for a, g in zip(A, G):
+    # Grad-CAM: waga = g.mean(dim=(2, 3)), jedna na kanał
+    # LayerCAM: waga = dodatnia część gradientu, osobno w każdym punkcie
+    m = torch.relu((torch.relu(g) * a).sum(1))[0]
+    m = cv2.resize(m.detach().cpu().numpy(), (S, S), interpolation=cv2.INTER_CUBIC).clip(0)
+    maps.append(m / m.max())
+cam = np.mean(maps, axis=0)  # uśrednienie map z obu etapów
+\end{lstlisting}
+
+\subsection{Uśrednianie i~łączenie map}\label{subsection:cam_laczenie}
+
+
+\subsection{Ilościowa ocena map}\label{subsection:cam_ocena}
+W~celu rozszerzenia analizy map aktywacji wprowadzono dodatkowo metryki ilościowe. Na podstawie masek uzyskanych w~procesie segmentacji tarczy oraz kielicha wyznaczane są trzy obszary: kielich, rąbek i~obszar poza tarczą. Dla każdego z~tych fragmentów obliczany jest procentowy udział sumy wartości aktywacji przypadającej na niego, porównywany z~procentem obszaru, jaki zajmuje on w~stosunku do całego wycinka. Na podstawie tej informacji można przeanalizować, który z~danych obszarów był ponadprzeciętnie interesujący dla modeli.
+
 
 %% ============================================================
 %% ROZDZIAŁ 6 — WYNIKI I OCENA MODELI
