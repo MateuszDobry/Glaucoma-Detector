@@ -331,7 +331,7 @@ Klasyfikację uzupełniają kryteria dotyczące liczby punktów o~obniżonej czu
 
 Stopień uszkodzenia można też oceniać strukturalnie, na podstawie wyglądu tarczy nerwu wzrokowego. Przykładem jest skala DDLS (ang. \emph{Disc Damage Likelihood Scale}), która opisuje najwęższe miejsce rąbka nerwowo-siatkówkowego względem średnicy tarczy i~uwzględnia jej wielkość~\cite{spaeth2002}. Ocena strukturalna i~czynnościowa nie zawsze są zgodne. Uszkodzenie strukturalne zwykle wyprzedza ubytki w~polu widzenia: zmiany w~perymetrii pojawiają się dopiero po utracie znacznej części komórek zwojowych siatkówki~\cite{kerrigan2000}. Na drugim końcu skali, w~ciężkim stadium, tarcza jest już prawie całkowicie wydrążona i~dalsza utrata funkcji słabo przekłada się na zmiany widoczne na zdjęciu.
 
-Z~tego powodu ocena stadium wyłącznie na podstawie zdjęcia dna oka jest zadaniem trudnym. Model widzi strukturę, a~etykieta stadium najczęściej wynika z~badania czynnościowego. Dodatkowym problemem jest brak jednolitej definicji stadiów w~publicznych zbiorach danych. W~części z~nich stadium wyznaczono na podstawie MD, a~w~innych na podstawie wyglądu tarczy i~warstwy włókien nerwowych. W~niniejszej pracy przyjęto podział na trzy klasy: oko zdrowe, jaskrę wczesną (MD $\geq -6$~dB) oraz jaskrę zaawansowaną, obejmującą stadia umiarkowane i~ciężkie (MD $< -6$~dB). Z~klinicznego punktu widzenia najistotniejsze jest odróżnienie stadium wczesnego, w~którym leczenie pozwala zachować niemal pełną funkcję wzrokową, od stadiów, w~których doszło już do znacznej i~nieodwracalnej utraty pola widzenia i~które wymagają intensywniejszego leczenia oraz częstszej kontroli~\cite{egs2021}. Połączenie stadiów umiarkowanego i~ciężkiego wynikało również z~charakteru danych: część zbiorów nie zawiera wartości MD, co uniemożliwia ich rozróżnienie. W~zbiorach bez wyników badania pola widzenia wykorzystano etykiety nadane przez ich autorów. Sposób sprowadzenia etykiet poszczególnych zbiorów do tego schematu opisano w~podrozdziale~\ref{section:etykiety}.
+Z~tego powodu ocena stadium wyłącznie na podstawie zdjęcia dna oka jest zadaniem trudnym. Model widzi strukturę, a~etykieta stadium najczęściej wynika z~badania czynnościowego. Dodatkowym problemem jest brak jednolitej definicji stadiów w~publicznych zbiorach danych. W~części z~nich stadium wyznaczono na podstawie MD, a~w~innych na podstawie wyglądu tarczy i~warstwy włókien nerwowych. W~niniejszej pracy przyjęto podział na trzy klasy: oko zdrowe, jaskrę wczesną (MD $\geq -6$~dB) oraz jaskrę zaawansowaną, obejmującą stadia umiarkowane i~ciężkie (MD $< -6$~dB). Taki podział odpowiada schematowi zbioru GAMMA~\cite{wu2023}. Z~klinicznego punktu widzenia najistotniejsze jest odróżnienie stadium wczesnego, w~którym leczenie pozwala zachować niemal pełną funkcję wzrokową, od stadiów, w~których doszło już do znacznej i~nieodwracalnej utraty pola widzenia i~które wymagają intensywniejszego leczenia oraz częstszej kontroli~\cite{egs2021}. Połączenie stadiów umiarkowanego i~ciężkiego wynikało również z~charakteru danych: część zbiorów nie zawiera wartości MD, co uniemożliwia ich rozróżnienie. W~zbiorach bez wyników badania pola widzenia wykorzystano etykiety nadane przez ich autorów. Sposób sprowadzenia etykiet poszczególnych zbiorów do tego schematu opisano w~podrozdziale~\ref{section:etykiety}.
 
 
 
@@ -360,7 +360,7 @@ Najczęściej punktem wyjścia są wagi wytrenowane na zbiorze ImageNet, licząc
 
 Alternatywą dla uczenia nadzorowanego na ImageNet są modele bazowe (ang. \emph{foundation models}), uczone samonadzorowanie na bardzo dużych zbiorach obrazów bez etykiet. W~metodzie MAE (ang. \emph{Masked Autoencoder}) sieć uczy się odtwarzać losowo zasłonięte fragmenty obrazu~\cite{he2022mae}, a~w~metodzie DINOv2 uczy się spójnych reprezentacji różnych widoków tego samego obrazu~\cite{oquab2024dinov2}. Modele takie mogą być uczone na obrazach ogólnych, jak DINOv2 na zbiorze LVD-142M liczącym 142~mln zdjęć, albo na obrazach z~jednej dziedziny. Zdjęcia dna oka różnią się znacznie od fotografii przedmiotów codziennego użytku: mają inną kolorystykę, stałą budowę i~subtelne cechy diagnostyczne. Dlatego powstały modele bazowe uczone wyłącznie na obrazach okulistycznych. Model RETFound został wytrenowany na około 1,6~mln zdjęć dna oka i~skanów OCT i~po dostrojeniu osiąga dobre wyniki w~wielu zadaniach okulistycznych, także przy niewielkiej liczbie etykiet~\cite{zhou2023retfound}.
 
-W~pracy wykorzystano kilka rodzajów inicjalizacji. Detektor YOLO11, wspólny dla obu wariantów potoku, startował z~wag uczonych na zbiorze COCO (podrozdział~\ref{section:detekcja}). W~wariancie wielokanałowym klasyfikator stadium tworzą sieci DINOv2 (ViT-S/14) z~wagami uzyskanymi samonadzorowanie na zbiorze LVD-142M~\cite{oquab2024dinov2} oraz ConvNeXt V2 Tiny z~wagami wstępnie uczonymi metodą FCMAE i~dostrojonymi na zbiorze ImageNet~\cite{woo2023convnextv2}. Obie sieci dostrajano w~całości, z~współczynnikiem uczenia malejącym w~stronę wejścia. Wejście obu sieci ma sześć kanałów: trzy kanały barwne wycinka tarczy oraz maski naczyń, rąbka nerwowo-siatkówkowego i~kielicha. Pierwszą warstwę sieci, w~transformerze odpowiadającą projekcji fragmentów obrazu, rozszerzono z~3 do 6 kanałów w~taki sposób, że kanały R, G i~B zachowują swoje wytrenowane filtry, a~filtry kanałów masek inicjalizowane są uśrednionym filtrem kanałów barwnych przemnożonym przez 0,25. Mała skala początkowa sprawia, że na początku uczenia maski tylko nieznacznie zaburzają cechy wyuczone na obrazach, a~ich znaczenie sieć ustala w~trakcie dostrajania. W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, a~sieć analizująca całe zdjęcie z~wag ImageNet.
+W~pracy wykorzystano kilka rodzajów inicjalizacji. Detektor YOLO11, wspólny dla obu wariantów potoku, startował z~wag uczonych na zbiorze COCO (podrozdział~\ref{section:detekcja}). W~wariancie wielokanałowym klasyfikator stadium tworzą sieci DINOv2 ViT-S/14 z~czterema tokenami rejestrów~\cite{darcet2024registers}, z~wagami uzyskanymi przez destylację z~modelu ViT-g/14 uczonego samonadzorowanie na zbiorze LVD-142M~\cite{oquab2024dinov2}, oraz ConvNeXt V2 Tiny z~wagami wstępnie uczonymi metodą FCMAE i~dostrojonymi kolejno na zbiorach ImageNet-22k i~ImageNet-1k~\cite{woo2023convnextv2}. Obie sieci dostrajano w~całości, ze~współczynnikiem uczenia malejącym w~stronę wejścia. Wejście obu sieci ma sześć kanałów: trzy kanały barwne wycinka tarczy oraz maski naczyń, rąbka nerwowo-siatkówkowego i~kielicha. Sposób dostosowania sieci do sześciokanałowego wejścia opisano w~podrozdziale~\ref{section:wejscie}. W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, a~sieć analizująca całe zdjęcie z~wag ImageNet.
 
 \subsection{Architektury klasyfikacyjne - Mateusz Dobry, Antoni Naczke}\label{subsection:architektury_klas}
 
@@ -470,6 +470,7 @@ Metoda ma kilka ograniczeń, które trzeba uwzględnić przy interpretacji:
   \item \textbf{Niska rozdzielczość.} Ostatnie mapy cech mają zwykle rozmiar $7 \times 7$ lub $14 \times 14$, więc mapa wskazuje obszar, a~nie konkretną strukturę.
   \item \textbf{Wybór warstwy i~celu.} Wynik zależy od tego, z~której warstwy pobiera się mapy oraz względem jakiej wielkości liczy się gradient. Przy kilku klasach lepiej liczyć gradient różnicy wyniku klasy przewidzianej i~konkurencyjnej niż samego wyniku jednej klasy.
   \item \textbf{Szum.} Mapa bywa niestabilna. Metoda SmoothGrad uśredniająca mapy dla kilku zaszumionych kopii obrazu ogranicza ten efekt~\cite{smilkov2017}. Odmiana Grad-CAM++ lepiej radzi sobie z~kilkoma obszarami istotnymi na jednym obrazie~\cite{chattopadhay2018}.
+  \item \textbf{Rozdzielczość.} Mapa ostatniej warstwy ma niską rozdzielczość. Odmiana LayerCAM, zaproponowana przez Peng-Tao Jianga i~współautorów, zamiast jednej wagi dla całego kanału waży każdą pozycję mapy cech jej własnym dodatnim gradientem. Dzięki temu metodę można stosować także w~płytszych warstwach o~większej rozdzielczości, co daje dokładniejszą lokalizację~\cite{jiang2021layercam}. Istnieją też metody niewymagające gradientów, jak Eigen-CAM, oparta na składowych głównych map cech~\cite{muhammad2020eigencam}, oraz metody przypisujące istotność pojedynczym pikselom wejścia, jak Input~$\times$~Gradient~\cite{shrikumar2017}.
   \item \textbf{Transformery.} W~sieci ViT mapy cech to ciąg tokenów. Grad-CAM stosuje się po odrzuceniu tokenu klasy i~ułożeniu pozostałych tokenów w~siatkę odpowiadającą fragmentom obrazu.
 \end{itemize}
 
@@ -477,7 +478,7 @@ Atrakcyjny wygląd mapy nie dowodzi, że wyjaśnia ona działanie modelu. Julius
 
 W~pracy zastosowano dwa podejścia do wyjaśniania decyzji.
 \begin{itemize}
-  \item \textbf{Potok konwolucyjny.} Dla każdej sieci z~komitetu wyznaczane są równolegle cztery mapy: Grad-CAM, Grad-CAM++, Eigen-CAM, oparta na składowych głównych map cech~\cite{muhammad2020eigencam}, oraz Input~$\times$~Gradient, czyli iloczyn wejścia i~gradientu~\cite{shrikumar2017}. Mapy są rzutowane z~wycinka tarczy na pełne zdjęcie dna oka.
+  \item \textbf{System końcowy.} Dla sieci DINOv2 wyznaczana jest mapa Grad-CAM, a~dla sieci ConvNeXt V2 mapa LayerCAM~\cite{jiang2021layercam}. Obie mapy są łączone i~rzutowane z~wycinka tarczy na pełne zdjęcie dna oka.
   \item \textbf{Wariant z~modelem bazowym.} Grad-CAM jest liczony na tokenach ostatniej warstwy transformera ViT-L. Dla każdej mapy mierzony jest udział jej wartości przypadający na tarczę i~pierścień wokół niej. Mapę weryfikuje się testem z~losowymi wagami i~testem zasłaniania tarczy.
 \end{itemize}
 
@@ -646,7 +647,7 @@ W~celu stworzenia niniejszego systemu uczono wiele modeli, które wymagały ró�
 
 Do uczenia detektora obszaru tarczy nerwu wzrokowego wykorzystano zbiór G1020~\cite{bajwa2020g1020}, opisany w~podrozdziale~\ref{subsection:yolo_dane}.
 
-\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: na jakich zbiorach uczył segmentację naczyń oraz segmentację tarczy i~kielicha.}}
+Do uczenia segmentacji tarczy i~kielicha wykorzystano 3668 par zdjęcie--maska z~sześciu zbiorów: REFUGE (1200), G1020 (790), ORIGA (650), PAPILA (488), Chákṣu (440) i~GAMMA (100). Do segmentacji naczyń wykorzystano 1042 zdjęcia z~ośmiu zbiorów: FIVES (800), TRENDS (72), HRF (45), RETA (35), CHASE\_DB1 (28), LES-AV (22), DRIVE (20) i~STARE (20).
 
 \subsubsection*{Dane klasyfikatora przesiewowego}
 W~celu wytrenowania klasyfikatora przesiewowego wykorzystano siedem publicznych zbiorów: HVD~\cite{ahn2018}, G1020~\cite{bajwa2020g1020}, ORIGA~\cite{zhang2010origa}, REFUGE~\cite{orlando2020refuge}, REFUGE2~\cite{fang2022refuge2}, PAPILA~\cite{kovalyk2022papila} i~Chákṣu~\cite{kumar2023chaksu}. Zbiory te powstały w~placówkach na całym świecie, a~znajdujące się w~nich zdjęcia zostały wykonane różnymi funduskamerami, dzięki czemu dane wejściowe modelu są bardzo zróżnicowane. Etykiety \enquote{oko zdrowe} i~\enquote{jaskra} zostały nadane przez autorów zbiorów na podstawie diagnozy klinicznej. Wyjątkiem jest zbiór PAPILA, w~którym do klasy \enquote{jaskra} zaliczono również oczy z~podejrzeniem jaskry. W~badaniu przesiewowym takie przypadki także wymagają skierowania na pełną diagnostykę okulistyczną, dlatego potraktowano je jako wynik pozytywny.
@@ -674,8 +675,6 @@ W~większości zbiorów zdjęć oczu z~jaskrą jest znacznie mniej niż zdjęć 
   \label{tab:zbiory_przesiew}
 \end{table}
 
-\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jak podzielił te dane na zbiór uczący, walidacyjny i~testowy (proporcje, czy podział był po pacjentach, czy z~zachowaniem proporcji źródeł).}}
-
 \subsubsection*{Dane klasyfikatora stadium}
 Do uczenia i~oceny klasyfikatora stadium wykorzystano zbiory HVD i~GRAPE, a~zbiór GAMMA posłużył jako zewnętrzny zbiór testowy. Liczbę zdjęć w~poszczególnych klasach zestawiono w~tabeli~\ref{tab:zbiory_stadium}, a~sposób wyznaczenia etykiet stadium opisano w~podrozdziale~\ref{section:etykiety}.
 
@@ -683,7 +682,7 @@ Zbiór HVD (ang. \emph{Harvard Dataverse}), zawiera 1542 zdjęcia dna oka wykona
 
 Zbiór GRAPE~\cite{huang2023grape} powstał z~myślą o~badaniu postępu jaskry i~zawiera dane 263 oczu 144 pacjentów obserwowanych przez kilka lat. Dla każdej wizyty udostępniono wynik badania pola widzenia, wykonanego perymetrem Octopus 900 w~programie G1, a~dla części wizyt również zdjęcie dna oka. Zbiór zawiera ponadto dane kliniczne pacjentów, takie jak wiek i~ciśnienie wewnątrzgałkowe, oraz etykiety progresji choroby, nie zawiera natomiast oznaczenia stadium. W~pracy wykorzystano zdjęcia z~pierwszej wizyty każdego oka.
 
-Zbiór GAMMA~\cite{wu2023} został przygotowany na potrzeby wyzwania dotyczącego oceny stadium jaskry na podstawie zdjęć dna oka i~skanów OCT. Każdy przypadek zawiera parę badań tego samego oka oraz etykietę jednej z~trzech klas: oko zdrowe, jaskra wczesna albo jaskra zaawansowana. W~pracy wykorzystano wyłącznie zdjęcia dna oka ze 100 przypadków udostępnionych wraz z~etykietami: 50 oczu zdrowych i~50 oczu z~jaskrą. Zbiór nie był wykorzystywany na żadnym etapie uczenia ani doboru modeli, a do zewnetrznej oceny jakości proponowanego rozwiązania. Dla klasyfikatora stadium GAMMA jest zbiorem z~innego ośrodka niż dane uczące. Pochodzi jednak z~tego samego ośrodka i~tych samych funduskamer co część zbioru REFUGE2, dlatego dla klasyfikatora przesiewowego nie stanowi w~pełni niezależnego testu zewnętrznego.
+Zbiór GAMMA~\cite{wu2023} został przygotowany na potrzeby wyzwania dotyczącego oceny stadium jaskry na podstawie zdjęć dna oka i~skanów OCT. Każdy przypadek zawiera parę badań tego samego oka oraz etykietę jednej z~trzech klas: oko zdrowe, jaskra wczesna albo jaskra zaawansowana. W~pracy wykorzystano wyłącznie zdjęcia dna oka ze 100 przypadków udostępnionych wraz z~etykietami: 50 oczu zdrowych i~50 oczu z~jaskrą. Na zbiorze GAMMA nie uczono klasyfikatorów jaskry ani stadium i~posłużył on do zewnętrznej oceny proponowanego rozwiązania. Część jego zdjęć (70 ze 100) wykorzystano natomiast do uczenia segmentacji tarczy i~kielicha (podrozdział~\ref{section:tarcza}), dlatego wyniki na tym zbiorze mogą być nieznacznie zawyżone. Dla klasyfikatora stadium GAMMA jest zbiorem z~innego ośrodka niż dane uczące. Pochodzi jednak z~tego samego ośrodka i~tych samych funduskamer co część zbioru REFUGE2, dlatego dla klasyfikatora przesiewowego nie stanowi w~pełni niezależnego testu zewnętrznego.
 
 \begin{table}[H]
   \centering
@@ -720,10 +719,11 @@ Ujednolicenie progu nie usuwa wszystkich różnic pomiędzy zbiorami. Największ
 \section{Preprocessing i normalizacja danych - Antoni Naczke}\label{section:preprocessing}
 Zdjęcia w~wykorzystanych zbiorach różnią się od siebie rozdzielczością, kadrowaniem oraz funduskamerą, którą zostały wykonane. Dlatego przed podaniem ich na wejście sieci konieczne było sprowadzenie ich do jednolitej postaci, wyodrębnienie obszaru istotnego diagnostycznie oraz odrzucenie zdjęć, których nie udało się poprawnie przetworzyć.
 
-\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jak przetwarzano zdjęcia na potrzeby klasyfikatora przesiewowego (rozmiar wejścia, kanał bezczerwony, normalizacja).}}
+\subsubsection*{Dane klasyfikatora przesiewowego}
+Klasyfikator przesiewowy analizuje zdjęcie w~dwóch skalach. Wycinek tarczy wyznaczany jest na podstawie maski tarczy z~zapasem 0,6 jej rozmiaru i~skalowany do $448 \times 448$ pikseli. Do trzech kanałów barwnych dołączany jest kanał bezczerwony, czyli kanał zielony po wyrównaniu histogramu metodą CLAHE, który uwydatnia warstwę włókien nerwowych. Całe zdjęcie skalowane jest do $512 \times 512$ pikseli. Do skalowania stosowano uśrednianie pikseli, a~kanały barwne normalizowano średnią i~odchyleniem standardowym zbioru ImageNet, zgodnie z~uczeniem wstępnym sieci.
 
 \subsubsection*{Dane klasyfikatora stadium}
-W~przypadku danych wykorzystywanych do uczenia klasyfikatora stadium zaawansowania jaskry zdjęcia w~pierwszej kolejności przycinano tak, aby przedstawiały najważniejszy obszar, czyli tarczę nerwu wzrokowego wraz z~jej otoczeniem. Obszar ten lokalizowano za pomocą detektora YOLO (podrozdział~\ref{section:detekcja}). Zdjęcia ze zbioru HVD pomijały ten etap, ponieważ zbiór zawiera gotowe wycinki tarczy przygotowane przez jego autorów.
+W~przypadku danych wykorzystywanych do uczenia klasyfikatora stadium zaawansowania jaskry zdjęcia w~pierwszej kolejności przycinano tak, aby przedstawiały najważniejszy obszar, czyli tarczę nerwu wzrokowego wraz z~jej otoczeniem. Obszar ten lokalizowano za pomocą detektora YOLO (podrozdział~\ref{section:detekcja}). Zdjęcia ze zbioru HVD pomijały ten etap, ponieważ zbiór zawiera gotowe wycinki tarczy przygotowane przez jego autorów. Wycinki te różnią się jednak kadrowaniem i~rozdzielczością od wycinków wyznaczanych przez detektor, co może pozwolić sieci rozpoznać źródło zdjęcia zamiast cech choroby. Z~tego powodu wyniki klasyfikatora stadium przedstawiono również osobno dla każdego źródła danych.
 
 Każdy wycinek przetwarzano następnie modelami segmentacji, które wyznaczały maski naczyń krwionośnych, tarczy oraz kielicha (podrozdział~\ref{subsection:architektury_seg}). Na wejście klasyfikatora podawano maskę naczyń, maskę kielicha oraz maskę rąbka nerwowo-siatkówkowego, otrzymaną przez odjęcie maski kielicha od maski tarczy. Kolejne etapy przetwarzania przedstawiono na rysunku~\ref{fig:segmentacja}.
 
@@ -747,7 +747,8 @@ gdzie $x$ to wartość piksela, a~$\mu$ i~$\sigma$ to średnia i~odchylenie stan
 \section{Augmentacja danych - Antoni Naczke}\label{section:augmentacja}
 Głównym celem augmentacji jest sztuczne zwiększenie różnorodności danych uczących. Polega ona na stosowaniu podczas uczenia losowych przekształceń zdjęć, zarówno geometrycznych, jak i~barwnych. Pozwala to ograniczać przeuczenie, które jest szczególnie groźne przy niewielkich zbiorach danych. Augmentację stosowano wyłącznie do zbiorów uczących.
 
-\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jakiej augmentacji użyto przy uczeniu klasyfikatora przesiewowego.}}
+\subsubsection*{Dane klasyfikatora przesiewowego}
+Przy uczeniu klasyfikatora przesiewowego stosowano odbicie poziome (z~prawdopodobieństwem 0,5), przekształcenie afiniczne z~obrotem o~kąt z~przedziału $\pm 12^\circ$, zmianą skali o~$\pm 10\%$ i~przesunięciem o~co najwyżej 4\% (0,7), losową korekcję gamma albo zmianę jasności i~kontrastu o~$\pm 20\%$ (0,7), niewielkie zmiany odcienia i~nasycenia (0,3) oraz kompresję JPEG o~jakości 60--95 (0,2), symulującą zdjęcia przesyłane z~innych ośrodków. Podobnie jak w~klasyfikatorze stadium nie stosowano odbicia pionowego.
 
 \subsubsection*{Dane klasyfikatora stadium}
 Ze względu na niewielką liczbę danych zdecydowano się zastosować augmentację danych. Każde zdjęcie trafiało w~kolejnych epokach do sieci w~nieco innej postaci, dzięki czemu ograniczano przeuczenie. Augmentację stosowano wyłącznie do zbioru uczącego.
@@ -770,12 +771,12 @@ Dodatkowo z~prawdopodobieństwem 50\% maski tarczy i~kielicha losowo poszerzano 
 Odpowiedni podział danych jest kluczowy zarówno dla uczenia modeli, jak i~dla wiarygodnej oceny ich działania. Szczególnym zagrożeniem jest wyciek danych (ang. \emph{data leakage}), czyli sytuacja, w~której zdjęcia tego samego pacjenta pojawiają się jednocześnie w~zbiorze uczącym i~testowym. Model może wtedy zapamiętać cechy konkretnego pacjenta zamiast rozpoznawać cechy choroby, przez co uzyskane wyniki są zawyżone.
 
 \subsubsection*{Dane klasyfikatora przesiewowego}
-\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: jak podzielono dane klasyfikatora przesiewowego na zbiór uczący, walidacyjny i~testowy (proporcje, czy podział był na poziomie pacjentów, czy z~zachowaniem proporcji klas i~źródeł).}}
+Dane podzielono na zbiory uczący, walidacyjny i~testowy w~proporcjach 70\%, 15\% i~15\%, według pacjentów (oba oczy tej samej osoby w~jednym zbiorze) oraz warstwowo względem zbioru źródłowego i~klasy. Oficjalne podziały zbiorów zachowano. Klasyfikator dziedziczy podział po modelach segmentacji, aby zdjęcia testowe nie trafiły pośrednio do uczenia. Zbiór walidacyjny służył do wyboru epoki i~progu decyzyjnego. Próg (0,358) dobrano tak, aby czułość na zbiorze walidacyjnym wynosiła co najmniej 90\%. Zbiór testowy wykorzystano jednorazowo, po zamrożeniu modeli i~progów.
 
 \subsubsection*{Dane klasyfikatora stadium}
 W~celu uczenia oraz ewaluacji klasyfikatora stadium zaawansowania choroby zastosowano 5-krotną walidację krzyżową (ang. \emph{5-fold cross-validation})~\cite{kohavi1995}. Polega ona na podzieleniu całego zbioru na pięć części o~podobnej liczebności, a~następnie pięciokrotnym uczeniu modelu, przy czym za każdym razem inna część stanowi zbiór testowy, a~pozostałe służą do uczenia i~walidacji. Metoda ta pozwala na małym zbiorze danych trafniej ocenić jakość modelu, ponieważ wynik w~mniejszym stopniu zależy od tego, które zdjęcia przypadkowo trafią do zbioru testowego.
 
-W~każdym podziale około 70\% danych stanowi zbiór uczący, 20\% zbiór testowy, a~pozostałe 10\% zbiór walidacyjny, na podstawie którego wybierana jest najlepsza epoka uczenia. Przy 887 zdjęciach oznacza to około 620 zdjęć uczących, 90 walidacyjnych i~177 testowych. Podział zachowywał proporcje klas w~każdej części (ang. \emph{stratified group k-fold}), a~zdjęcia jednego pacjenta umieszczano zawsze w~tej samej części.
+W~każdym podziale około 70\% danych stanowi zbiór uczący, 20\% zbiór testowy, a~pozostałe 10\% zbiór walidacyjny, na podstawie którego wybierana jest najlepsza epoka uczenia. Przy 887 zdjęciach oznacza to około 620 zdjęć uczących, 90 walidacyjnych i~177 testowych. Podział zachowywał proporcje klas w~każdej części (ang. \emph{stratified group k-fold}). W~zbiorze GRAPE zdjęcia obu oczu tego samego pacjenta umieszczano zawsze w~tej samej części. Zbiór HVD nie zawiera identyfikatorów pacjentów, dlatego podzielono go na poziomie zdjęć. Zdjęcia niemal identyczne, także po odbiciu lub obrocie o~$90^\circ$, wykrywano na podstawie skrótu dHash i~umieszczano w~tej samej części podziału.
 
 \subsubsection*{Zewnętrzny zbiór testowy}
 Zbiór GAMMA celowo nie był wykorzystywany do uczenia klasyfikatora stadium, dlatego posłużył wyłącznie do jego oceny. Pochodzi on z~innego ośrodka niż dane uczące tego klasyfikatora, co pozwala ocenić skuteczność modelu na danych spoza rozkładu uczącego. Zbiór wykorzystano również do oceny całego potoku, z~zastrzeżeniem opisanym w~podrozdziale~\ref{section:zbiory}.
@@ -790,7 +791,7 @@ Na podstawie przyjętych celów, przeglądu metod przedstawionego w~rozdziale~\r
 \section{Założenia projektowe - Antoni Naczke}\label{section:zalozenia}
 Założeniem potoku diagnostycznego była możliwość przeprowadzenia badania przesiewowego wyłącznie na podstawie zdjęcia dna oka. Przyjęcie tego typu danych wejściowych zamiast wyników perymetrii, OCT czy pomiaru ciśnienia wewnątrzgałkowego zwiększa dostępność systemu, ponieważ zdjęcie dna oka jest badaniem szybkim i~stosunkowo tanim.
 
-Mając na uwadze różnorodność ośrodków, w~których wykonywane są zdjęcia dna oka, dołożono starań, aby potok był możliwie uniwersalny. Aby ograniczyć zależność systemu od takich czynników jak oświetlenie czy model funduskamery, zdjęcia analizowane są również na podstawie masek struktur anatomicznych. Maski opisują wyłącznie kształt i~położenie struktur, bez informacji o~barwie i~jasności, dlatego w~mniejszym stopniu zależą od warunków wykonania zdjęcia.
+Mając na uwadze różnorodność ośrodków, w~których wykonywane są zdjęcia dna oka, dołożono starań, aby potok był możliwie uniwersalny. Aby ograniczyć zależność systemu od takich czynników jak oświetlenie czy model funduskamery, zdjęcia analizowane są również na podstawie masek struktur anatomicznych. Maski opisują wyłącznie kształt i~położenie struktur, bez informacji o~barwie i~jasności, dlatego, pod warunkiem poprawnej segmentacji, w~mniejszym stopniu zależą od warunków wykonania zdjęcia. Sama jakość segmentacji również zależy jednak od źródła zdjęcia, co omówiono w~podrozdziale~\ref{section:wyniki_tarcza}.
 
 Istotnym aspektem w~planowaniu rozwiązania była wyjaśnialność modeli decyzyjnych. Potok zaprojektowano tak, aby użytkownik poza wynikiem klasyfikacji otrzymywał również wyniki pośrednie, takie jak maski segmentacji i~wartość współczynnika vCDR, które pozwalają ocenić podjętą decyzję. Dodatkowo zastosowano mapy aktywacji, które wskazują obszary zdjęcia istotne dla decyzji modeli i~umożliwiają wizualną analizę działania potoku.
 
@@ -843,9 +844,10 @@ Sposób wyznaczenia wycinka tarczy, jego rozdzielczość oraz normalizację kana
 gdzie $M_{D}$ i~$M_{C}$ to binarne maski tarczy i~kielicha. Rąbek podano jako osobny kanał, a~nie samą tarczę, ponieważ to jego zwężanie jest bezpośrednim objawem utraty włókien nerwowych. Maskę naczyń wyznacza model z~podrozdziału~\ref{section:naczynia} na całym zdjęciu, po czym wycina się ją tą samą ramką co obraz barwny, dzięki czemu wszystkie kanały pokrywają się piksel w~piksel. Przykład kolejnych etapów przygotowania wejścia pokazano na rysunku~\ref{fig:segmentacja}.
 
 \subsection*{Dostosowanie pierwszej warstwy sieci}
-Ponieważ modele wykorzystane do stopniowania jaskry zostały wstępnie wyuczone na obrazach trójkanałowych (R, G i~B), należało rozszerzyć ich pierwszą warstwę splotową (w~transformerze warstwę rzutowania fragmentów obrazu na tokeny) do sześciu kanałów, tak aby wykorzystywały wszystkie dostępne dane. Kanały barwne zachowały swoje wyuczone filtry, a~filtry nowych kanałów zainicjowano średnią filtrów barwnych, czyli filtrem odpowiadającym obrazowi w~skali szarości, przemnożoną przez 0,25. W~początkowej fazie uczenia maski mają więc niewielki wpływ na cechy wyznaczane przez sieć, a~ich udział sieć ustala sama w~trakcie dostrajania. Rozwiązanie to zapobiega zaburzeniu wiedzy przeniesionej z~uczenia wstępnego w~pierwszych epokach.
+Ponieważ modele wykorzystane do stopniowania jaskry zostały wstępnie wyuczone na obrazach trójkanałowych (R, G i~B), należało rozszerzyć ich pierwszą warstwę splotową (w~transformerze warstwę rzutowania fragmentów obrazu na tokeny) do sześciu kanałów, tak aby wykorzystywały wszystkie dostępne dane. Kanały barwne zachowały swoje wyuczone filtry, a~filtry nowych kanałów zainicjowano średnią filtrów barwnych, czyli filtrem odpowiadającym obrazowi w~skali szarości, przemnożoną przez 0,25. W~początkowej fazie uczenia maski mają więc niewielki wpływ na cechy wyznaczane przez sieć, a~ich udział sieć ustala sama w~trakcie dostrajania. Rozwiązanie to zapobiega zaburzeniu wiedzy przeniesionej z~uczenia wstępnego w~pierwszych epokach. Przed siecią umieszczono dodatkowo bramkę kanałową w~postaci bloku Squeeze-and-Excitation, która na podstawie średnich wartości kanałów skaluje każdy z~nich w~zakresie $1 \pm 0{,}35$. Jej ostatnia warstwa jest inicjalizowana zerami, dzięki czemu na początku uczenia bramka nie zmienia wejścia.
 
-\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: wejście klasyfikatora przesiewowego (jakie obrazy trafiają do każdej sieci: wycinek tarczy czy całe zdjęcie, rozdzielczość, dodatkowe kanały, np. kanał zielony po CLAHE), jeśli ma się znaleźć w~tym podrozdziale.}}
+\subsection*{Wejście klasyfikatora przesiewowego}
+Wejście klasyfikatora przesiewowego również jest wielokanałowe. Wycinek tarczy o~rozmiarze $448 \times 448$ pikseli, złożony z~trzech kanałów barwnych i~kanału bezczerwonego, analizuje transformer DINOv2 ViT-L/14, a~całe zdjęcie o~rozmiarze $512 \times 512$ pikseli sieć EfficientNet-B0 (podrozdział~\ref{subsection:architektury_klas}). Przetwarzanie obu obrazów opisano w~podrozdziale~\ref{section:preprocessing}.
 
 
 \section{Narzędzia i środowisko obliczeniowe}\label{section:narzedzia}
@@ -861,6 +863,7 @@ Wszystkie elementy systemu zostały zaimplementowane w języku Python. Do nauki 
     \midrule
         PyTorch & budowa i~uczenie sieci neuronowych, wyznaczanie map aktywacji Grad-CAM i~LayerCAM \\
     timm & sieci DINOv2 i~ConvNeXt V2 wraz z~wagami z~uczenia wstępnego \\
+    Albumentations & augmentacja zdjęć i~masek \\
     Segmentation Models PyTorch & modele segmentacji U-Net i~UNet++ \\
     Ultralytics & detektor YOLO11 \\
     OpenCV & wczytywanie i~przetwarzanie obrazów, operacje na maskach \\
@@ -870,8 +873,6 @@ Wszystkie elementy systemu zostały zaimplementowane w języku Python. Do nauki 
     \bottomrule
   \end{tabularx}
 \end{table}
-
-\textcolor{red}{\textit{Potrzeba info od Mateusza na temat: dodatkowe biblioteki użyte przy detekcji, segmentacji i~klasyfikacji przesiewowej, jeśli nie ma ich w~tabeli.}}
 
 %% ============================================================
 %% ROZDZIAŁ 5 — IMPLEMENTACJA I UCZENIE MODELI
@@ -1567,6 +1568,17 @@ Kohavi R.,
 \emph{A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection},
 Proceedings of the 14th International Joint Conference on Artificial Intelligence (IJCAI), 1995, s.~1137--1144.
 Dostępny online: \url{https://ijcai.org/proceedings/1995/147}.
+
+\bibitem{jiang2021layercam}
+Jiang P.-T., Zhang C.-B., Hou Q., Cheng M.-M., Wei Y.,
+\emph{LayerCAM: Exploring Hierarchical Class Activation Maps for Localization},
+IEEE Transactions on Image Processing, 2021, vol.~30, s.~5875--5888.
+Dostępny online: \url{https://doi.org/10.1109/TIP.2021.3089943}.
+
+\bibitem{darcet2024registers}
+Darcet T., Oquab M., Mairal J., Bojanowski P.,
+\emph{Vision Transformers Need Registers},
+International Conference on Learning Representations (ICLR), 2024.
 
 \end{thebibliography}
 
