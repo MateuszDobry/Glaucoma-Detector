@@ -1106,6 +1106,31 @@ Wyznaczone współrzędne $[c_{y1}:c_{y2},\; c_{x1}:c_{x2}]$ są wycinane jednoc
 \section{Klasyfikacja przesiewowa}\label{section:screening}
 
 \section{Klasyfikacja stadium zaawansowania jaskry}\label{section:grading}
+Stopień zaawansowania jaskry rozpoznawany jest przez klasyfikator na podstawie sześciokanałowego wejścia opisanego w rozdziale ~\ref{section:wejscie} oraz cech geometrycznych tarczy i kielicha. Decyzja jest podejmowaa na podstawie komitetu dwóch architektór: transformera DINOv2 ViT-S/14 analizującego wycinek o~rozmiarze $224 \times 224$ pikseli oraz sieci konwolucyjnej ConvNeXt V2 Tiny analizującej wycinek o~rozmiarze $384 \times 384$ pikseli. Obie architektury mają tę samą budowę ogólną, przedstawioną na rysunku~\ref{fig:schemat_klasyfikatora}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/schemat_klasyfikatora.png}
+  \caption{Budowa sieci klasyfikatora stadium (opracowanie własne)}
+  \label{fig:schemat_klasyfikatora}
+\end{figure}
+
+\subsection{Budowa sieci}\label{subsection:grading_budowa}
+
+Przed samą siecią bazową umieszczono bramkę kanałową w postaci bloku  Squeeze-and-Excitation~\cite{hu2018senet}. Jej zadaniem jest uśrednienie każdego z szejściu kanałó wejścia na całym zdjęciu, a następnie przetworzneie przez dwie warstwy w pełni połączone uzyskane wartości. Obliczenia są zakończone funkcją tangensa hiperbolicznego. Na tej podstawie wyznaczana jest waga każdego kanału:
+\begin{equation}
+  w_i = 1 + 0{,}35 \cdot \tanh(z_i),
+  \label{eq:se_waga}
+\end{equation}
+gdzie $z_i$ to wyjście bramki dla kanału $i$. Waga przyjmuje wartości z~przedziału od 0,65 do 1,35, powoduje to że bramka nie może nigdy wyłączyć całkowicie danego kanału a wyłącznie wzmocnić go bądź osłabić o 35\%. Dla każdego zdjęcia wagi są osobno obliczane zaczynając od wartości zero tak aby inicjalnie każde wejście miało wagę 1. 
+
+Ważone wejście trafia do sieci bazowej, której pierwszą warstwę dostosowano do sześciu kanałów w~sposób opisany w~podrozdziale~\ref{section:wejscie}.
+
+\subsection{Cechy geometryczne}\label{subsection:grading_geometria}
+
+\subsection{Komitet modeli}\label{subsection:grading_komitet}
+
+
 
 \section{Proces uczenia klasyfikatorów}\label{section:uczenie}
 
@@ -1181,6 +1206,31 @@ cam = np.mean(maps, axis=0)  # uśrednienie map z obu etapów
 \end{lstlisting}
 
 \subsection{Uśrednianie i~łączenie map}\label{subsection:cam_laczenie}
+W~celu ograniczenia błędów i~niestabilności związanych z~tworzeniem mapy na podstawie pojedynczej sieci, mapa każdej architektury klasyfikatora stadium tworzona jest przez wyliczenie średniej z~dziesięciu map. Uzyskuje się je poprzez przejście przez pięć sieci walidacji krzyżowej dla oryginalnego zdjęcia oraz jego odbicia poziomego (mapy dla odbitych zdjęć są odwracane przed uśrednianiem). Otrzymana w~ten sposób mapa lepiej odzwierciedla obszary, na których architektura opiera swoją decyzję.
+
+Uśrednione mapy pozyskane z~DINOv2 oraz ConvNeXt V2 również są łączone w~mapę wspólną. Jako że powstały w~różnej rozdzielczości, przed ich połączeniem są sprowadzane do wspólnej skali. Mapy wygładzane są filtrem Gaussa o~tej samej szerokości i~normalizowane do 99. percentyla, tak aby pojedyncze piksele o~dużej wartości nie zaniżały pozostałej części mapy. Mapa wspólna jest średnią geometryczną map znormalizowanych:
+\begin{equation}
+  M_{\mathrm{wsp}} = \sqrt{\tilde{M}_{\mathrm{DINOv2}} \cdot \tilde{M}_{\mathrm{ConvNeXt}}}.
+  \label{eq:mapa_wspolna}
+\end{equation}
+
+Średnia geometryczna, w~przeciwieństwie do średniej arytmetycznej, wskazuje na obszary, które oba modele uznały za istotne, a~nie na te, w~których wystarczyło, żeby jeden z~nich wykazywał duże zainteresowanie. Zgodność map obu sieci jest dodatkowo mierzona współczynnikiem korelacji Pearsona. Przykładowe mapy obu sieci wraz z~mapą wspólną przedstawiono na rysunku~\ref{fig:mapy_jaskra}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/mapy_jaskra.pdf}
+  \caption{Mapy aktywacji klasyfikatora stadium dla przykładowego zdjęcia z~jaskrą: (a) wycinek tarczy, (b) mapa Grad-CAM sieci DINOv2, (c) mapa LayerCAM sieci ConvNeXt V2, (d) mapa wspólna}
+  \label{fig:mapy_jaskra}
+\end{figure}
+
+Dla zdrowych oczu mapy każdej z~gałęzi klasyfikatora przesiewowego uśredniane są dla dwóch modeli jego komitetu. Nie są one jednak łączone w~mapę wspólną, gdyż jedna dotyczy wyłącznie wycinka tarczy, podczas gdy druga odnosi się do całego zdjęcia dna oka. W~raporcie przedstawiane są obok siebie, jak na rysunku~\ref{fig:mapy_zdrowe}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/mapy_zdrowe.pdf}
+  \caption{Mapy aktywacji klasyfikatora przesiewowego dla przykładowego zdjęcia oka zdrowego: (a) wycinek tarczy, (b) mapa Grad-CAM gałęzi analizującej wycinek, (c) całe zdjęcie z~zaznaczonym obszarem tarczy, (d) mapa Grad-CAM gałęzi analizującej całe zdjęcie}
+  \label{fig:mapy_zdrowe}
+\end{figure}
 
 
 \subsection{Ilościowa ocena map}\label{subsection:cam_ocena}
