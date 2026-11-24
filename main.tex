@@ -290,6 +290,35 @@ W~rozdziale czwartym przedstawiono założenia projektowe i~architekturę potoku
 
 Rozdział szósty zawiera ocenę modeli: wyniki detekcji, segmentacji i~klasyfikacji, ocenę całego potoku, porównanie obu wariantów, analizę błędów oraz analizę map aktywacji Grad-CAM. W~rozdziale siódmym opisano aplikację webową, która udostępnia działanie potoku użytkownikowi. Rozdział ósmy podsumowuje pracę, ocenia realizację celów, wskazuje ograniczenia rozwiązania i~kierunki dalszego rozwoju. Dodatek A~zawiera instrukcję użytkownika aplikacji.
 
+Praca została wykonana zespołowo. Podział zadań implementacyjnych oraz autorstwo poszczególnych fragmentów pracy przedstawiono w~tabeli~\ref{tab:podzial_zadan}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Podział zadań między autorów pracy}
+  \label{tab:podzial_zadan}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+    \toprule
+    Autor & Zakres prac implementacyjnych & Fragmenty pracy \\
+    \midrule
+    Antoni Naczke &
+    przygotowanie danych i~etykiet stadium (HVD, GRAPE), wielokanałowa reprezentacja wejścia, uczenie i~dobór klasyfikatora stadium, moduł map aktywacji, ocena klasyfikatora stadium i~całego potoku na zbiorze GAMMA &
+    2.1, 2.1.1, 2.1.2\textsuperscript{*}, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.6, 2.3.1, 2.3.2, 2.3.3, 2.4, rozdz.~3, 4.1, 4.2, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}, 5.5, 5.7 \\
+    \midrule
+    Mateusz Dobry &
+    detektor tarczy YOLO11, segmentacja naczyń krwionośnych oraz tarczy i~kielicha, wyznaczanie vCDR, klasyfikator przesiewowy &
+    2.1.2\textsuperscript{*}, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}\\
+    \midrule
+    Amila Amarasekara &
+    aplikacja webowa (interfejs użytkownika, integracja z~potokiem, wdrożenie) &
+    1.1, rozdz.~7, dodatek~A \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{1mm}
+  {\footnotesize \textsuperscript{*}~fragmenty współautorskie}
+\end{table}
+
 %% ============================================================
 %% ROZDZIAŁ 2 — Przegląd teoretyczny
 %% ============================================================
@@ -871,7 +900,7 @@ gdzie $M_{D}$ i~$M_{C}$ to binarne maski tarczy i~kielicha. Rąbek podano jako o
 Ponieważ modele wykorzystane do stopniowania jaskry zostały wstępnie wyuczone na obrazach trójkanałowych (R, G i~B), należało rozszerzyć ich pierwszą warstwę splotową (w~transformerze warstwę rzutowania fragmentów obrazu na tokeny) do sześciu kanałów, tak aby wykorzystywały wszystkie dostępne dane. Kanały barwne zachowały swoje wyuczone filtry, a~filtry nowych kanałów zainicjowano średnią filtrów barwnych, czyli filtrem odpowiadającym obrazowi w~skali szarości, przemnożoną przez 0,25. W~początkowej fazie uczenia maski mają więc niewielki wpływ na cechy wyznaczane przez sieć, a~ich udział sieć ustala sama w~trakcie dostrajania. Rozwiązanie to zapobiega zaburzeniu wiedzy przeniesionej z~uczenia wstępnego w~pierwszych epokach.
 
 
-\section{Narzędzia i środowisko obliczeniowe}\label{section:narzedzia}
+\section{Narzędzia i środowisko obliczeniowe - Antoni Naczke, Mateusz Dobry}\label{section:narzedzia}
 Wszystkie elementy systemu zostały zaimplementowane w języku Python. Do nauki modeli wykorzystano procesory graficzne w środowisku Google Colab oraz na komputerach dużej mocy Centrum Informatycznego Trójmiejskiej Akademickiej Sieci Komputerowej (CI TASK). Najważniejsze biblioteki wykorzystane w~projekcie zestawiono w~tabeli~\ref{tab:biblioteki}, a~technologie wykorzystane w~aplikacji webowej opisano w~podrozdziale~\ref{section:technologie}.
 
 \begin{table}[H]
@@ -1115,7 +1144,7 @@ Stopień zaawansowania jaskry rozpoznawany jest przez klasyfikator na podstawie 
   \label{fig:schemat_klasyfikatora}
 \end{figure}
 
-\subsection{Budowa sieci}\label{subsection:grading_budowa}
+\subsection{Budowa sieci - Antoni Naczke}\label{subsection:grading_budowa}
 
 Przed samą siecią bazową umieszczono bramkę kanałową w postaci bloku  Squeeze-and-Excitation~\cite{hu2018senet}. Jej zadaniem jest uśrednienie każdego z szejściu kanałó wejścia na całym zdjęciu, a następnie przetworzneie przez dwie warstwy w pełni połączone uzyskane wartości. Obliczenia są zakończone funkcją tangensa hiperbolicznego. Na tej podstawie wyznaczana jest waga każdego kanału:
 \begin{equation}
@@ -1142,10 +1171,10 @@ Ważone wejście trafia do sieci bazowej, której pierwszą warstwę dostosowano
 
 \subsection{Redukcja przeuczenia}
 
-\section{Implementacja map aktywacji - Antoni Naczke}\label{section:gradcam_impl}
+\section{Implementacja map aktywacji}\label{section:gradcam_impl}
 W~niniejszym podrozdziale opisano sposób wyznaczania map aktywacji wykorzystywanych w~module wyjaśnialności, którego rolę w~potoku przedstawiono w~podrozdziale~\ref{section:architektura}.
 
-\subsection{Mechanizm wyznaczania map}\label{subsection:cam_mechanizm}
+\subsection{Mechanizm wyznaczania map - Antoni Naczke}\label{subsection:cam_mechanizm}
 Do wyznaczenia map potrzebne są aktywacje wybranych warstw sieci oraz ich gradienty. W~tym celu wykorzystano mechanizm uchwytów (ang. \emph{hooks}) biblioteki PyTorch. Uchwyt to funkcja dołączana do wybranej warstwy, która zbiera te informacje podczas przetwarzania zdjęcia i~propagacji wstecznej.
 
 W~obu metodach gradient liczony jest względem różnicy wyników obu klas, a~nie względem samego wyniku przewidzianej klasy:
@@ -1155,7 +1184,7 @@ W~obu metodach gradient liczony jest względem różnicy wyników obu klas, a~ni
 \end{equation}
 gdzie $c$ to klasa przewidziana przez model, a~$\bar{c}$ klasa przeciwna. Różnica ta odpowiada logarytmowi ilorazu szans obu klas, dlatego mapy wskazują obszary przemawiające za przewidzianą klasą, a~nie obszary ogólnie zwiększające aktywność sieci.
 
-\subsection{Metody Grad-CAM i~LayerCAM}\label{subsection:cam_metody}
+\subsection{Metody Grad-CAM i~LayerCAM - Antoni Naczke}\label{subsection:cam_metody}
 W~sieci DINOv2 aktywacje pobierane są na wejściu ostatniego bloku transformera. Aby nie zaburzać obrazu mapy aktywacji, usuwane są tokeny specjalne (token klasy i~tokeny rejestrów), a~pozostałe zostają ułożone w~siatkę $16 \times 16$ odpowiadającą fragmentom obrazu o~rozmiarze $14 \times 14$ pikseli. Na podstawie tak powstałego układu wyznaczana jest mapa za pomocą wzorów~\eqref{eq:gradcam_alpha} i~\eqref{eq:gradcam}: każda mapa cech otrzymuje wagę równą średniemu gradientowi, a~mapy są sumowane z~tymi wagami i~obcinane funkcją ReLU. Implementację przedstawiono na listingu~\ref{lst:gradcam}.
 
 \begin{lstlisting}[language=Python, caption={Wyznaczanie mapy Grad-CAM z~wykorzystaniem uchwytów biblioteki PyTorch}, label={lst:gradcam}]
@@ -1205,7 +1234,7 @@ for a, g in zip(A, G):
 cam = np.mean(maps, axis=0)  # uśrednienie map z obu etapów
 \end{lstlisting}
 
-\subsection{Uśrednianie i~łączenie map}\label{subsection:cam_laczenie}
+\subsection{Uśrednianie i~łączenie map - Antoni Naczke}\label{subsection:cam_laczenie}
 W~celu ograniczenia błędów i~niestabilności związanych z~tworzeniem mapy na podstawie pojedynczej sieci, mapa każdej architektury klasyfikatora stadium tworzona jest przez wyliczenie średniej z~dziesięciu map. Uzyskuje się je poprzez przejście przez pięć sieci walidacji krzyżowej dla oryginalnego zdjęcia oraz jego odbicia poziomego (mapy dla odbitych zdjęć są odwracane przed uśrednianiem). Otrzymana w~ten sposób mapa lepiej odzwierciedla obszary, na których architektura opiera swoją decyzję.
 
 Uśrednione mapy pozyskane z~DINOv2 oraz ConvNeXt V2 również są łączone w~mapę wspólną. Jako że powstały w~różnej rozdzielczości, przed ich połączeniem są sprowadzane do wspólnej skali. Mapy wygładzane są filtrem Gaussa o~tej samej szerokości i~normalizowane do 99. percentyla, tak aby pojedyncze piksele o~dużej wartości nie zaniżały pozostałej części mapy. Mapa wspólna jest średnią geometryczną map znormalizowanych:
@@ -1218,7 +1247,7 @@ Uśrednione mapy pozyskane z~DINOv2 oraz ConvNeXt V2 również są łączone w~m
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{img/mapy_jaskra.pdf}
+  \includegraphics[width=\textwidth]{img/mapy_jaskra.pdg}
   \caption{Mapy aktywacji klasyfikatora stadium dla przykładowego zdjęcia z~jaskrą: (a) wycinek tarczy, (b) mapa Grad-CAM sieci DINOv2, (c) mapa LayerCAM sieci ConvNeXt V2, (d) mapa wspólna}
   \label{fig:mapy_jaskra}
 \end{figure}
@@ -1227,13 +1256,13 @@ Dla zdrowych oczu mapy każdej z~gałęzi klasyfikatora przesiewowego uśrednian
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{img/mapy_zdrowe.pdf}
+  \includegraphics[width=\textwidth]{img/mapy_zdrowe.png}
   \caption{Mapy aktywacji klasyfikatora przesiewowego dla przykładowego zdjęcia oka zdrowego: (a) wycinek tarczy, (b) mapa Grad-CAM gałęzi analizującej wycinek, (c) całe zdjęcie z~zaznaczonym obszarem tarczy, (d) mapa Grad-CAM gałęzi analizującej całe zdjęcie}
   \label{fig:mapy_zdrowe}
 \end{figure}
 
 
-\subsection{Ilościowa ocena map}\label{subsection:cam_ocena}
+\subsection{Ilościowa ocena map - Antoni Naczke}\label{subsection:cam_ocena}
 W~celu rozszerzenia analizy map aktywacji wprowadzono dodatkowo metryki ilościowe. Na podstawie masek uzyskanych w~procesie segmentacji tarczy oraz kielicha wyznaczane są trzy obszary: kielich, rąbek i~obszar poza tarczą. Dla każdego z~tych fragmentów obliczany jest procentowy udział sumy wartości aktywacji przypadającej na niego, porównywany z~procentem obszaru, jaki zajmuje on w~stosunku do całego wycinka. Na podstawie tej informacji można przeanalizować, który z~danych obszarów był ponadprzeciętnie interesujący dla modeli.
 
 
