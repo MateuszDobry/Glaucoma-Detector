@@ -1510,9 +1510,99 @@ W~kontekście potoku diagnostycznego najważniejszą miarą jest mAP@50. Detekto
 
 Uzyskane wyniki mają jednak pewne ograniczenia. Detektor uczono i~testowano wyłącznie na zdjęciach ze zbioru G1020, dlatego wyniki z~tabeli~\ref{tab:yolo_wyniki} opisują jego skuteczność na danych pochodzących z~tego samego źródła co dane uczące. Nie świadczą one bezpośrednio o~skuteczności detekcji na zdjęciach wykonanych innymi funduskamerami. O~jakości detektora w~takich warunkach można wnioskować pośrednio, na podstawie wyników całego potoku na zbiorach zewnętrznych, przedstawionych w~dalszej części rozdziału.
 
-\section{Ocena segmentacji naczyń krwionośnych}\label{section:wyniki_naczynia}
+\section{Ocena segmentacji naczyń krwionośnych - Mateusz Dobry}\label{section:wyniki_naczynia}
+Model segmentacji naczyń oceniono na zbiorze testowym liczącym 157 zdjęć z~ośmiu zbiorów (podrozdział~\ref{section:naczynia}). Zbioru testowego nie wykorzystywano przy uczeniu ani przy wyborze epoki i~progu binaryzacji, które ustalono wcześniej na zbiorze walidacyjnym. Wyniki liczono w~obrębie pola widzenia, w~rozdzielczości oryginalnych zdjęć. Współczynnik Dice wyznaczano z~sumy pikseli wszystkich zdjęć danego zbioru, dlatego zdjęcia o~większej rozdzielczości mają w~nim większy udział. Oprócz współczynnika Dice podano czułość, czyli odsetek pikseli naczyń wykrytych przez model, oraz precyzję, czyli odsetek pikseli oznaczonych przez model jako naczynie, które rzeczywiście nim są. Wyniki przedstawiono w~tabeli~\ref{tab:wyniki_naczynia}.
 
-\section{Ocena segmentacji tarczy i kielicha oraz wyznaczania vCDR}\label{section:wyniki_tarcza}
+\begin{table}[H]
+  \centering
+  \caption{Wyniki segmentacji naczyń krwionośnych na zbiorze testowym}
+  \label{tab:wyniki_naczynia}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Zbiór & Dice & Czułość & Precyzja \\
+    \midrule
+    FIVES & 0,937 & 0,944 & 0,944 \\
+    RETA & 0,879 & 0,875 & 0,884 \\
+    LES-AV & 0,855 & 0,881 & 0,831 \\
+    STARE & 0,842 & 0,807 & 0,888 \\
+    CHASE\_DB1 & 0,839 & 0,879 & 0,803 \\
+    HRF & 0,825 & 0,845 & 0,815 \\
+    DRIVE & 0,769 & 0,742 & 0,802 \\
+    TRENDS & 0,686 & 0,751 & 0,629 \\
+    \midrule
+    Wszystkie zbiory & 0,902 & 0,921 & 0,908 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Macierze pomyłek pikseli dla całego zbioru testowego i~dla poszczególnych zbiorów przedstawiono na rysunkach~\ref{fig:naczynia_macierz} i~\ref{fig:naczynia_macierz_zbiory}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{img/naczynia_macierz.png}
+  \caption{Macierz pomyłek pikseli segmentacji naczyń na zbiorze testowym w~obrębie pola widzenia; wartości procentowe to udział pikseli danej klasy rzeczywistej (opracowanie własne)}
+  \label{fig:naczynia_macierz}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{img/naczynia_macierz_zbiory.png}
+  \caption{Macierze pomyłek pikseli segmentacji naczyń na zbiorze testowym dla poszczególnych zbiorów; w~nawiasie podano liczbę zdjęć (opracowanie własne)}
+  \label{fig:naczynia_macierz_zbiory}
+\end{figure}
+
+Na całym zbiorze testowym współczynnik Dice wyniósł 0,902 i~był zbliżony do wyniku na zbiorze walidacyjnym (0,893), co wskazuje, że wybór epoki i~progu nie był nadmiernie dopasowany do walidacji. Wynik łączny jest jednak zdominowany przez zbiór FIVES, który stanowi większość zdjęć i~na którym model osiąga najwyższą zgodność. Czułość i~precyzja są zbliżone, więc model nie ma wyraźnej skłonności do przeoczania ani do nadmiarowego oznaczania naczyń.
+
+Najsłabsze wyniki uzyskano dla zbiorów TRENDS i~DRIVE, przy czym przyczyny są różne. W~zbiorze TRENDS precyzja wynosi tylko 0,629: model oznacza jako naczynia piksele, których nie ma w~masce wzorcowej. Naczynia w~tym zbiorze oznaczono cieńszą linią niż w~pozostałych zbiorach, a~maski obejmują tylko 6\% pola widzenia wobec około 10\% w~pozostałych zbiorach, dlatego znaczna część tych błędów wynika z~odmiennego sposobu oznaczania, a~nie z~pomyłek modelu. W~zbiorze DRIVE dominuje natomiast niska czułość (0,742): model pomija część najcieńszych naczyń. Zdjęcia DRIVE mają najmniejszą rozdzielczość spośród wykorzystanych zbiorów (szerokość 565 pikseli) i~przed segmentacją są powiększane do średnicy pola widzenia 1536 pikseli, przez co najcieńsze naczynia są rozmyte.
+
+Dla oceny tych wyników ważna jest zgodność między ekspertami. W~zbiorach CHASE\_DB1 i~STARE dostępne są oznaczenia dwóch ekspertów. Na zbiorze walidacyjnym współczynnik Dice między oznaczeniami drugiego i~pierwszego eksperta wyniósł 0,759, podczas gdy zgodność modelu z~pierwszym ekspertem na tych samych zbiorach wynosiła 0,83. Model odtwarza więc oznaczenia pierwszego eksperta dokładniej niż drugi ekspert, a~dalsza poprawa wyników na tych zbiorach byłaby w~dużej mierze dopasowaniem do stylu jednego eksperta.
+
+Na zbiorze walidacyjnym miara clDice wyniosła 0,900, czyli była wyższa od współczynnika Dice. Oznacza to, że ciągłość sieci naczyniowej jest zachowana lepiej, niż wskazywałaby sama zgodność pikselowa, a~błędy dotyczą głównie grubości naczyń, a~nie ich przerwania. Miary clDice nie wyznaczono na zbiorze testowym.
+
+\section{Ocena segmentacji tarczy i kielicha oraz wyznaczania vCDR - Mateusz Dobry}\label{section:wyniki_tarcza}
+Model segmentacji tarczy i~kielicha oceniono jednorazowo na zbiorze testowym liczącym 771 zdjęć z~sześciu zbiorów, rozłącznym z~danymi uczącymi i~walidacyjnymi na poziomie pacjenta (podrozdział~\ref{section:tarcza}). Progi binaryzacji ustalono wcześniej na zbiorze walidacyjnym. Ocena obejmowała cały potok: wyznaczenie ramki tarczy detektorem YOLO, segmentację wycinka i~przetwarzanie końcowe. Współczynnik Dice obliczono dla każdego zdjęcia i~uśredniono, a~błąd vCDR to średni bezwzględny błąd (MAE) względem wartości wyznaczonej z~masek wzorcowych. Wyniki przedstawiono w~tabeli~\ref{tab:wyniki_tarcza}.
+
+\begin{table}[H]
+  \centering
+  \caption{Wyniki segmentacji tarczy i~kielicha oraz wyznaczania vCDR na zbiorze testowym}
+  \label{tab:wyniki_tarcza}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Zbiór & Liczba zdjęć & Dice tarczy & Dice kielicha & MAE vCDR \\
+    \midrule
+    Chákṣu & 66 & 0,974 & 0,924 & 0,027 \\
+    REFUGE & 400 & 0,960 & 0,880 & 0,040 \\
+    ORIGA & 98 & 0,967 & 0,886 & 0,063 \\
+    G1020 & 118 & 0,958 & 0,849 & 0,052 \\
+    PAPILA & 74 & 0,960 & 0,799 & 0,039 \\
+    GAMMA & 15 & 0,942 & 0,861 & 0,057 \\
+    \midrule
+    Wszystkie zbiory & 771 & 0,961 & 0,872 & 0,044 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Tarcza jest segmentowana z~dużą dokładnością we wszystkich zbiorach (Dice od 0,942 do 0,974). Kielich jest segmentowany wyraźnie gorzej (Dice 0,872). Granica tarczy jest na zdjęciu wyraźną krawędzią, natomiast granica kielicha na zdjęciu dwuwymiarowym nie ma wyraźnej krawędzi, więc eksperci obrysowują ją w~różny sposób. Analiza macierzy pomyłek pikseli (rysunki~\ref{fig:tarcza_macierz} i~\ref{fig:tarcza_macierz_zbiory}) pokazuje, że prawie wszystkie błędy leżą na granicy kielicha i~rąbka. Model oznaczył jako rąbek 10,6\% pikseli kielicha, a~jako kielich 4,3\% pikseli rąbka, natomiast tło i~kielich praktycznie nie są mylone (0,03\% pikseli). Kielich jest więc częściej niedoszacowywany niż przeszacowywany.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{img/tarcza_kielich_macierz.png}
+  \caption{Macierz pomyłek pikseli segmentacji tarczy i~kielicha na zbiorze testowym w~obrębie wycinka tarczy; rąbek oznacza tarczę bez kielicha, a~wartości procentowe to udział pikseli danej klasy rzeczywistej (opracowanie własne)}
+  \label{fig:tarcza_macierz}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{img/tarcza_kielich_macierz_zbiory.png}
+  \caption{Macierze pomyłek pikseli segmentacji tarczy i~kielicha na zbiorze testowym dla poszczególnych zbiorów; w~nawiasie podano liczbę zdjęć (opracowanie własne)}
+  \label{fig:tarcza_macierz_zbiory}
+\end{figure}
+
+Najniższy współczynnik Dice kielicha uzyskano dla zbioru PAPILA (0,799). Oczy w~tym zbiorze mają często mały kielich, a~przy małej strukturze nawet niewielka różnica obrysu znacząco obniża współczynnik Dice. Mimo to błąd vCDR na PAPILA jest niski (0,039), ponieważ vCDR zależy tylko od pionowej rozpiętości masek. Spośród dziesięciu zdjęć z~najniższym współczynnikiem Dice kielicha siedem pochodzi ze zbioru PAPILA. Najwyższy błąd vCDR uzyskano dla zbioru ORIGA (0,063), choć współczynnik Dice kielicha jest tam przeciętny. Wynik dla zbioru GAMMA należy traktować ostrożnie: zbiór testowy zawiera tylko 15 zdjęć z~tego zbioru, a~70 innych zdjęć GAMMA wykorzystano do uczenia (podrozdział~\ref{section:zbiory}).
+
+Komitet sześciu sieci poprawił wyniki pojedynczej sieci UNet++ z~enkoderem EfficientNet-B4 tylko nieznacznie (Dice kielicha 0,872 wobec 0,868, Dice tarczy 0,961 wobec 0,960, MAE vCDR bez zmian), a~wnioskowanie trwa około sześciu razy dłużej. Różnica ta jest mniejsza niż różnice między zbiorami, dlatego w~zastosowaniach wymagających krótkiego czasu odpowiedzi można użyć pojedynczej sieci.
+
+Przydatność wyznaczanego vCDR sprawdzono w~zadaniu wskazania oczu z~dużym kielichem, czyli o~vCDR co najmniej 0,7 według masek wzorcowych; jest to kryterium anatomiczne, a~nie diagnoza jaskry. W~zbiorze testowym takich oczu było 37. Pole pod krzywą ROC wyniosło 0,932, a~przy progu 0,60 stosowanym w~raporcie czułość wyniosła 89\%, a~swoistość 91,7\%. Dla oczu o~bardzo dużym kielichu (vCDR powyżej 0,7) vCDR jest średnio zaniżany o~około 0,07, a~dla oczu o~bardzo małym kielichu zawyżany, co odpowiada opisanemu wyżej niedoszacowaniu granicy kielicha.
 
 \section{Wyniki klasyfikacji przesiewowej}\label{section:wyniki_screening}
 Próg decyzyjny klasyfikatora przesiewowego (0,358) dobrano na zbiorze walidacyjnym tak, aby czułość wynosiła co najmniej 90\%.
