@@ -48,6 +48,7 @@
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{xltabular} % tabularx + longtable (łamie tabelę na strony)
 \usepackage{multirow}
 \usepackage{enumitem}
 \setlist{itemsep=2pt, topsep=4pt}
@@ -102,6 +103,19 @@
            {ń}{{\'n}}1 {ó}{{\'o}}1 {ś}{{\'s}}1 {ź}{{\'z}}1 {ż}{{\.z}}1
            {Ą}{{\k{A}}}1 {Ć}{{\'C}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1
            {Ń}{{\'N}}1 {Ó}{{\'O}}1 {Ś}{{\'S}}1 {Ź}{{\'Z}}1 {Ż}{{\.Z}}1
+}
+%% Język TypeScript (brak w standardowym zestawie pakietu listings)
+\lstdefinelanguage{TypeScript}{
+  morekeywords={abstract,any,as,async,await,boolean,break,case,catch,class,const,constructor,continue,
+    default,delete,do,else,enum,export,extends,false,finally,for,from,function,if,implements,import,
+    in,instanceof,interface,let,new,null,number,private,public,readonly,return,static,string,super,
+    switch,this,throw,true,try,type,typeof,undefined,var,void,while},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]",
+  morestring=[b]`
 }
 
 %% ---- Wstawianie gotowych PDF (strona tytułowa z MojaPG) ----
@@ -219,17 +233,24 @@ The models were made available as a web application. The user uploads a fundus i
 \rozdzialbeznumeru{Wykaz ważniejszych oznaczeń i skrótów}
 
 \noindent
-\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\begin{xltabular}{\textwidth}{@{}l c X@{}}
 AI       &-& \emph{Artificial Intelligence}~-- sztuczna inteligencja \\
 AP       &-& \emph{Average Precision}~-- średnia precyzja, pole pod krzywą precyzji i czułości \\
+API      &-& \emph{Application Programming Interface}~-- interfejs programistyczny aplikacji \\
+ASGI     &-& \emph{Asynchronous Server Gateway Interface}~-- standard komunikacji asynchronicznych serwerów i aplikacji internetowych w języku Python \\
 AUC      &-& \emph{Area Under the Curve}~-- pole pod krzywą ROC \\
 BACC     &-& \emph{Balanced Accuracy}~-- trafność zrównoważona \\
 BCE      &-& \emph{Binary Cross-Entropy}~-- binarna entropia krzyżowa \\
+CAPTCHA  &-& \emph{Completely Automated Public Turing test to tell Computers and Humans Apart}~-- test odróżniający ludzi od programów \\
+CDN      &-& \emph{Content Delivery Network}~-- sieć dostarczania treści \\
 CDR      &-& \emph{Cup-to-Disc Ratio}~-- stosunek wielkości kielicha do wielkości tarczy nerwu wzrokowego \\
 CIoU     &-& \emph{Complete Intersection over Union}~-- miara dopasowania ramek uwzględniająca odległość środków i proporcje \\
 CLAHE    &-& \emph{Contrast Limited Adaptive Histogram Equalization}~-- adaptacyjne wyrównanie histogramu z ograniczeniem kontrastu \\
 CNN      &-& \emph{Convolutional Neural Network}~-- splotowa sieć neuronowa \\
+CORS     &-& \emph{Cross-Origin Resource Sharing}~-- mechanizm współdzielenia zasobów między różnymi domenami \\
+CPU      &-& \emph{Central Processing Unit}~-- procesor \\
 CSP      &-& \emph{Cross Stage Partial}~-- częściowe połączenia międzyetapowe w~sieci YOLO \\
+CSS      &-& \emph{Cascading Style Sheets}~-- kaskadowe arkusze stylów \\
 DDLS     &-& \emph{Disc Damage Likelihood Scale}~-- skala prawdopodobieństwa uszkodzenia tarczy \\
 DFL      &-& \emph{Distribution Focal Loss}~-- ogniskowa strata rozkładu stosowana w regresji ramek \\
 DL       &-& \emph{Deep Learning}~-- uczenie głębokie \\
@@ -238,31 +259,41 @@ FN, FP   &-& \emph{False Negative, False Positive}~-- wyniki fałszywie ujemne i
 FPN      &-& \emph{Feature Pyramid Network}~-- piramida cech \\
 GPU      &-& \emph{Graphics Processing Unit}~-- procesor graficzny \\
 Grad-CAM &-& \emph{Gradient-weighted Class Activation Mapping}~-- metoda wizualizacji obszarów obrazu istotnych dla decyzji sieci \\
+HTTP     &-& \emph{Hypertext Transfer Protocol}~-- protokół przesyłania dokumentów hipertekstowych \\
+HTTPS    &-& \emph{Hypertext Transfer Protocol Secure}~-- szyfrowana wersja protokołu HTTP \\
 IoU      &-& \emph{Intersection over Union}~-- stosunek części wspólnej do sumy dwóch obszarów \\
 ISNT     &-& \emph{Inferior, Superior, Nasal, Temporal}~-- reguła kolejności grubości rąbka w~sektorach tarczy \\
+JSON     &-& \emph{JavaScript Object Notation}~-- tekstowy format wymiany danych \\
 MAE      &-& \emph{Mean Absolute Error}~-- średni błąd bezwzględny \\
 mAP      &-& \emph{mean Average Precision}~-- średnia precyzja uśredniona po klasach, miara jakości detekcji \\
 MD       &-& \emph{Mean Deviation}~-- średnie odchylenie czułości siatkówki w~badaniu pola widzenia \\
+MIME     &-& \emph{Multipurpose Internet Mail Extensions}~-- standard określania typu przesyłanych danych \\
 ML       &-& \emph{Machine Learning}~-- uczenie maszynowe \\
 NMS      &-& \emph{Non-Maximum Suppression}~-- tłumienie niemaksymalne \\
 NPV, PPV &-& \emph{Negative, Positive Predictive Value}~-- wartość predykcyjna ujemna i~dodatnia \\
 OCT      &-& \emph{Optical Coherence Tomography}~-- optyczna tomografia koherencyjna \\
 PAN      &-& \emph{Path Aggregation Network}~-- sieć agregacji ścieżek \\
+PDF      &-& \emph{Portable Document Format}~-- przenośny format dokumentów \\
 QWK      &-& \emph{Quadratic Weighted Kappa}~-- ważony kwadratowo współczynnik kappa \\
+REST     &-& \emph{Representational State Transfer}~-- styl architektoniczny usług sieciowych \\
 RNFL     &-& \emph{Retinal Nerve Fiber Layer}~-- warstwa włókien nerwowych siatkówki \\
 ROC      &-& \emph{Receiver Operating Characteristic}~-- krzywa charakterystyki odbiornika \\
+RODO     &-& Rozporządzenie o ochronie danych osobowych (ogólne rozporządzenie o ochronie danych UE 2016/679) \\
 ROI      &-& \emph{Region of Interest}~-- obszar zainteresowania \\
 SE, SP   &-& \emph{Sensitivity, Specificity}~-- czułość i~swoistość \\
+SPA      &-& \emph{Single Page Application}~-- jednostronicowa aplikacja internetowa \\
 SPPF     &-& \emph{Spatial Pyramid Pooling - Fast}~-- szybka wersja przestrzennego łączenia piramidalnego \\
+SVG      &-& \emph{Scalable Vector Graphics}~-- format grafiki wektorowej \\
 TAL      &-& \emph{Task Alignment Learning}~-- uczenie dopasowania zadań, mechanizm przypisania predykcji w~detektorze YOLO \\
 TN, TP   &-& \emph{True Negative, True Positive}~-- wyniki prawdziwie ujemne i prawdziwie dodatnie \\
 TTA      &-& \emph{Test-Time Augmentation}~-- augmentacja w~czasie wnioskowania \\
 vCDR     &-& \emph{vertical Cup-to-Disc Ratio}~-- stosunek pionowego wymiaru kielicha do pionowego wymiaru tarczy nerwu wzrokowego \\
 ViT      &-& \emph{Vision Transformer}~-- transformer wizyjny \\
+WCAG     &-& \emph{Web Content Accessibility Guidelines}~-- wytyczne dotyczące dostępności treści internetowych \\
 WHO      &-& \emph{World Health Organization}~-- Światowa Organizacja Zdrowia \\
 XAI      &-& \emph{Explainable Artificial Intelligence}~-- wyjaśnialna sztuczna inteligencja \\
 YOLO     &-& \emph{You Only Look Once}~-- rodzina jednoetapowych modeli detekcji obiektów \\
-\end{tabularx}
+\end{xltabular}
 
 %% ============================================================
 %% ROZDZIAŁ 1 — WSTĘP
@@ -320,12 +351,12 @@ Praca została wykonana zespołowo. Podział zadań implementacyjnych oraz autor
     2.1, 2.1.1, 2.1.2\textsuperscript{*}, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 2.3.3, 2.4, 3.1, 3.2, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.1, 4.2, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}, 5.5, 5.7, 6.5, 6.8 \\
     \midrule
     Mateusz Dobry &
-    detektor tarczy YOLO11, segmentacja naczyń krwionośnych oraz tarczy i~kielicha, wyznaczanie vCDR, klasyfikator przesiewowy &
+    segmentacja naczyń krwionośnych oraz tarczy i~kielicha, wyznaczanie vCDR, klasyfikator przesiewowy &
     2.1.2\textsuperscript{*}, 2.2.1, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.4, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}\\
     \midrule
     Amila Amarasekara &
-    aplikacja webowa (interfejs użytkownika, integracja z~potokiem, wdrożenie) &
-    1.1, rozdz.~7, dodatek~A \\
+    detektor tarczy YOLO11, aplikacja webowa (interfejs użytkownika, integracja z~potokiem, wdrożenie) &
+    1.1, 2.2.5, 2.3.4, 5.1, 6.1 rozdz.~7, dodatek~A \\
     \bottomrule
   \end{tabularx}
 
@@ -462,7 +493,7 @@ gdzie $p_i$ to przewidziane prawdopodobieństwo dla piksela $i$, $g_i$ to warto�
 
 Modele segmentacji naczyń oraz tarczy i~kielicha zbudowane na tych architekturach opisano w~podrozdziałach~\ref{section:naczynia} i~\ref{section:tarcza}.
 
-\subsection{Detekcja obiektów}\label{subsection:detekcja_teoria}
+\subsection{Detekcja obiektów - Amila Amarasekara}\label{subsection:detekcja_teoria}
 
 Detekcja obiektów (ang. \emph{object detection}) jest zadaniem wizji komputerowej, które łączy lokalizację i~klasyfikację. Dla obrazu wejściowego model ma wskazać wszystkie wystąpienia obiektów z~określonego zbioru klas, a~dla każdego z~nich zwrócić ramkę ograniczającą (ang. \emph{bounding box}), etykietę klasy oraz współczynnik pewności (ang. \emph{confidence score}). Ramka ograniczająca jest najczęściej prostokątem o~bokach równoległych do krawędzi obrazu, opisanym współrzędnymi dwóch przeciwległych narożników $(x_1, y_1, x_2, y_2)$ albo współrzędnymi środka wraz z~szerokością i~wysokością $(x_c, y_c, w, h)$. W~odróżnieniu od segmentacji semantycznej detektor nie przypisuje klasy poszczególnym pikselom, lecz jedynie wskazuje prostokątny obszar, w~którym znajduje się obiekt. Dzięki temu zadanie jest prostsze obliczeniowo, a~jego wynik dobrze nadaje się do kadrowania obrazu przed dalszą, dokładniejszą analizą.
 
@@ -650,7 +681,7 @@ W~przypadku segmentacji tarczy i~kielicha istotna jest nie tylko jakość masek,
 \end{equation}
 gdzie $vCDR_i$ to wartość wyznaczona z~maski referencyjnej, $\widehat{vCDR}_i$ to wartość wyznaczona z~maski przewidzianej dla obrazu $i$, a~$N$ to liczba obrazów. Miara ta wyrażona jest w~tych samych jednostkach co vCDR, dzięki czemu można ją bezpośrednio odnieść do wartości stosowanych klinicznie, na przykład do progu asymetrii między oczami wynoszącego 0,2.
 
-\subsection{Metryki detekcji}\label{subsection:metryki_detekcji}
+\subsection{Metryki detekcji - Amila Amarasekara}\label{subsection:metryki_detekcji}
 
 Ocena detektora wymaga rozstrzygnięcia, czy przewidziana ramka odpowiada obiektowi rzeczywistemu. Podstawową miarą zgodności ramki przewidzianej $B_p$ i~ramki referencyjnej $B_{gt}$ jest współczynnik IoU, zdefiniowany wzorem~\eqref{eq:iou}, w~którym zbiorami są obszary obu ramek. Współczynnik przyjmuje wartości z~przedziału $[0, 1]$: wartość 0 oznacza ramki rozłączne, a~wartość 1~-- ramki identyczne. Predykcję uznaje się za prawdziwie dodatnią (TP), jeżeli wskazuje właściwą klasę, a~jej IoU z~jeszcze nieprzypisaną ramką referencyjną jest nie mniejsze niż przyjęty próg $t$. Predykcje niespełniające tego warunku są wynikami fałszywie dodatnimi (FP), a~obiekty rzeczywiste, którym nie przypisano żadnej predykcji~-- wynikami fałszywie ujemnymi (FN). W~zadaniu detekcji nie definiuje się wyników prawdziwie ujemnych, ponieważ liczba obszarów obrazu niezawierających obiektu jest praktycznie nieograniczona.
 
@@ -960,17 +991,17 @@ Modele segmentacji i~klasyfikator przesiewowy uczono na węzłach CI TASK z~proc
 %% ============================================================
 \chapter{Implementacja i uczenie modeli}\label{chapter:modele}
 
-\section{Detekcja obszaru tarczy nerwu wzrokowego}\label{section:detekcja}
+\section{Detekcja obszaru tarczy nerwu wzrokowego - Amila Amarasekara}\label{section:detekcja}
 
 Zdjęcia wykonywane funduskamerą obejmują znaczną część tylnego bieguna gałki ocznej, a~tarcza nerwu wzrokowego zajmuje na nich niewielki fragment~-- zwykle mniej niż 2\% wszystkich pikseli. Tymczasem cechy istotne dla oceny jaskry, takie jak kształt i~wielkość kielicha, szerokość rąbka nerwowo-siatkówkowego czy przebieg naczyń na brzegu tarczy, są skupione właśnie w~tym obszarze. Przeskalowanie całego zdjęcia do rozdzielczości wymaganej przez model segmentacji lub klasyfikator spowodowałoby utratę większości tych szczegółów. Dlatego jednym z~pierwszych kroków potoku diagnostycznego jest automatyczne wskazanie na zdjęciu obszaru zainteresowania (ROI) obejmującego tarczę nerwu wzrokowego i~wycięcie go do dalszej analizy. Zadanie to zrealizowano za pomocą detektora obiektów YOLO11, którego zasadę działania opisano w~podrozdziale~\ref{subsection:detekcja_teoria}.
 
-\subsection{Wybór modelu}\label{subsection:yolo_model}
+\subsection{Wybór modelu - Amila Amarasekara}\label{subsection:yolo_model}
 
 Do detekcji obszaru tarczy nerwu wzrokowego wybrano wariant YOLO11s (ang. \emph{small}), liczący około 9,4~mln parametrów~\cite{ultralytics2024yolo11}. Zadanie jest stosunkowo proste z~punktu widzenia detekcji: na każdym zdjęciu znajduje się dokładnie jeden obiekt jednej klasy, o~charakterystycznym wyglądzie jasnej, owalnej struktury, z~której wychodzą naczynia krwionośne. Z~drugiej strony zbiór uczący jest niewielki, a~detektor musi działać szybko, ponieważ jest wywoływany dla każdego zdjęcia przesłanego do aplikacji. Wariant small stanowi kompromis między zdolnością reprezentacji cech a~kosztem obliczeniowym. Jest wyraźnie lżejszy od wariantów m, l i~x, a~jednocześnie ma większą pojemność niż najmniejszy wariant n.
 
 Model zainicjalizowano wagami wstępnie wytrenowanymi przez firmę Ultralytics na zbiorze COCO~\cite{lin2014coco} (plik \texttt{yolo11s.pt}), co jest formą uczenia transferowego. Wagi szkieletu i~szyi, które wydobywają ogólne cechy obrazu, takie jak krawędzie, tekstury czy kształty, przeniesiono bez zmian. Ostatnie warstwy głowicy klasyfikacyjnej zostały natomiast dostosowane do jednej klasy. W~trakcie uczenia aktualizowano wagi całej sieci.
 
-\subsection{Przygotowanie danych uczących}\label{subsection:yolo_dane}
+\subsection{Przygotowanie danych uczących - Amila Amarasekara}\label{subsection:yolo_dane}
 
 Do uczenia detektora wykorzystano zbiór G1020~\cite{bajwa2020g1020}, który jest publicznie dostępnym zbiorem kolorowych zdjęć dna oka przygotowanym na potrzeby komputerowego wspomagania wykrywania jaskry. W~wykorzystanej wersji zbioru każdemu pełnemu zdjęciu dna oka odpowiada jego wycinek obejmujący obszar tarczy nerwu wzrokowego. Do uczenia detektora potrzebne są jednak etykiety w~postaci ramek ograniczających zapisanych w~formacie YOLO. Dlatego położenie każdego wycinka na pełnym zdjęciu odtworzono automatycznie, za pomocą przygotowanego w~tym celu skryptu w~języku Python, korzystającego z~biblioteki OpenCV.
 
@@ -1067,7 +1098,7 @@ Ze względu na niewielką liczbę zdjęć w~zbiorze uczącym zastosowano augment
   \end{tabularx}
 \end{table}
 
-\subsection{Konfiguracja i~przebieg uczenia}\label{subsection:yolo_uczenie}
+\subsection{Konfiguracja i~przebieg uczenia - Amila Amarasekara}\label{subsection:yolo_uczenie}
 
 Uczenie przeprowadzono w~środowisku Google Colab z~wykorzystaniem akceleracji GPU, na podstawie udostępnionego przez firmę Roboflow notatnika \enquote{How to Train YOLO11 Object Detection on a Custom Dataset}~\cite{roboflow2024notebook}. Notatnik instaluje bibliotekę Ultralytics~\cite{ultralytics2024yolo11} w~wersji nie nowszej niż 8.3.40, pobiera przygotowaną wersję zbioru z~platformy Roboflow w~formacie YOLO i~uruchamia uczenie za pomocą interfejsu wiersza poleceń biblioteki. W~porównaniu z~ustawieniami z~notatnika zmieniono wyłącznie liczbę epok, z~10 na 50, oraz rozdzielczość wejściową, z~640 na 512 pikseli, tak aby odpowiadała rozdzielczości obrazów w~zbiorze. Zastosowane polecenie przedstawiono na listingu~\ref{lst:yolo_train}.
 
@@ -1143,7 +1174,7 @@ Niezależnie od augmentacji wykonanej wcześniej na platformie Roboflow, bibliot
 
 Po każdej epoce model był oceniany na zbiorze walidacyjnym. Biblioteka zapisuje wagi z~ostatniej epoki (\texttt{last.pt}) oraz wagi z~epoki o~najwyższej wartości miary dopasowania (\texttt{best.pt}), zdefiniowanej jako $0{,}1 \cdot \mathrm{mAP@50} + 0{,}9 \cdot \mathrm{mAP@50\text{-}95}$. Wagi \texttt{best.pt} stanowią model wynikowy uczenia i~to one są w~notatniku Roboflow poddawane walidacji i~wykorzystywane do wnioskowania. Mechanizm wczesnego zatrzymania, przy domyślnej wartości \texttt{patience} równej 100 epok, nie mógł zadziałać w~uczeniu trwającym 50 epok, dlatego uczenie przebiegło przez wszystkie zaplanowane epoki.
 
-\subsection{Wykorzystanie detektora w~potoku diagnostycznym}\label{subsection:yolo_potok}
+\subsection{Wykorzystanie detektora w~potoku diagnostycznym - Amila Amarasekara}\label{subsection:yolo_potok}
 
 W~potoku diagnostycznym detektor przetwarza pełne, nieprzycięte zdjęcie dna oka i~zwraca ramkę ograniczającą tarczę nerwu wzrokowego o~współrzędnych $(x_1, y_1, x_2, y_2)$ w~układzie oryginalnego obrazu. Przyjęto próg pewności $\mathit{conf} = 0{,}20$. Ponieważ analiza jaskry wymaga także informacji z~otoczenia tarczy, wykrytą ramkę rozszerza się z~każdej strony o~margines równy 25\% jej szerokości $b_w$ i~wysokości $b_h$, z~ograniczeniem do granic obrazu o~szerokości $W$ i~wysokości $H$:
 \begin{equation}
@@ -1409,7 +1440,7 @@ Uśrednione mapy pozyskane z~DINOv2 oraz ConvNeXt V2 również są łączone w~m
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{img/mapy_jaskra.pdg}
+  \includegraphics[width=\textwidth]{img/mapy_jaskra.png}
   \caption{Mapy aktywacji klasyfikatora stadium dla przykładowego zdjęcia z~jaskrą: (a) wycinek tarczy, (b) mapa Grad-CAM sieci DINOv2, (c) mapa LayerCAM sieci ConvNeXt V2, (d) mapa wspólna}
   \label{fig:mapy_jaskra}
 \end{figure}
@@ -1433,9 +1464,9 @@ W~celu rozszerzenia analizy map aktywacji wprowadzono dodatkowo metryki ilościo
 %% ============================================================
 \chapter{Wyniki i ocena modeli}\label{chapter:wyniki}
 
-\section{Ocena detekcji obszaru tarczy nerwu wzrokowego}\label{section:wyniki_detekcja}
+\section{Ocena detekcji obszaru tarczy nerwu wzrokowego - Amila Amarasekara}\label{section:wyniki_detekcja}
 
-\subsection{Przebieg uczenia}
+\subsection{Przebieg uczenia - Amila Amarasekara}
 
 Przebieg uczenia detektora YOLO11s w~ciągu 50 epok przedstawiono na rysunku~\ref{fig:yolo_wykresy}. Górny wiersz zawiera wartości trzech składników funkcji straty na zbiorze uczącym (\texttt{box\_loss}, \texttt{cls\_loss}, \texttt{dfl\_loss}) oraz precyzję i~czułość wyznaczane po każdej epoce na zbiorze walidacyjnym. Dolny wiersz przedstawia składniki funkcji straty na zbiorze walidacyjnym oraz miary mAP@50 i~mAP@50-95. Linia niebieska odpowiada wartościom zarejestrowanym w~kolejnych epokach, a~pomarańczowa linia przerywana~-- wartościom wygładzonym.
 
@@ -1452,7 +1483,7 @@ Straty na zbiorze walidacyjnym maleją gwałtownie w~pierwszych kilku epokach, a
 
 Miary jakości detekcji szybko osiągają wysokie wartości. Precyzja i~czułość przekraczają 0,9 już po kilku pierwszych epokach, a~od ok. 10.~epoki utrzymują się w~okolicach 0,97-0,98. Podobnie zachowuje się miara mAP@50, która od ok. 10.~epoki pozostaje na stałym poziomie ok. 0,98. Wolniej rośnie miara mAP@50-95, która stabilizuje się w~okolicach 0,72-0,74. Oznacza to, że model bardzo szybko nauczył się wskazywać położenie tarczy nerwu wzrokowego, a~dalsze epoki poprawiały głównie dokładność dopasowania granic ramki.
 
-\subsection{Wyniki na zbiorze testowym}
+\subsection{Wyniki na zbiorze testowym - Amila Amarasekara}
 
 Końcową ocenę detektora przeprowadzono na zbiorze testowym liczącym 306 obrazów, które nie były wykorzystywane ani do uczenia, ani do wyboru wag modelu. Wartości miar odczytano z~platformy Roboflow~\cite{roboflow2024} i~przedstawiono w~tabeli~\ref{tab:yolo_wyniki}.
 
@@ -1499,13 +1530,851 @@ Próg decyzyjny klasyfikatora przesiewowego (0,358) dobrano na zbiorze walidacyj
 %% ============================================================
 \chapter{Aplikacja webowa}\label{chapter:aplikacja}
 
-\section{Wymagania funkcjonalne i pozafunkcjonalne}\label{section:wymagania}
+Potok diagnostyczny opisany w~rozdziałach~\ref{chapter:projekt}--\ref{chapter:wyniki} powstał jako zbiór skryptów i~notatników języka Python uruchamianych w~środowisku Google Colab. Korzystanie z~niego w~tej postaci wymaga znajomości programowania, dostępu do procesora graficznego i~ręcznego przygotowania środowiska z~kilkoma gigabajtami wag modeli. Aby udostępnić działanie potoku osobom spoza zespołu, przygotowano aplikację webową, w~której analiza zdjęcia dna oka sprowadza się do przesłania pliku w~przeglądarce internetowej i~odczytania raportu.
 
-\section{Architektura i wykorzystane technologie}\label{section:technologie}
+W~niniejszym rozdziale opisano tę aplikację z~perspektywy inżynierii oprogramowania. Przedstawiono wymagania, architekturę i~dobór technologii, implementację części serwerowej (ang. \emph{backend}) i~części klienckiej (ang. \emph{frontend}), interfejs użytkownika, sposób wdrożenia, zagadnienia bezpieczeństwa oraz testy. Budowa i~działanie samych modeli zostały omówione we wcześniejszych rozdziałach, dlatego potok diagnostyczny traktowany jest tu jako komponent, który przyjmuje zdjęcie i~zwraca wynik analizy. Instrukcję obsługi aplikacji zamieszczono w~dodatku~\ref{appendix:instrukcja}.
 
-\section{Interfejs użytkownika}\label{section:interfejs}
+%% ------------------------------------------------------------
+\section{Założenia i wymagania - Amila Amarasekara}\label{section:wymagania}
 
-\section{Wdrożenie}\label{section:wdrozenie}
+Celem aplikacji jest udostępnienie gotowego potoku diagnostycznego w~postaci publicznie dostępnej strony internetowej, która nie wymaga instalowania oprogramowania, uruchamiania kodu ani zakładania konta. Przyjęto, że najważniejszą cechą aplikacji ma być przejrzystość: użytkownik powinien zobaczyć nie tylko końcową etykietę, ale także wyniki pośrednie poszczególnych etapów potoku wraz z~wyjaśnieniem ich znaczenia. Odpowiada to założeniu wyjaśnialności przyjętemu przy projektowaniu potoku (podrozdział~\ref{section:zalozenia}).
+
+Podczas projektowania wyróżniono trzy grupy odbiorców aplikacji:
+\begin{itemize}
+  \item \textbf{recenzentów pracy} (promotora i~komisję), którzy oceniają działanie systemu, często podczas prezentacji na żywo,
+  \item \textbf{okulistów}, którzy krytycznie oceniają wartości liczbowe, takie jak vCDR, przewidywane stadium i~mapy aktywacji,
+  \item \textbf{użytkowników bez wiedzy medycznej i~technicznej}, dla których każdą wartość należy objaśnić prostym językiem.
+\end{itemize}
+Przewidywana liczba użytkowników jest niewielka: aplikacja jest demonstratorem badawczym, z~którego korzystają głównie autorzy pracy, recenzenci i~kilka osób testujących. Założenie to miało duży wpływ na dobór infrastruktury, opisany w~podrozdziale~\ref{section:technologie}.
+
+\subsection*{Wymagania funkcjonalne}
+
+Wymagania funkcjonalne zestawiono w~tabeli~\ref{tab:wymagania_funkcjonalne}. Wynikają one z~celu praktycznego pracy (podrozdział~\ref{section:cel}) oraz z~zakresu informacji, które zwraca potok diagnostyczny.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Wymagania funkcjonalne aplikacji webowej}
+  \label{tab:wymagania_funkcjonalne}
+  \begin{tabularx}{\textwidth}{@{}l X@{}}
+    \toprule
+    Id & Wymaganie \\
+    \midrule
+    WF1 & Użytkownik może przesłać zdjęcie dna oka w~formacie JPG lub PNG, wybierając plik z~dysku albo przeciągając go na stronę. \\
+    WF2 & Przed wysłaniem aplikacja wyświetla podgląd zdjęcia, jego rozmiar i~wymiary oraz ostrzega, gdy zdjęcie jest tak małe, że zostanie potraktowane jako gotowy wycinek tarczy nerwu wzrokowego. \\
+    WF3 & Użytkownik może wybrać próg klasyfikatora stadium: standardowy lub przesiewowy, bardziej czuły na stadium zaawansowane. \\
+    WF4 & Aplikacja uruchamia pełny potok diagnostyczny i~informuje o~postępie analizy. Analizę można anulować. \\
+    WF5 & Aplikacja prezentuje wynik końcowy (oko zdrowe, jaskra wczesna lub zaawansowana) wraz z~prawdopodobieństwami obu etapów klasyfikacji, progami decyzyjnymi, wartością vCDR i~oceną pewności wyniku. \\
+    WF6 & Aplikacja prezentuje wyniki pośrednie każdego etapu potoku: obszar tarczy nerwu wzrokowego, maskę naczyń krwionośnych, maski tarczy i~kielicha, miary geometryczne tarczy, wyniki członków komitetu klasyfikatorów i~mapy aktywacji. \\
+    WF7 & Aplikacja informuje o~wynikach automatycznej kontroli jakości zdjęcia, np. o~niewykryciu tarczy nerwu wzrokowego. \\
+    WF8 & Każda prezentowana wartość ma dostępne objaśnienie: czym jest, jak ją odczytywać i~jakie ma ograniczenia. \\
+    WF9 & Wynik można przeglądać krok po kroku (tryb prezentacji) albo w~postaci pełnego raportu, a~każdy obraz wynikowy można powiększyć. \\
+    WF10 & Raport z~analizy można pobrać jako plik PDF. \\
+    WF11 & W~przypadku niepoprawnego pliku lub błędu serwera aplikacja wyświetla zrozumiały komunikat i, jeśli ma to sens, pozwala ponowić analizę. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection*{Wymagania pozafunkcjonalne}
+
+Wymagania pozafunkcjonalne przedstawiono w~tabeli~\ref{tab:wymagania_pozafunkcjonalne}. Duża część z~nich wynika z~charakteru projektu: jest to demonstrator utrzymywany przez studentów, bez budżetu na stałą infrastrukturę serwerową, a~jednocześnie przetwarzający zdjęcia, które mogą stanowić dane o~zdrowiu.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Wymagania pozafunkcjonalne aplikacji webowej}
+  \label{tab:wymagania_pozafunkcjonalne}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    Id & Obszar & Wymaganie \\
+    \midrule
+    WN1 & Koszt & Brak stałych kosztów infrastruktury w~okresach, w~których nikt nie korzysta z~aplikacji. \\
+    WN2 & Wydajność & Wnioskowanie wykonywane na procesorze graficznym. Analiza zdjęcia na działającym serwerze trwa kilka sekund, a~pierwsza analiza po okresie bezczynności nie dłużej niż około minutę. \\
+    WN3 & Wierność & Aplikacja zwraca dokładnie te same wyniki co oryginalny kod potoku diagnostycznego dla tego samego zdjęcia. \\
+    WN4 & Prostota & Minimalna liczba usług zewnętrznych, brak własnych serwerów do administrowania, ponowne wykorzystanie istniejącego kodu w~języku Python. \\
+    WN5 & Prywatność & Brak kont użytkowników, bazy danych i~historii analiz. Zdjęcia są przetwarzane wyłącznie w~pamięci operacyjnej i~nie są zapisywane ani rejestrowane w~logach. \\
+    WN6 & Bezpieczeństwo & Weryfikacja rzeczywistego formatu i~wymiarów pliku, limity rozmiaru i~czasu analizy, ochrona przed obrazami o~bardzo dużej liczbie pikseli. \\
+    WN7 & Użyteczność & Interfejs zrozumiały bez dodatkowego szkolenia, działający w~aktualnych przeglądarkach na komputerach i~telefonach, z~trybem jasnym i~ciemnym. \\
+    WN8 & Dostępność & Obsługa z~klawiatury, czytelność dla czytników ekranu, respektowanie systemowego ustawienia ograniczenia animacji. \\
+    WN9 & Odpowiedzialność & Wyraźna informacja, że wynik nie jest diagnozą medyczną, widoczna w~interfejsie, w~odpowiedzi API i~w~raporcie PDF. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Świadomie zrezygnowano z~funkcji typowych dla systemów produkcyjnych, takich jak rejestracja i~logowanie użytkowników, przechowywanie historii analiz, panel administracyjny czy integracja z~systemami szpitalnymi. Nie są one potrzebne do zademonstrowania działania potoku, a~każda z~nich wymagałaby bazy danych i~przechowywania danych medycznych, co znacząco zwiększyłoby złożoność systemu i~wymagania prawne (podrozdział~\ref{section:bezpieczenstwo}).
+
+%% ------------------------------------------------------------
+\section{Architektura systemu - Amila Amarasekara}\label{section:architektura_app}
+
+Aplikację zaprojektowano w~architekturze klient--serwer, w~której warstwa prezentacji jest całkowicie oddzielona od warstwy obliczeniowej. Schemat architektury przedstawiono na rysunku~\ref{fig:architektura_app}. System składa się z~trzech głównych elementów:
+\begin{itemize}
+  \item \textbf{aplikacji klienckiej}, czyli jednostronicowej aplikacji internetowej (ang. \emph{Single Page Application}, SPA) uruchamianej w~przeglądarce użytkownika. Odpowiada ona za interakcję z~użytkownikiem, wstępną walidację pliku, prezentację wyników i~generowanie raportu PDF. Nie wykonuje żadnych obliczeń na obrazie,
+  \item \textbf{serwera aplikacji}, czyli interfejsu programistycznego (ang. \emph{Application Programming Interface}, API) zbudowanego w~szkielecie FastAPI. Serwer przyjmuje zdjęcie, weryfikuje je, uruchamia potok diagnostyczny i~zwraca wynik w~formacie JSON,
+  \item \textbf{magazynu wag modeli}, czyli trwałego wolumenu danych, z~którego serwer wczytuje wagi wszystkich sieci przy uruchomieniu.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/architektura_aplikacji.png}
+  \caption{Architektura aplikacji webowej i~jej wdrożenia}
+  \label{fig:architektura_app}
+\end{figure}
+
+Pliki aplikacji klienckiej są statyczne: po zbudowaniu projektu powstaje dokument HTML oraz pliki JavaScript i~CSS, które można udostępniać z~dowolnego serwera plików. Są one hostowane na platformie Vercel i~dostarczane przez jej sieć dostarczania treści (ang. \emph{Content Delivery Network}, CDN)~\cite{vercel_docs}. Serwer aplikacji działa na platformie Modal~\cite{modal_docs}, która uruchamia kod w~języku Python w~kontenerach wyposażonych w~procesor graficzny NVIDIA T4 i~rozlicza wyłącznie czas ich pracy. Komunikacja między przeglądarką a~serwerem odbywa się przez protokół HTTPS zgodnie ze stylem architektonicznym REST (ang. \emph{Representational State Transfer})~\cite{fielding2000rest}: aplikacja kliencka wysyła zdjęcie w~żądaniu \texttt{POST}, a~serwer odpowiada dokumentem JSON zawierającym wyniki liczbowe oraz obrazy wynikowe zakodowane w~standardzie Base64~\cite{rfc4648}.
+
+Przepływ pojedynczej analizy przedstawiono na diagramie sekwencji na rysunku~\ref{fig:sekwencja}. Po otwarciu strony aplikacja kliencka wysyła żądanie \texttt{GET /health}. Jego zadaniem jest nie tylko sprawdzenie dostępności serwera, ale przede wszystkim obudzenie kontenera, jeśli był wyłączony, jeszcze zanim użytkownik wybierze zdjęcie. Po wybraniu pliku i~uruchomieniu analizy aplikacja wysyła żądanie \texttt{POST /analyze}. Serwer weryfikuje plik, dekoduje obraz i~przekazuje go do usługi analizy, która uruchamia potok diagnostyczny, a~następnie przekształca jego wynik w~odpowiedź zgodną z~ustalonym schematem. Serwer odpowiada jednorazowo, po zakończeniu całej analizy.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/sekwencja_analizy.png}
+  \caption{Diagram sekwencji obsługi analizy zdjęcia}
+  \label{fig:sekwencja}
+\end{figure}
+
+Architektura jest bezstanowa: serwer nie przechowuje żadnych informacji między żądaniami poza wagami modeli wczytanymi do pamięci, a~cały wynik analizy trafia do przeglądarki w~jednej odpowiedzi. Dzięki temu system nie potrzebuje bazy danych, sesji ani magazynu plików wynikowych, a~kontener serwera może zostać w~dowolnej chwili wyłączony bez utraty danych. Odpowiedzialność za dalsze wykorzystanie wyniku, np. zapisanie raportu PDF, spoczywa na użytkowniku.
+
+%% ------------------------------------------------------------
+\section{Dobór technologii - Amila Amarasekara}\label{section:technologie}
+
+Technologie wykorzystane w~aplikacji zestawiono w~tabeli~\ref{tab:technologie_app}. Biblioteki uczenia maszynowego, z~których korzysta potok diagnostyczny, przedstawiono wcześniej w~tabeli~\ref{tab:biblioteki}. Na serwerze aplikacji użyto ich wersji przypiętych w~obrazie kontenera, zweryfikowanych podczas testów zgodności (podrozdział~\ref{section:testy_app}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Technologie wykorzystane w~aplikacji webowej}
+  \label{tab:technologie_app}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    Technologia & Wersja & Zastosowanie \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Część serwerowa}} \\
+    Python & 3.12 & język implementacji serwera i~potoku \\
+    FastAPI~\cite{fastapi} & 0.143 & szkielet REST API, dokumentacja OpenAPI \\
+    Pydantic~\cite{pydantic} & 2.14 & schematy i~walidacja odpowiedzi API \\
+    Uvicorn & -- & serwer ASGI do uruchamiania lokalnego \\
+    PyTorch~\cite{paszke2019pytorch} & 2.14 & wnioskowanie sieci neuronowych na GPU \\
+    Pillow, OpenCV & 12.3, -- & weryfikacja formatu, dekodowanie i~kodowanie obrazów \\
+    pytest, HTTPX & -- & testy automatyczne API \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Część kliencka}} \\
+    React~\cite{react} & 19.2 & biblioteka do budowy interfejsu z~komponentów \\
+    TypeScript~\cite{typescript} & 6.0 & statyczne typowanie kodu i~kontraktu API \\
+    Vite~\cite{vite} & 8.3 & serwer deweloperski i~budowanie wersji produkcyjnej \\
+    Tailwind CSS~\cite{tailwind} & 4.3 & stylowanie, motyw jasny i~ciemny \\
+    shadcn/ui, Base UI~\cite{shadcn, baseui} & --, 1.9 & komponenty interfejsu: przyciski, karty, okna dialogowe, dymki \\
+    jsPDF~\cite{jspdf} & 4.2 & generowanie raportu PDF w~przeglądarce \\
+    lucide-react, oxlint & -- & ikony, statyczna analiza kodu \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Infrastruktura}} \\
+    Modal~\cite{modal_docs} & -- & kontenery z~GPU NVIDIA T4, wolumen z~wagami modeli \\
+    Vercel~\cite{vercel_docs} & -- & hosting aplikacji klienckiej, CDN, HTTPS \\
+    GitHub & -- & repozytorium kodu, źródło automatycznych wdrożeń \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection*{Część serwerowa}
+
+Najważniejszą decyzją był wybór języka części serwerowej. Potok diagnostyczny został zaimplementowany w~języku Python i~korzysta z~bibliotek PyTorch, timm, Segmentation Models PyTorch i~Ultralytics, które działają wyłącznie w~tym ekosystemie. Napisanie serwera w~innym języku, np. w~środowisku Node.js, nie przyniosłoby korzyści, ponieważ modele i~tak wymagałyby osobnej usługi w~języku Python, a~system zyskałby dodatkowy element i~dodatkową warstwę komunikacji. Dlatego cały serwer zrealizowano w~języku Python.
+
+Spośród szkieletów aplikacji internetowych w~tym języku wybrano FastAPI~\cite{fastapi}. Przemawiały za nim: natywna obsługa przesyłania plików w~formacie \texttt{multipart/form-data}~\cite{rfc7578}, deklaratywna walidacja danych za pomocą biblioteki Pydantic~\cite{pydantic}, automatyczne generowanie dokumentacji interfejsu w~standardzie OpenAPI~\cite{openapi} wraz z~interaktywną stroną Swagger UI oraz zgodność ze standardem ASGI (ang. \emph{Asynchronous Server Gateway Interface})~\cite{asgi}, dzięki której aplikację można bez zmian uruchomić lokalnie na serwerze Uvicorn i~na platformie Modal.
+
+\subsection*{Część kliencka}
+
+Interfejs aplikacji przechodzi przez kilka wyraźnie różnych stanów (oczekiwanie na zdjęcie, podgląd, analiza, wyniki, błąd) i~zawiera wiele powtarzalnych elementów, takich jak paski prawdopodobieństw, karty obrazów i~dymki z~objaśnieniami. Dobrze odpowiada to modelowi komponentowemu biblioteki React~\cite{react}, w~którym interfejs jest funkcją stanu aplikacji. Język TypeScript~\cite{typescript} pozwolił opisać strukturę odpowiedzi API typami odpowiadającymi schematom Pydantic po stronie serwera, dzięki czemu niezgodność nazw lub typów pól jest wykrywana już podczas kompilacji.
+
+Aplikacja nie wymaga renderowania po stronie serwera ani serwerowego systemu tras, ponieważ składa się z~jednego widoku, a~wszystkie dane pochodzą z~API. Z~tego powodu zamiast rozbudowanego szkieletu, takiego jak Next.js, użyto narzędzia Vite~\cite{vite}, które buduje klasyczną aplikację SPA w~postaci plików statycznych. Do stylowania wykorzystano bibliotekę Tailwind CSS~\cite{tailwind}, a~gotowe, dostępne komponenty interfejsu, takie jak okno powiększenia obrazu i~dymki z~objaśnieniami, zaczerpnięto z~kolekcji shadcn/ui~\cite{shadcn} opartej na bibliotece Base UI~\cite{baseui}. Komponenty te są kopiowane do kodu projektu, a~nie instalowane jako zależność, więc można je dowolnie modyfikować.
+
+\subsection*{Infrastruktura}
+
+Wymaganie wnioskowania na procesorze graficznym (WN2) przy jednoczesnym braku stałych kosztów (WN1) wykluczyło klasyczne rozwiązania, takie jak wynajęcie serwera wirtualnego z~GPU, który generuje koszty przez całą dobę. Rozważono również platformy dla aplikacji kontenerowych bez GPU, np. Railway, jednak wykonywanie analizy na procesorze CPU trwałoby kilkadziesiąt sekund (podrozdział~\ref{section:testy_app}), a~użycie takiej platformy tylko jako pośrednika do usługi GPU zwiększyłoby liczbę elementów systemu. Wybrano platformę Modal~\cite{modal_docs}, która spełnia oba wymagania jednocześnie: uruchamia kontener z~GPU dopiero po nadejściu żądania, wyłącza go po okresie bezczynności (skalowanie do zera) i~nalicza opłaty tylko za czas pracy kontenera. Platforma udostępnia także trwałe wolumeny danych do przechowywania wag modeli oraz natywnie obsługuje aplikacje ASGI, w~tym FastAPI. Wadą takiego rozwiązania jest tzw. zimny start: pierwsze żądanie po okresie bezczynności musi poczekać na uruchomienie kontenera i~wczytanie wag. Sposób ograniczenia tej niedogodności opisano w~podrozdziałach~\ref{section:frontend} i~\ref{section:wdrozenie}.
+
+Do hostowania aplikacji klienckiej wybrano platformę Vercel~\cite{vercel_docs} ze względu na integrację z~serwisem GitHub (automatyczne budowanie i~wdrażanie po każdej zmianie w~repozytorium), wbudowaną obsługę projektów Vite, automatyczne certyfikaty HTTPS i~darmowy plan wystarczający dla demonstratora. Cały system działa więc na dwóch platformach i~jest utrzymywany w~jednym repozytorium kodu.
+
+%% ------------------------------------------------------------
+\section{Implementacja części serwerowej - Amila Amarasekara}\label{section:backend}
+
+\subsection{Struktura modułów - Amila Amarasekara}\label{subsection:backend_moduly}
+
+Kod serwera podzielono na warstwy o~jasno określonych odpowiedzialnościach. Warstwa HTTP odpowiada wyłącznie za przyjęcie żądania i~zwrócenie odpowiedzi, warstwa usług za walidację danych i~zarządzanie analizą, a~warstwa potoku za przetwarzanie obrazu przez modele. Najważniejsze moduły przedstawiono w~tabeli~\ref{tab:moduly_backend}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Najważniejsze moduły części serwerowej (katalog \texttt{backend/})}
+  \label{tab:moduly_backend}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.37\textwidth} X@{}}
+    \toprule
+    Moduł & Odpowiedzialność \\
+    \midrule
+    \texttt{app/main.py} & utworzenie aplikacji FastAPI, jednorazowe wczytanie modeli, konfiguracja CORS \\
+    \texttt{app/api/routes.py} & punkty końcowe \texttt{GET /health} i~\texttt{POST /analyze} \\
+    \texttt{app/schemas/analysis.py} & schematy Pydantic odpowiedzi (kontrakt API), treść zastrzeżenia \\
+    \texttt{app/services/image\_validation.py} & weryfikacja formatu, rozmiaru i~wymiarów przesłanego pliku \\
+    \texttt{app/services/analysis.py} & usługa analizy: blokada, pomiar czasu, budowa odpowiedzi \\
+    \texttt{app/config.py} & wszystkie stałe potoku i~API (progi, rozmiary, limity, ścieżki) \\
+    \texttt{app/models/} & definicje architektur sieci i~wczytywanie wag do jednego pakietu modeli \\
+    \texttt{app/pipeline/} & etapy potoku diagnostycznego, wizualizacje i~struktura wyniku \\
+    \texttt{modal\_app.py} & definicja wdrożenia na platformie Modal \\
+    \texttt{tests/}, \texttt{scripts/} & testy automatyczne i~skrypty weryfikacyjne \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Punktem wyjścia do implementacji był końcowy skrypt potoku diagnostycznego, uruchamiany dotychczas w~środowisku Google Colab, który przetwarzał zdjęcie od początku do końca i~zapisywał raport w~postaci obrazu PNG. Kod ten przeniesiono do zwykłych modułów języka Python, oddzielając wczytywanie modeli, przetwarzanie wstępne, segmentację, klasyfikację, wyznaczanie map aktywacji, wizualizację i~strukturę wyniku. Wszystkie stałe wpływające na działanie modeli, takie jak progi decyzyjne, rozmiary wejść i~parametry normalizacji, zgromadzono w~jednym pliku konfiguracyjnym i~przeniesiono z~oryginału bez zmian, a~ich zgodność potwierdzono testami równoważności (podrozdział~\ref{section:testy_app}).
+
+Wagi wszystkich 15 sieci (łącznie około 3,65~GB) wczytywane są do pamięci procesora graficznego tylko raz, przy uruchomieniu procesu serwera, a~nie przy każdym żądaniu. Funkcja wczytująca sprawdza obecność każdego pliku, zwalnia pamięć operacyjną po wczytaniu każdego z~dużych punktów kontrolnych klasyfikatora przesiewowego (po 1,24~GB) i~przełącza sieci w~tryb wnioskowania z~wyłączonym liczeniem gradientów. Ścieżkę do katalogu z~wagami oraz urządzenie obliczeniowe można zmienić zmiennymi środowiskowymi, co pozwala uruchamiać ten sam kod lokalnie na procesorze CPU i~na platformie Modal na GPU.
+
+\subsection{Interfejs REST API - Amila Amarasekara}\label{subsection:backend_api}
+
+Serwer udostępnia dwa punkty końcowe, opisane w~tabeli~\ref{tab:endpointy}. Dokumentacja interfejsu w~standardzie OpenAPI jest generowana automatycznie na podstawie kodu i~schematów odpowiedzi, a~jej interaktywna wersja (Swagger UI) jest dostępna pod adresem \texttt{/docs}. Pozwala ona przetestować API bez aplikacji klienckiej, co wykorzystywano na etapie implementacji.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Punkty końcowe REST API}
+  \label{tab:endpointy}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth} X@{}}
+    \toprule
+    Punkt końcowy & Opis \\
+    \midrule
+    \texttt{GET /health} & Stan serwera: \texttt{status}, informacja, czy modele zostały wczytane (\texttt{models\_loaded}), oraz urządzenie obliczeniowe (\texttt{device}). Wywoływany przez aplikację kliencką po otwarciu strony. \\
+    \texttt{POST /analyze} & Analiza zdjęcia przesłanego w~polu \texttt{file} żądania \texttt{multipart/form-data}. Parametry zapytania: \texttt{mode} (\texttt{default} -- próg klasyfikatora stadium 0,50, \texttt{screening} -- próg przesiewowy 0,41) oraz \texttt{include\_images} (domyślnie \texttt{true}; wartość \texttt{false} pomija obrazy wynikowe, co skraca odpowiedź). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Obsługę żądania analizy przedstawiono na listingu~\ref{lst:analyze}. Plik jest wczytywany z~limitem o~jeden bajt większym niż dopuszczalny rozmiar, co pozwala wykryć zbyt duży plik bez wczytywania go w~całości. Tymczasowy plik utworzony przez serwer podczas przesyłania jest zamykany i~usuwany od razu po wczytaniu. Analiza, będąca długą operacją obliczeniową, jest uruchamiana w~puli wątków, aby nie blokować pętli zdarzeń serwera, która w~tym czasie może obsługiwać inne żądania, np. \texttt{GET /health}. Całość objęto limitem czasu wynoszącym domyślnie 120~s.
+
+\begin{lstlisting}[language=Python, caption={Obsługa żądania \texttt{POST /analyze} (fragment pliku \texttt{app/api/routes.py})}, label={lst:analyze}]
+@router.post("/analyze", response_model=AnalysisResponse, tags=["analysis"])
+async def analyze(
+    file: UploadFile = File(...),
+    include_images: bool = Query(True),
+    mode: Mode = Query("default"),   # Literal["default", "screening"]
+    service: AnalysisService = Depends(get_analysis_service),
+) -> AnalysisResponse:
+    try:
+        data = await file.read(config.MAX_UPLOAD_BYTES + 1)
+    finally:
+        await file.close()  # removes the temporary upload file
+
+    try:
+        raw_bgr = validate_and_decode(data)
+    except ImageValidationError as e:
+        raise HTTPException(e.status_code, e.detail)
+
+    try:
+        return await asyncio.wait_for(
+            run_in_threadpool(service.analyze, raw_bgr, include_images, mode),
+            timeout=config.ANALYSIS_TIMEOUT_S,
+        )
+    except asyncio.TimeoutError:
+        raise HTTPException(504, "Przekroczono limit czasu analizy.")
+    except Exception:
+        logger.exception("Inference failed")  # traceback only, never the image
+        raise HTTPException(500, "Analiza nie powiodła się z powodu błędu serwera.")
+\end{lstlisting}
+
+Błędy zgłaszane są za pomocą kodów stanu protokołu HTTP~\cite{rfc9110}, a~treść odpowiedzi ma postać \verb|{"detail": "..."}| z~komunikatem w~języku polskim. Znaczenie poszczególnych kodów przedstawiono w~tabeli~\ref{tab:kody_bledow}. Rozróżnienie kodów pozwala aplikacji klienckiej dobrać właściwy komunikat i~zdecydować, czy ponowienie analizy ma sens: błędy po stronie użytkownika (kody 4xx) wymagają zmiany pliku, a~błędy serwera (kody 5xx) mogą ustąpić przy ponownej próbie.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Kody odpowiedzi punktu końcowego \texttt{POST /analyze}}
+  \label{tab:kody_bledow}
+  \begin{tabularx}{\textwidth}{@{}l X@{}}
+    \toprule
+    Kod & Znaczenie \\
+    \midrule
+    200 & analiza zakończona, odpowiedź zawiera pełny wynik \\
+    400 & plik pusty lub uszkodzony (nie daje się zdekodować) \\
+    413 & plik większy niż 10~MB \\
+    415 & format inny niż JPEG lub PNG, rozpoznany na podstawie zawartości pliku \\
+    422 & niepoprawne wymiary obrazu, brak pliku w~żądaniu lub nieznana wartość parametru \texttt{mode} \\
+    500 & błąd podczas wykonywania potoku diagnostycznego \\
+    503 & modele nie zostały jeszcze wczytane \\
+    504 & przekroczony limit czasu analizy \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Walidacja danych wejściowych - Amila Amarasekara}\label{subsection:backend_walidacja}
+
+Przesłany plik jest weryfikowany przed przekazaniem do potoku zgodnie z~zasadą, że dane pochodzące od użytkownika należy traktować jako niezaufane~\cite{owasp_upload}. Reguły walidacji zestawiono w~tabeli~\ref{tab:walidacja}. Format pliku jest rozpoznawany na podstawie jego zawartości, a~nie rozszerzenia nazwy ani nagłówka \texttt{Content-Type}, które ustala klient i~które mogą być dowolne. W~tym celu biblioteka Pillow~\cite{pillow} odczytuje jedynie nagłówek obrazu, co jest operacją tanią i~pozwala sprawdzić format oraz wymiary jeszcze przed zdekodowaniem pikseli. Dzięki temu obrazy o~ogromnej liczbie pikseli, które po zdekodowaniu zajęłyby kilka gigabajtów pamięci (tzw. bomby dekompresyjne, ang. \emph{decompression bombs}), są odrzucane, zanim zdążą obciążyć serwer. Dopiero po pozytywnej weryfikacji obraz jest dekodowany przez bibliotekę OpenCV do trójkanałowej tablicy w~formacie BGR, tym samym dekoderem, którego używał oryginalny kod potoku. Obrazy w~skali szarości, z~kanałem przezroczystości lub o~głębi 16~bitów są przy tym sprowadzane do tej samej postaci.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Reguły walidacji przesłanego pliku}
+  \label{tab:walidacja}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Reguła & Wartość & Kod błędu \\
+    \midrule
+    plik pusty & 0~B & 400 \\
+    maksymalny rozmiar pliku & 10~MB & 413 \\
+    dozwolone formaty (z~zawartości pliku) & JPEG, PNG & 415 \\
+    minimalna długość krótszego boku & 64~px & 422 \\
+    maksymalna długość dłuższego boku & 8000~px & 422 \\
+    maksymalna liczba pikseli & 40~Mpx & 422 \\
+    plik nie daje się zdekodować & -- & 400 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Współbieżność i~zarządzanie zasobami - Amila Amarasekara}\label{subsection:backend_wspolbieznosc}
+
+Usługa analizy (\texttt{AnalysisService}) wykonuje potok pod blokadą, dzięki czemu w~danej chwili trwa co najwyżej jedna analiza. Wynika to z~dwóch przyczyn. Po pierwsze, wyznaczanie map aktywacji wymaga dołączania do sieci funkcji przechwytujących aktywacje i~gradienty (ang. \emph{hooks}), a~sieci są współdzielone przez wszystkie żądania. Równoległe wykonanie dwóch analiz mogłoby prowadzić do pomieszania danych przechwyconych dla różnych zdjęć. Po drugie, cała analiza wykorzystuje jeden procesor graficzny, więc równoległe wykonanie nie skróciłoby łącznego czasu obliczeń. Kolejne żądania czekają na zwolnienie blokady, a~ich obsługa przebiega w~kolejności nadejścia. Usługa mierzy również czas analizy i~dołącza do odpowiedzi informacje diagnostyczne: czas przetwarzania, wymiary zdjęcia, informację, czy obszar tarczy został wykryty, oraz nazwę urządzenia obliczeniowego.
+
+\subsection{Struktura odpowiedzi - Amila Amarasekara}\label{subsection:backend_odpowiedz}
+
+Wynik potoku jest przekształcany do słownika, a~następnie weryfikowany przez schemat Pydantic \texttt{AnalysisResponse}. Dzięki temu odpowiedź, która nie spełnia kontraktu, np. zawiera prawdopodobieństwo spoza przedziału $[0, 1]$ lub nieznaną etykietę, powoduje błąd po stronie serwera, zamiast trafić do użytkownika. Najważniejsze pola odpowiedzi zestawiono w~tabeli~\ref{tab:odpowiedz}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Najważniejsze pola odpowiedzi \texttt{AnalysisResponse}}
+  \label{tab:odpowiedz}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth} X@{}}
+    \toprule
+    Pole & Zawartość \\
+    \midrule
+    \texttt{label}, \texttt{verdict} & wynik końcowy: \texttt{normal}, \texttt{early\_glaucoma} lub \texttt{advanced\_glaucoma}, oraz jego opis w~języku polskim \\
+    \texttt{stage1} & prawdopodobieństwo jaskry, próg, wyniki obu modeli klasyfikatora przesiewowego, informacja o~przypadku granicznym \\
+    \texttt{stage2} & prawdopodobieństwo stadium zaawansowanego, próg i~tryb, wyniki członków komitetu i~ich poszczególnych sieci, wkład grup danych wejściowych; \texttt{null} dla oka zdrowego \\
+    \texttt{confidence} & poziom pewności wyniku (wysoki, średni, niski) wraz z~powodami; \texttt{null} dla oka zdrowego \\
+    \texttt{biomarkers}, \texttt{rim\_profile} & miary geometryczne tarczy i~kielicha oraz grubość rąbka w~36 kierunkach \\
+    \texttt{explanations} & opis każdej mapy aktywacji: metoda, model, klasa docelowa, udział mapy w~obszarach kielicha, rąbka i~poza tarczą \\
+    \texttt{quality\_warnings} & ostrzeżenia automatycznej kontroli jakości zdjęcia \\
+    \texttt{roi\_box}, \texttt{roi\_status} & ramka obszaru tarczy w~pikselach oryginału i~sposób jej wyznaczenia \\
+    \texttt{images} & obrazy wynikowe w~kodowaniu Base64 wraz z~typem MIME każdego z~nich \\
+    \texttt{analysis} & czas przetwarzania, wymiary zdjęcia, urządzenie obliczeniowe \\
+    \texttt{disclaimer} & zastrzeżenie, że wynik nie stanowi diagnozy medycznej \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Obrazy wynikowe, czyli zdjęcie z~zaznaczonym obszarem tarczy, wycinek tarczy, nałożone maski segmentacji i~mapy aktywacji, są generowane na serwerze i~przesyłane w~tej samej odpowiedzi, zakodowane w~standardzie Base64. Rozważano również udostępnianie ich jako osobnych zasobów pod oddzielnymi adresami, jednak wymagałoby to przechowywania wyników na serwerze między żądaniami, co stoi w~sprzeczności z~bezstanową architekturą i~wymaganiem WN5. Kodowanie Base64 zwiększa rozmiar danych o~około jedną trzecią~\cite{rfc4648}, dlatego ograniczono go w~inny sposób: zdjęcia i~mapy aktywacji są kodowane w~formacie JPEG z~jakością 85, binarna maska naczyń w~bezstratnym formacie PNG, a~obrazy przedstawiające całe zdjęcie są zmniejszane tak, aby dłuższy bok nie przekraczał 1024~pikseli. Typ MIME każdego obrazu jest podawany w~odpowiedzi, dzięki czemu aplikacja kliencka może bezpośrednio utworzyć z~niego adres \texttt{data:}. Rozmiar odpowiedzi podano w~podrozdziale~\ref{section:testy_app}.
+
+%% ------------------------------------------------------------
+\section{Implementacja części klienckiej - Amila Amarasekara}\label{section:frontend}
+
+\subsection{Struktura aplikacji i~zarządzanie stanem - Amila Amarasekara}\label{subsection:frontend_stan}
+
+Aplikację kliencką zbudowano z~komponentów React odpowiadających kolejnym elementom interfejsu: nagłówka ze stanem serwera, karty wyboru zdjęcia, widoku postępu analizy, widoku wyników i~widoku błędu. Stan całej aplikacji jest przechowywany w~głównym komponencie \texttt{App} i~modelowany jako skończony automat stanów, zapisany w~języku TypeScript jako unia rozłączna (listing~\ref{lst:phase}). Każdy stan niesie tylko te dane, które są w~nim potrzebne, np. wynik analizy istnieje wyłącznie w~stanie \texttt{done}. Kompilator wymusza więc obsługę wszystkich przypadków i~uniemożliwia odwołanie się do wyniku, zanim analiza się zakończy.
+
+\begin{lstlisting}[language=TypeScript, caption={Stany aplikacji klienckiej (fragment pliku \texttt{src/App.tsx})}, label={lst:phase}]
+type Phase =
+  | { kind: 'idle' }                     // waiting for a photo
+  | { kind: 'selected' }                 // preview, mode switch, "Analyze image"
+  | { kind: 'analyzing' }                // request in progress
+  | { kind: 'done'; result: AnalysisResponse }
+  | { kind: 'error'; message: string; retryable: boolean }
+\end{lstlisting}
+
+Przejścia między stanami są następujące. Wybranie pliku przenosi aplikację ze stanu \texttt{idle} do \texttt{selected}, o~ile plik przejdzie wstępną walidację, a~w~przeciwnym razie do stanu \texttt{error}. Uruchomienie analizy przenosi ją do stanu \texttt{analyzing}, a~odpowiedź serwera do stanu \texttt{done} albo \texttt{error}. Z~każdego stanu można wrócić do stanu początkowego. Analizę można anulować za pomocą obiektu \texttt{AbortController}, który przerywa trwające żądanie. Podgląd zdjęcia wyświetlany jest z~adresu utworzonego funkcją \texttt{URL.createObjectURL}, a~adres ten jest zwalniany przy zmianie zdjęcia, aby kolejne wybrane pliki nie pozostawały w~pamięci przeglądarki. Zmiany stanu są animowane za pomocą interfejsu View Transitions~\cite{viewtransitions}: wspólny element, czyli pasek sześciu kroków potoku, płynnie przechodzi między widokami. Gdy użytkownik włączy w~systemie operacyjnym ograniczenie animacji, zmiany następują natychmiast.
+
+\subsection{Komunikacja z~serwerem - Amila Amarasekara}\label{subsection:frontend_api}
+
+Całą komunikację z~serwerem zamknięto w~jednym module (\texttt{src/services/api.ts}), a~typy odpowiedzi (\texttt{src/types/api.ts}) odwzorowują schematy Pydantic serwera pole po polu. Adres serwera jest odczytywany ze zmiennej środowiskowej \texttt{VITE\_API\_URL} w~czasie budowania aplikacji, dzięki czemu ten sam kod łączy się z~serwerem lokalnym podczas prac deweloperskich i~z~serwerem na platformie Modal w~wersji produkcyjnej.
+
+Przed wysłaniem pliku aplikacja sprawdza jego typ i~rozszerzenie, a~także to, czy nie jest pusty lub większy niż 10~MB. Pozwala to od razu odrzucić oczywiście niepoprawne pliki bez wysyłania ich na serwer. Walidacja ta jest jedynie udogodnieniem dla użytkownika, a~nie zabezpieczeniem: ostateczną weryfikację zawsze wykonuje serwer (podrozdział~\ref{subsection:backend_walidacja}). Funkcję wysyłającą zdjęcie przedstawiono na listingu~\ref{lst:analyze_client}. Żądanie ma limit czasu wynoszący 240~s, dobrany tak, aby obejmował zimny start kontenera i~samą analizę. Sygnał limitu czasu jest łączony z~sygnałem anulowania przez użytkownika, a~oba przypadki są rozróżniane: anulowanie nie jest pokazywane jako błąd, natomiast przekroczenie czasu i~brak połączenia otrzymują własne komunikaty. Kody błędów HTTP są tłumaczone na zrozumiałe komunikaty w~języku interfejsu.
+
+\begin{lstlisting}[language=TypeScript, caption={Wysłanie zdjęcia do analizy (fragment pliku \texttt{src/services/api.ts})}, label={lst:analyze_client}]
+export async function analyzeImage(file: File, mode: AnalysisMode = 'default',
+                                   signal?: AbortSignal): Promise<AnalysisResponse> {
+  const body = new FormData()
+  body.append('file', file)
+
+  const timeout = AbortSignal.timeout(ANALYZE_TIMEOUT_MS)          // 240 s
+  const combined = signal ? AbortSignal.any([signal, timeout]) : timeout
+
+  let response: Response
+  try {
+    response = await fetch(`${API_URL}/analyze?mode=${mode}`,
+                           { method: 'POST', body, signal: combined })
+  } catch (error) {
+    if (signal?.aborted) throw error        // cancelled by the user
+    if (timeout.aborted) throw new ApiError(STATUS_MESSAGES[504], 504)
+    throw new ApiError("Can't reach the analysis server. ...")
+  }
+  if (!response.ok) {
+    throw new ApiError(STATUS_MESSAGES[response.status] ?? `Unexpected server error
+                       (${response.status}).`, response.status)
+  }
+  return (await response.json()) as AnalysisResponse
+}
+\end{lstlisting}
+
+Aby ograniczyć odczuwalny czas zimnego startu, hak \texttt{useApiStatus} wysyła żądanie \texttt{GET /health} natychmiast po otwarciu strony i~ponawia je do czterech razy co 3~s. Kontener uruchamia się więc w~czasie, w~którym użytkownik wybiera zdjęcie, a~w~nagłówku strony wyświetlany jest stan serwera: budzenie, gotowość albo brak połączenia.
+
+\subsection{Prezentacja wyników - Amila Amarasekara}\label{subsection:frontend_wyniki}
+
+Widok wyników (\texttt{ResultsView}) zbudowano wokół zasady, że użytkownik najpierw widzi odpowiedź, a~dopiero potem jej uzasadnienie. Na górze znajduje się karta werdyktu, której kolor zależy od wyniku (zielony dla oka zdrowego, bursztynowy dla jaskry wczesnej, czerwony dla zaawansowanej), z~plakietką poziomu pewności i~najważniejszymi liczbami: prawdopodobieństwami obu etapów klasyfikacji z~progami oraz wartością vCDR. Poniżej, jeśli wystąpiły, wyświetlane są ostrzeżenia kontroli jakości zdjęcia. Dalsza część widoku pokazuje sześć kroków potoku w~kolejności ich wykonywania: obszar tarczy nerwu wzrokowego, naczynia krwionośne, tarczę i~kielich, klasyfikację przesiewową, klasyfikację stadium oraz mapy aktywacji. Kolor werdyktu stosowany jest wyłącznie w~karcie werdyktu i~przy krokach, które o~nim zdecydowały, a~pozostałe elementy są neutralne, co kieruje uwagę użytkownika na to, co rzeczywiście wpłynęło na wynik. Dla oka zdrowego krok klasyfikacji stadium jest oznaczony jako niewykonany, ponieważ potok go nie uruchamia.
+
+Kroki potoku można oglądać na dwa sposoby. Tryb prezentacji (\emph{Walkthrough}) pokazuje jeden krok naraz w~postaci slajdu z~dużym obrazem, miniaturami pozostałych obrazów i~listą faktów, a~pasek sześciu kroków służy w~nim jako nawigacja. Tryb pełnego raportu (\emph{Full report}) pokazuje wszystkie kroki jednocześnie, jeden pod drugim, i~jest wygodniejszy przy samodzielnej analizie wyniku. Każdy obraz można powiększyć w~oknie dialogowym, w~którym strzałki przełączają kolejne obrazy w~kolejności kroków potoku.
+
+Wartości liczbowe przedstawiono za pomocą komponentów graficznych przygotowanych specjalnie dla aplikacji:
+\begin{itemize}
+  \item pasek prawdopodobieństwa z~zaznaczonym progiem decyzyjnym, z~którego od razu widać, jak daleko od progu znalazł się wynik,
+  \item pasek wyniku każdego członka komitetu klasyfikatorów stadium z~zaznaczonym zakresem wyników jego pięciu sieci, obrazującym ich zgodność,
+  \item dwukierunkowe słupki wkładu grup danych wejściowych (obrazu barwnego, naczyń, tarczy i~kielicha, cech geometrycznych), w~których kolor wskazuje, czy dana informacja przesuwa wynik w~stronę stadium wczesnego, czy zaawansowanego,
+  \item wykres grubości rąbka nerwowo-siatkówkowego w~funkcji kąta, rysowany jako grafika SVG, z~zaznaczonymi sektorami górnym i~dolnym oraz najcieńszym miejscem rąbka,
+  \item słupki udziału mapy aktywacji w~obszarach kielicha, rąbka i~poza tarczą, zestawione z~powierzchnią tych obszarów.
+\end{itemize}
+
+\subsection{Objaśnienia parametrów - Amila Amarasekara}\label{subsection:frontend_objasnienia}
+
+Aby wynik był zrozumiały dla wszystkich grup odbiorców, każdy prezentowany parametr ma przycisk informacyjny, który otwiera dymek z~objaśnieniem. Objaśnienia 19 pojęć, takich jak vCDR, reguła ISNT, prawdopodobieństwo stadium zaawansowanego czy mapa aktywacji, zgromadzono w~jednym pliku (\texttt{src/lib/glossary.ts}). Każde z~nich składa się z~trzech części: opisu, czym jest dana wartość, wskazówek, jak ją odczytywać, wraz z~orientacyjnymi wartościami klinicznymi tam, gdzie takie istnieją, oraz zastrzeżeń. Przykładowo objaśnienie współczynnika vCDR podaje typowe wartości dla oczu zdrowych, wartości uznawane za podejrzane (podrozdział~\ref{subsection:diagnostyka}) oraz informację, że duża tarcza naturalnie ma duży kielich, więc sam wysoki vCDR nie przesądza o~chorobie. Te same teksty są wykorzystywane w~trzech miejscach: w~dymkach, w~zwijanej sekcji objaśnień pod raportem i~w~dodatku raportu PDF. Dzięki temu treść objaśnień jest spójna, a~jej zmiana wymaga edycji tylko jednego pliku. Dla oka zdrowego objaśnienia pojęć dotyczących wyłącznie klasyfikacji stadium są pomijane.
+
+\subsection{Raport PDF - Amila Amarasekara}\label{subsection:frontend_pdf}
+
+Raport PDF jest generowany w~całości w~przeglądarce za pomocą biblioteki jsPDF~\cite{jspdf}, bez udziału serwera. Rozwiązanie to nie wymaga przechowywania wyników ani dodatkowego punktu końcowego API, a~raport powstaje z~danych, które przeglądarka już ma. Biblioteka jest wczytywana dynamicznie dopiero przy pierwszym eksporcie, dzięki czemu nie zwiększa rozmiaru kodu pobieranego przy otwarciu strony. Raport ma format A4 i~zawiera nagłówek z~datą, werdykt w~kolorze wyniku z~najważniejszymi liczbami i~ostrzeżeniami jakości, ramkę z~zastrzeżeniem, opis sześciu kroków potoku z~obrazami ułożonymi w~siatce trzech kolumn wraz z~podpisami oraz dodatek z~objaśnieniami parametrów. Na każdej stronie znajduje się stopka z~zastrzeżeniem i~numerem strony. Treść raportu jest budowana z~tych samych struktur danych co widok wyników, więc raport i~interfejs nie mogą się od siebie różnić. Standardowe czcionki formatu PDF obsługują jedynie znaki z~kodowania Windows-1252, dlatego nieliczne symbole spoza tego zakresu, np. $\geq$, są przed zapisem zastępowane odpowiednikami tekstowymi.
+
+\subsection{Dostępność i~responsywność - Amila Amarasekara}\label{subsection:frontend_dostepnosc}
+
+Przy implementacji interfejsu uwzględniono zalecenia dotyczące dostępności treści internetowych WCAG~\cite{wcag22}. Po wyświetleniu wyników fokus klawiatury przenoszony jest na nagłówek werdyktu, dzięki czemu czytnik ekranu od razu go odczytuje, a~użytkownik klawiatury zaczyna nawigację od wyniku. Paski prawdopodobieństw mają rolę \texttt{meter} oraz tekstowy opis wartości i~progu. Okno powiększenia obrazu przechwytuje fokus i~zwraca go do elementu, z~którego zostało otwarte, a~dymki z~objaśnieniami można otwierać i~zamykać z~klawiatury. Animacje, takie jak animacja skanowania obrazu czy liczniki wartości, są wyłączane, gdy użytkownik włączy w~systemie ograniczenie ruchu. Aplikacja ma motyw jasny i~ciemny oparty na zmiennych CSS. Domyślnie stosowany jest motyw systemowy, a~wybór użytkownika jest zapamiętywany w~pamięci lokalnej przeglądarki. Układ strony dostosowuje się do szerokości ekranu i~na telefonach o~szerokości 375~px nie wymaga przewijania w~poziomie.
+
+%% ------------------------------------------------------------
+\section{Interfejs użytkownika - Amila Amarasekara}\label{section:interfejs}
+
+W~niniejszym podrozdziale przedstawiono najważniejsze widoki interfejsu i~decyzje projektowe, które za nimi stoją. Interfejs przygotowano w~języku angielskim. Przedstawione zrzuty ekranu wykonano w~aplikacji połączonej z~serwerem produkcyjnym na platformie Modal. Do ich wykonania użyto trzech rzeczywistych zdjęć dna oka, dla których aplikacja zwróciła wyniki odpowiadające wszystkim trzem możliwym werdyktom: zdjęcia o~wymiarach $2048 \times 1369$~px z~jaskrą zaawansowaną, zdjęcia $512 \times 512$~px z~jaskrą wczesną oraz zdjęcia $1200 \times 1200$~px oka zdrowego.
+
+\subsection*{Ekran startowy i~wybór zdjęcia}
+
+Ekran startowy (rysunek~\ref{fig:ui_start}) zawiera krótki opis działania aplikacji, pasek sześciu kroków potoku, który zapowiada, przez jakie etapy przeprowadzi użytkownika analiza, oraz pole wyboru zdjęcia obsługujące przeciąganie pliku. W~nagłówku widoczny jest stan serwera, a~pod polem wyboru informacja, że aplikacja jest demonstratorem badawczym i~nie przechowuje zdjęć.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_start.png}
+  \caption{Ekran startowy aplikacji}
+  \label{fig:ui_start}
+\end{figure}
+
+Po wybraniu zdjęcia (rysunek~\ref{fig:ui_wybrane}) wyświetlany jest jego podgląd z~nazwą, rozmiarem i~wymiarami w~pikselach oraz przełącznik progu klasyfikatora stadium. Pod przełącznikiem wyświetlany jest opis wybranego progu: próg standardowy (50\%) ustalono przed testami modeli, a~próg przesiewowy (41\%) częściej rozpoznaje stadium zaawansowane kosztem większej liczby fałszywych alarmów. Dla zdjęć o~dłuższym boku nie większym niż 350~pikseli wyświetlana jest dodatkowo informacja, że zostaną one potraktowane jako gotowy wycinek tarczy nerwu wzrokowego.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_wybrane.png}
+  \caption{Widok po wybraniu zdjęcia: podgląd, przełącznik progu i~przycisk uruchomienia analizy}
+  \label{fig:ui_wybrane}
+\end{figure}
+
+\subsection*{Widok postępu analizy}
+
+Serwer odpowiada jednorazowo, po zakończeniu całej analizy, więc aplikacja kliencka nie zna rzeczywistego postępu obliczeń. Mimo to, zgodnie z~zasadą widoczności stanu systemu~\cite{nielsen1994heuristics}, użytkownik nie powinien pozostawać bez informacji. Widok postępu (rysunek~\ref{fig:ui_ladowanie}) pokazuje więc kolejne kroki potoku w~ich rzeczywistej kolejności, w~typowym tempie około 1,5~s na krok, wraz z~licznikiem sekund i~animacją skanowania zdjęcia. Opis pod licznikiem wyjaśnia wprost, że kroki pokazują kolejność obliczeń, a~serwer odpowie po ich zakończeniu. Jeżeli analiza trwa dłużej niż 10~s, co zwykle oznacza zimny start, pojawia się informacja, że serwer jest uruchamiany i~wczytuje modele, a~pierwsza analiza po przerwie może potrwać do minuty.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_ladowanie.png}
+  \caption{Widok postępu analizy}
+  \label{fig:ui_ladowanie}
+\end{figure}
+
+\subsection*{Werdykt i~prezentacja krok po kroku}
+
+Po zakończeniu analizy wyświetlana jest karta werdyktu, a~pod nią prezentacja wyników krok po kroku (rysunek~\ref{fig:ui_walkthrough}). Na rysunku~\ref{fig:ui_walkthrough_staging} pokazano slajd klasyfikacji stadium, na którym widać wynik komitetu z~progiem decyzyjnym, plakietkę pewności wraz z~jej uzasadnieniem, wyniki obu członków komitetu z~rozrzutem ich sieci oraz wkład poszczególnych grup danych wejściowych.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_walkthrough.png}
+  \caption{Karta werdyktu i~pierwszy krok prezentacji wyników (przypadek jaskry zaawansowanej)}
+  \label{fig:ui_walkthrough}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_walkthrough_staging.png}
+  \caption{Slajd klasyfikacji stadium w~trybie prezentacji}
+  \label{fig:ui_walkthrough_staging}
+\end{figure}
+
+\subsection*{Pełny raport}
+
+W~trybie pełnego raportu wszystkie kroki potoku są wyświetlane jeden pod drugim, a~numer kroku i~linia łącząca kroki podkreślają ich kolejność. Na rysunku~\ref{fig:ui_raport_tarcza} przedstawiono krok segmentacji tarczy i~kielicha z~wartością vCDR na tle paska, pozostałymi miarami geometrycznymi, wynikiem kontroli jakości i~wykresem grubości rąbka, a~na rysunku~\ref{fig:ui_raport_mapy} krok map aktywacji z~galerią map i~ich udziałem w~poszczególnych obszarach tarczy.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_raport_krok3.png}
+  \caption{Krok segmentacji tarczy i~kielicha w~pełnym raporcie}
+  \label{fig:ui_raport_tarcza}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_raport_krok6.png}
+  \caption{Krok map aktywacji w~pełnym raporcie}
+  \label{fig:ui_raport_mapy}
+\end{figure}
+
+Wynik dla jaskry wczesnej przedstawiono na rysunku~\ref{fig:ui_wczesna}. Karta werdyktu i~krok klasyfikacji stadium mają wówczas kolor bursztynowy. W~przedstawionym przykładzie prawdopodobieństwo stadium zaawansowanego (11,6\%) znalazło się wyraźnie poniżej progu i~oba modele komitetu wskazały stadium wczesne, ale wyniki pięciu sieci jednego z~nich były mocno rozrzucone. Aplikacja obniżyła więc poziom pewności do średniego i~podała tę przyczynę pod plakietką.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_wczesna.png}
+  \caption{Karta werdyktu i~krok klasyfikacji stadium dla jaskry wczesnej}
+  \label{fig:ui_wczesna}
+\end{figure}
+
+Wynik dla oka zdrowego przedstawiono na rysunku~\ref{fig:ui_zdrowe}. Karta werdyktu nie zawiera wówczas prawdopodobieństwa stadium ani plakietki pewności, a~krok klasyfikacji stadium jest wyszarzony i~oznaczony jako niewykonany. W~tym przykładzie wynik klasyfikatora przesiewowego (29,0\%) znalazł się w~odległości mniejszej niż 10 punktów procentowych od progu, co aplikacja sygnalizuje dopiskiem przy podjętej decyzji.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_zdrowe.png}
+  \caption{Karta werdyktu i~kroki klasyfikacji dla oka zdrowego}
+  \label{fig:ui_zdrowe}
+\end{figure}
+
+\subsection*{Objaśnienia, raport PDF i~pozostałe widoki}
+
+Przykład dymku z~objaśnieniem parametru pokazano na rysunku~\ref{fig:ui_popover}. Rysunek~\ref{fig:ui_ciemny_mobile} przedstawia widok wyników w~motywie ciemnym oraz na ekranie telefonu, a~rysunek~\ref{fig:ui_blad} widok błędu wyświetlany po wybraniu pliku w~nieobsługiwanym formacie.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{img/app_popover.png}
+  \caption{Dymek z~objaśnieniem współczynnika vCDR}
+  \label{fig:ui_popover}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.68\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/app_ciemny.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/app_mobile.png}
+  \end{minipage}
+  \caption{Widok wyników w~motywie ciemnym (po lewej) i~na ekranie telefonu (po prawej)}
+  \label{fig:ui_ciemny_mobile}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/app_blad.png}
+  \caption{Widok błędu po wybraniu pliku w~nieobsługiwanym formacie}
+  \label{fig:ui_blad}
+\end{figure}
+
+%% ------------------------------------------------------------
+\section{Wdrożenie - Amila Amarasekara}\label{section:wdrozenie}
+
+\subsection{Wdrożenie części serwerowej - Amila Amarasekara}\label{subsection:wdrozenie_modal}
+
+Wdrożenie serwera na platformie Modal opisano w~kodzie, w~pliku \texttt{backend/modal\_app.py}. Platforma buduje na tej podstawie obraz kontenera: system Debian z~interpreterem Python 3.12, biblioteki systemowe wymagane przez OpenCV oraz pakiety języka Python w~wersjach przypiętych do tych, które zweryfikowano lokalnie. Do obrazu dołączany jest kod serwera, ale nie wagi modeli. Wagi przechowywane są w~trwałym wolumenie \texttt{glaucoma-models-final}, przesłanym jednorazowo poleceniem \texttt{modal volume put} i~montowanym w~kontenerze jako katalog \texttt{/models}. Oddzielenie wag od kodu ma kilka zalet: obraz kontenera jest mały i~szybko się buduje, wagi nie trafiają do repozytorium kodu ani do publicznie dostępnych plików, a~modele można podmienić bez zmiany kodu, ponownie wdrażając jedynie aplikację.
+
+Konfigurację klasy obsługującej żądania przedstawiono na listingu~\ref{lst:modal}, a~znaczenie jej parametrów w~tabeli~\ref{tab:modal_config}. Metoda oznaczona dekoratorem \texttt{@modal.enter()} wykonywana jest raz, przy starcie kontenera, i~wczytuje wszystkie modele na procesor graficzny. Jej czas stanowi główną część kosztu zimnego startu. Metoda oznaczona dekoratorem \texttt{@modal.asgi\_app()} zwraca aplikację FastAPI, którą platforma udostępnia pod stałym, publicznym adresem HTTPS.
+
+\begin{lstlisting}[language=Python, caption={Konfiguracja wdrożenia na platformie Modal (fragment pliku \texttt{backend/modal\_app.py})}, label={lst:modal}]
+@app.cls(
+    image=image,
+    gpu="T4",
+    volumes={"/models": models_volume},
+    min_containers=0,     # scale to zero: no GPU cost while nobody uses the app
+    max_containers=1,     # cost cap: never more than one GPU container
+    scaledown_window=120,
+    timeout=300,
+    memory=16384,
+)
+@modal.concurrent(max_inputs=4)
+class Api:
+    @modal.enter()
+    def load_models(self):
+        from app.main import app as fastapi_app
+        fastapi_app.state.analysis_service = AnalysisService(GlaucomaPipeline())
+        self.fastapi_app = fastapi_app
+
+    @modal.asgi_app()
+    def web(self):
+        return self.fastapi_app
+\end{lstlisting}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Parametry wdrożenia serwera na platformie Modal}
+  \label{tab:modal_config}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    Parametr & Wartość & Uzasadnienie \\
+    \midrule
+    \texttt{gpu} & T4 (16~GB) & najtańszy procesor graficzny platformy, którego pamięć mieści wszystkie modele wraz z~obliczeniami map aktywacji \\
+    \texttt{min\_containers} & 0 & skalowanie do zera: brak kosztów, gdy nikt nie korzysta z~aplikacji \\
+    \texttt{max\_containers} & 1 & górne ograniczenie kosztów; analizy i~tak są wykonywane pojedynczo \\
+    \texttt{scaledown\_window} & 120~s & czas utrzymywania kontenera po ostatnim żądaniu; kompromis między kosztem a~liczbą zimnych startów \\
+    \texttt{timeout} & 300~s & maksymalny czas obsługi żądania przez platformę \\
+    \texttt{memory} & 16~GB & pamięć operacyjna, przez którą przy wczytywaniu przechodzą punkty kontrolne modeli \\
+    \texttt{max\_inputs} & 4 & kontener przyjmuje kilka żądań naraz, więc \texttt{GET /health} i~żądania oczekujące nie są blokowane; same analizy serializuje blokada \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Wdrożenie wykonywane jest poleceniem \texttt{modal deploy backend/modal\_app.py}, a~polecenie \texttt{modal serve} uruchamia tymczasową wersję deweloperską pod osobnym adresem, przeładowywaną po każdej zmianie kodu. Plik wdrożenia zawiera również funkcję pomiarową, która na docelowym procesorze graficznym mierzy czas wczytywania modeli, czas analizy oraz szczytowe zużycie pamięci GPU i~pamięci operacyjnej. Wyniki tych pomiarów przedstawiono w~podrozdziale~\ref{section:testy_app}.
+
+\subsection{Wdrożenie części klienckiej - Amila Amarasekara}\label{subsection:wdrozenie_vercel}
+
+Projekt na platformie Vercel połączono z~repozytorium w~serwisie GitHub. Każda zmiana w~gałęzi \texttt{main} powoduje automatyczne zbudowanie aplikacji poleceniem \texttt{npm run build}, które najpierw sprawdza typy kompilatorem TypeScript, a~następnie buduje pliki produkcyjne narzędziem Vite, oraz opublikowanie wyniku pod adresem produkcyjnym. Adres serwera API przekazywany jest w~zmiennej środowiskowej \texttt{VITE\_API\_URL} ustawionej w~konfiguracji projektu. W~pliku \texttt{vercel.json} skonfigurowano nagłówki odpowiedzi HTTP: \texttt{X-Content-Type-Options: nosniff}, \texttt{Referrer-Policy: no-referrer} i~\texttt{X-Frame-Options: DENY}, które zabraniają przeglądarce zgadywania typu plików, przekazywania adresu strony innym serwisom i~osadzania aplikacji w~ramkach innych stron. Pliki w~katalogu \texttt{/assets}, których nazwy zawierają skrót zawartości, mają ustawiony nagłówek pozwalający przeglądarce przechowywać je w~pamięci podręcznej przez rok.
+
+Aplikacja kliencka i~serwer API działają pod różnymi domenami, dlatego przeglądarka stosuje wobec żądań do API mechanizm CORS (ang. \emph{Cross-Origin Resource Sharing})~\cite{mdn_cors}. Serwer zezwala na żądania \texttt{GET} i~\texttt{POST} wyłącznie z~jawnie wymienionych domen: domeny produkcyjnej aplikacji na platformie Vercel oraz lokalnych adresów serwera deweloperskiego. Dodanie nowej domeny aplikacji klienckiej wymaga więc dopisania jej do listy i~ponownego wdrożenia serwera.
+
+\subsection{Proces wydawania nowej wersji - Amila Amarasekara}\label{subsection:wdrozenie_proces}
+
+Prace rozwojowe prowadzone były w~osobnej gałęzi repozytorium, a~do gałęzi \texttt{main}, z~której wdraża platforma Vercel, zmiany trafiały po zakończeniu i~sprawdzeniu danej funkcji. Wydanie nowej wersji przebiega w~ustalonej kolejności:
+\begin{enumerate}
+  \item jeżeli zmienił się kod serwera lub wagi modeli, wagi przesyłane są do wolumenu, a~serwer jest ponownie wdrażany poleceniem \texttt{modal deploy},
+  \item zmiany zatwierdzane są w~gałęzi roboczej i~scalane z~gałęzią \texttt{main},
+  \item platforma Vercel automatycznie buduje i~publikuje nową wersję aplikacji klienckiej.
+\end{enumerate}
+Kolejność ma znaczenie przy zmianach kontraktu API: nowa wersja aplikacji klienckiej może oczekiwać pól, których stary serwer nie zwraca, dlatego serwer wdrażany jest jako pierwszy. Po podmianie wag ponowne wdrożenie jest konieczne także wtedy, gdy kod się nie zmienił, ponieważ działający kontener przechowuje w~pamięci wcześniej wczytane modele.
+
+\subsection{Koszty utrzymania - Amila Amarasekara}\label{subsection:wdrozenie_koszty}
+
+Aplikacja kliencka korzysta z~darmowego planu platformy Vercel. Na platformie Modal wykorzystywany jest plan Starter, który obejmuje miesięczną pulę darmowych kredytów obliczeniowych o~wartości 30~USD~\cite{modal_pricing}. Koszt działania serwera zależy od łącznego czasu pracy kontenera z~procesorem graficznym, na który składają się zimne starty, same analizy oraz okres 120~s utrzymywania kontenera po ostatnim żądaniu. Przy skalowaniu do zera i~ograniczeniu do jednego kontenera koszt rośnie proporcjonalnie do faktycznego wykorzystania aplikacji, a~przy ruchu typowym dla demonstratora mieści się w~darmowej puli kredytów.
+
+%% ------------------------------------------------------------
+\section{Bezpieczeństwo i~ochrona danych - Amila Amarasekara}\label{section:bezpieczenstwo}
+
+Aplikacja jest publicznie dostępna, ale przewidywany ruch jest niewielki, dlatego zastosowano zabezpieczenia proporcjonalne do skali projektu. Obejmują one:
+\begin{itemize}
+  \item weryfikację rzeczywistego formatu pliku oraz limity jego rozmiaru, wymiarów i~liczby pikseli (podrozdział~\ref{subsection:backend_walidacja}),
+  \item limit czasu analizy po stronie serwera i~platformy oraz limit czasu żądania po stronie klienta,
+  \item ograniczenie liczby kontenerów z~procesorem graficznym do jednego, które chroni przed niekontrolowanym wzrostem kosztów, np. w~wyniku masowego wywoływania API,
+  \item ograniczenie CORS do znanych domen,
+  \item nagłówki bezpieczeństwa HTTP aplikacji klienckiej,
+  \item brak trwałego zapisu danych: przesłany plik jest usuwany od razu po wczytaniu, zdjęcie przetwarzane jest wyłącznie w~pamięci, a~w~logach serwera zapisywane są jedynie informacje o~błędach, nigdy treść obrazu.
+\end{itemize}
+
+Należy podkreślić, że mechanizm CORS nie jest mechanizmem kontroli dostępu. Ogranicza on jedynie możliwość odczytu odpowiedzi przez skrypty uruchomione na innych stronach w~przeglądarce~\cite{mdn_cors}, ale nie blokuje bezpośrednich wywołań API, np. z~poziomu skryptu. Świadomie zrezygnowano z~uwierzytelniania użytkowników, zabezpieczeń CAPTCHA i~ograniczania liczby żądań (ang. \emph{rate limiting}). Przy obecnej skali projektu koszt ich wdrożenia i~utrudnienie korzystania z~aplikacji przeważałyby nad korzyściami, a~skutki ewentualnego nadużycia ogranicza limit jednego kontenera. W~razie wystąpienia nadużyć zabezpieczenia te można dodać bez zmiany architektury.
+
+Zdjęcia dna oka mogą stanowić dane dotyczące zdrowia w~rozumieniu RODO~\cite{rodo}, które należą do szczególnych kategorii danych osobowych. Aplikacja nie zbiera danych identyfikujących użytkownika ani pacjenta, nie przechowuje zdjęć ani wyników i~nie wymaga zakładania konta, co ogranicza ryzyko związane z~ich przetwarzaniem. Mimo to wykorzystanie aplikacji ze zdjęciami rzeczywistych pacjentów poza celami badawczymi wymagałoby ustalenia podstawy prawnej przetwarzania i~umowy z~dostawcami infrastruktury. Ponadto oprogramowanie przeznaczone do wspomagania decyzji diagnostycznych może podlegać przepisom o~wyrobach medycznych~\cite{mdr2017}. Opracowana aplikacja jest demonstratorem badawczym i~nie jest wyrobem medycznym (podrozdział~\ref{section:cel}), dlatego zastrzeżenie, że wynik nie stanowi diagnozy i~nie zastępuje badania okulistycznego, umieszczono w~interfejsie, w~każdej odpowiedzi API, w~dokumentacji API i~na każdej stronie raportu PDF.
+
+%% ------------------------------------------------------------
+%% ------------------------------------------------------------
+\section{Testy i~weryfikacja - Amila Amarasekara}\label{section:testy_app}
+
+Weryfikację aplikacji przeprowadzono na czterech poziomach. Sprawdzono zgodność wyników serwera z~oryginalnym kodem potoku, kontrakt API w~testach automatycznych, zachowanie wdrożonego serwera wobec różnorodnych plików wraz z~jego wydajnością oraz działanie interfejsu w~przeglądarce. Żaden z~tych testów nie ocenia poprawności medycznej wyników, którą omówiono w~rozdziale~\ref{chapter:wyniki}. Ich celem jest potwierdzenie, że aplikacja wiernie i~niezawodnie udostępnia działanie potoku.
+
+\subsection{Zdjęcia testowe - Amila Amarasekara}\label{subsection:testy_zdjecia}
+
+Wszystkie testy przeprowadzono na rzeczywistych zdjęciach dna oka. Przygotowano dziewięć zdjęć, po trzy opisane jako oko zdrowe, jaskra wczesna i~jaskra zaawansowana. Siedem z~nich ma wymiary $512 \times 512$~px i~zapisano je w~formacie JPEG lub PNG. Dwa pozostałe pozwalają sprawdzić obsługę większych plików: zdjęcie JPEG o~wymiarach $2048 \times 1369$~px oraz zdjęcie PNG o~wymiarach $1200 \times 1200$~px z~kanałem przezroczystości. Wyniki zwrócone dla tych zdjęć przez wdrożony serwer w~trybie standardowym zestawiono w~tabeli~\ref{tab:zdjecia_testowe}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Zdjęcia testowe i~wyniki zwrócone dla nich przez wdrożony serwer w~trybie standardowym}
+  \label{tab:zdjecia_testowe}
+  \begin{tabular}{@{}cllrrrl@{}}
+    \toprule
+    Nr & Opis & Plik & P(jaskra) & P(zaaw.) & vCDR & Wynik (pewność) \\
+    \midrule
+    1 & zdrowe & PNG $1200 \times 1200$ & 29,0\% & -- & 0,583 & oko zdrowe \\
+    2 & zdrowe & PNG $512 \times 512$ & 1,8\% & -- & 0,476 & oko zdrowe \\
+    3 & zdrowe & PNG $512 \times 512$ & 5,5\% & -- & 0,506 & oko zdrowe \\
+    \midrule
+    4 & wczesna & PNG $512 \times 512$ & 62,6\% & 11,6\% & 0,555 & wczesna (średnia) \\
+    5 & wczesna & JPEG $512 \times 512$ & 98,4\% & 20,6\% & 0,677 & wczesna (średnia) \\
+    6 & wczesna & JPEG $512 \times 512$ & 87,1\% & 45,8\% & 0,636 & wczesna (niska) \\
+    \midrule
+    7 & zaawansowana & JPEG $2048 \times 1369$ & 99,6\% & 58,5\% & 0,714 & zaawansowana (niska) \\
+    8 & zaawansowana & PNG $512 \times 512$ & 91,7\% & 97,0\% & 0,747 & zaawansowana (wysoka) \\
+    9 & zaawansowana & JPEG $512 \times 512$ & 99,2\% & 96,0\% & 0,710 & zaawansowana (wysoka) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+W~tabeli P(jaskra) oznacza wynik klasyfikatora przesiewowego (próg 35,8\%), a~P(zaaw.) prawdopodobieństwo stadium zaawansowanego zwrócone przez komitet (próg 50\% w~trybie standardowym i~41\% w~trybie przesiewowym). Wszystkie zdjęcia otrzymały wynik zgodny z~opisem, a~w~zestawie wystąpiły obie ścieżki analizy i~wszystkie trzy poziomy pewności. Trzy zdjęcia mają cechy szczególnie przydatne w~testach. Prawdopodobieństwo stadium zaawansowanego dla zdjęcia nr~6 (45,8\%) leży pomiędzy progami obu trybów, więc o~jego wyniku decyduje wybrany tryb. Wynik klasyfikatora przesiewowego dla zdjęcia nr~1 (29,0\%) leży bliżej niż 10 punktów procentowych od progu, dlatego aplikacja oznacza go jako graniczny. Zdjęcie nr~7 jest największe w~zestawie, a~jego prawdopodobieństwo stadium zaawansowanego jest bliskie progowi, co daje niski poziom pewności. Tak mały zbiór nie pozwala oceniać skuteczności klasyfikacji, ale wystarcza do sprawdzenia, czy aplikacja poprawnie obsługuje każdą ścieżkę analizy i~każdy rodzaj wyniku.
+
+\subsection{Zgodność z~oryginalnym potokiem - Amila Amarasekara}\label{subsection:testy_zgodnosc}
+
+Przeniesienie kodu potoku do modułów serwera niesie ryzyko subtelnych błędów, np. innej metody interpolacji przy zmianie rozmiaru obrazu, innej kolejności kanałów lub innej normalizacji, które nie powodują błędu wykonania, ale zmieniają wynik. Aby je wykluczyć (wymaganie WN3), przygotowano skrypt \texttt{compare\_with\_final.py}. Wczytuje on sieci raz, a~następnie przekazuje to samo zdekodowane zdjęcie i~te same sieci do funkcji serwera oraz do funkcji oryginalnego skryptu potoku. Porównywanych jest 31 wyników pośrednich i~końcowych, zestawionych w~tabeli~\ref{tab:zgodnosc}. Dopuszczalna różnica wynosi $10^{-6}$. Etap klasyfikacji stadium i~jego mapy aktywacji porównywane są dla każdego zdjęcia, także zdrowego, przez wymuszenie jego wykonania w~oryginalnym kodzie.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Wartości porównywane przez skrypt \texttt{compare\_with\_final.py}}
+  \label{tab:zgodnosc}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth} c X@{}}
+    \toprule
+    Etap & Liczba porównań & Porównywane wartości \\
+    \midrule
+    Przetwarzanie wstępne & 8 & ramka i~status obszaru tarczy, maski tarczy, kielicha i~naczyń (w~obszarze tarczy i~na całym zdjęciu), wycinek obszaru tarczy, wejście klasyfikatora przesiewowego \\
+    Biomarkery & 4 & wektor cech geometrycznych, 11 biomarkerów (m.in. vCDR, hCDR, aCDR, grubość rąbka w~sektorach, gęstość naczyń), liczba ostrzeżeń jakości, profil grubości rąbka \\
+    Klasyfikacja przesiewowa & 1 & prawdopodobieństwo jaskry dla każdego z~dwóch modeli \\
+    Klasyfikacja stadium & 9 & dla każdego członka komitetu: wejście sześciokanałowe, cechy geometryczne, prawdopodobieństwa pięciu sieci, wkład grup danych; średnia komitetu \\
+    Mapy aktywacji & 9 & mapy Grad-CAM obu członków komitetu i~mapa LayerCAM sieci ConvNeXt-V2, udział map w~obszarach tarczy i~w~sektorach rąbka, dwie mapy klasyfikatora przesiewowego \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Porównanie przeprowadzono na wszystkich dziewięciu zdjęciach testowych, każde w~osobnym procesie, ponieważ wyznaczanie map aktywacji klasyfikatora przesiewowego na procesorze CPU wymaga kilku gigabajtów pamięci operacyjnej. Dla każdego zdjęcia wszystkie 31 wartości okazały się zgodne, łącznie 279 porównań. Największa różnica wyniosła we wszystkich przypadkach dokładnie zero, co oznacza, że wyniki obu implementacji były identyczne co do bitu, a~nie jedynie zgodne w~granicach tolerancji. Dotyczy to wszystkich trzech klas zdjęć, zarówno zdjęć o~boku 512~px, jak i~dwóch większych. Porównanie jednego zdjęcia trwało na procesorze CPU od 143 do 175~s, wraz z~wczytaniem modeli. Oznacza to, że serwer jest wierną reimplementacją oryginalnego potoku, a~wyniki przedstawione w~rozdziale~\ref{chapter:wyniki} dotyczą także aplikacji.
+
+\subsection{Testy automatyczne API - Amila Amarasekara}\label{subsection:testy_api}
+
+Kontrakt API sprawdzają testy automatyczne napisane z~użyciem biblioteki pytest~\cite{pytest} i~klienta testowego FastAPI, który wysyła żądania bezpośrednio do aplikacji, bez uruchamiania serwera sieciowego. Testy korzystają z~prawdziwych modeli i~pięciu zdjęć testowych zapisanych w~katalogu \texttt{backend/tests/images}: po jednym zdjęciu każdej klasy (nr~2, 5 i~9), zdjęcia nr~6 o~wyniku pomiędzy progami obu trybów oraz największego zdjęcia nr~7. Pliki niepoprawne, takie jak obraz GIF, obraz zbyt mały czy plik o~mylącym rozszerzeniu, tworzone są w~kodzie testów z~tych samych zdjęć. Zestaw obejmuje 14 funkcji testowych, z~których jedna uruchamiana jest osobno dla trzech zdjęć, co daje 16 przypadków. Przedstawiono je w~tabeli~\ref{tab:testy_api}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Testy automatyczne API (plik \texttt{backend/tests/test\_api.py})}
+  \label{tab:testy_api}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth} X@{}}
+    \toprule
+    Test & Sprawdzane zachowanie \\
+    \midrule
+    \texttt{test\_health} & \texttt{GET /health} zwraca stan \texttt{ok} i~informację o~wczytaniu modeli \\
+    \texttt{test\_analyze\_real\_photo} (3 przypadki) & zdjęcia nr~2, 5 i~9 otrzymują etykiety: oko zdrowe, jaskra wczesna i~jaskra zaawansowana, tarcza zostaje wykryta, a~pełna odpowiedź spełnia kontrakt; zdjęcie oka zdrowego przechodzi ścieżką bez klasyfikacji stadium \\
+    \texttt{test\_screening\_mode\_...} & zdjęcie nr~6 w~trybie standardowym otrzymuje etykietę jaskry wczesnej, a~w~trybie przesiewowym (próg 41\%) zaawansowanej, przy identycznym prawdopodobieństwie stadium; \texttt{include\_images=false} pomija obrazy wynikowe \\
+    \texttt{test\_unknown\_mode\_is\_rejected} & nieznany tryb daje kod 422 \\
+    \texttt{test\_large\_photo\_preview\_...} & zdjęcie nr~7 ($2048 \times 1369$~px) analizowane jest w~pełnej rozdzielczości, a~jego podgląd zmniejszany do 1024~px \\
+    \texttt{test\_content\_is\_checked\_...} & zdjęcie zmniejszone do boku 300~px, zapisane jako PNG i~wysłane jako \texttt{photo.jpg} z~błędnym typem MIME, jest przyjmowane i~traktowane jako wycinek tarczy \\
+    \texttt{test\_cors\_allows\_configured\_origin} & CORS zezwala na żądania z~dozwolonej domeny \\
+    \texttt{test\_cors\_rejects\_unknown\_origin} & CORS nie zezwala na żądania z~nieznanej domeny \\
+    \texttt{test\_missing\_file}, \texttt{test\_empty\_file} & brak pliku daje kod 422, pusty plik kod 400 \\
+    \texttt{test\_not\_an\_image}, \texttt{test\_unsupported\_...} & tekst oraz zdjęcie zapisane jako GIF dają kod 415 \\
+    \texttt{test\_image\_too\_small}, \texttt{test\_file\_too\_large} & zdjęcie zmniejszone do $32 \times 32$~px daje kod 422, plik większy niż 10~MB kod 413 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Testy zwracające wynik analizy sprawdzają nie tylko obecność pól, ale także zależności między nimi, opisane w~funkcji pomocniczej \texttt{check\_contract}. Weryfikowane jest m.in., czy prawdopodobieństwo jaskry jest średnią wyników obu modeli klasyfikatora przesiewowego, czy flaga przypadku granicznego odpowiada odległości od progu, czy etap stadium i~poziom pewności występują wtedy i~tylko wtedy, gdy wykryto jaskrę, czy każdy członek komitetu ma pięć wyników sieci, a~jego prawdopodobieństwo jest ich średnią, czy etykieta jest zgodna z~progiem i~trybem, czy klucze map aktywacji odpowiadają ścieżce analizy, czy vCDR mieści się w~przedziale $[0, 1]$, czy udziały obszarów sumują się do jedności oraz czy każdy obraz wynikowy po zdekodowaniu zaczyna się od sygnatury formatu JPEG lub PNG zgodnej z~deklarowanym typem MIME. Dzięki użyciu rzeczywistych zdjęć testy sprawdzają ponadto etykietę oczekiwaną dla każdego zdjęcia, a~ścieżka oka zdrowego i~działanie trybu przesiewowego testowane są na zdjęciach, które naturalnie do nich prowadzą, bez sztucznej zmiany progów. Wszystkie 16 przypadków zakończyło się powodzeniem, co potwierdza również, że obliczenia na procesorze CPU prowadzą do tych samych etykiet co serwer produkcyjny z~procesorem graficznym, także dla zdjęcia nr~6 położonego blisko progów. Wykonanie całego zestawu na procesorze CPU trwało około 5~minut: wczytanie modeli zajęło 19~s, a~każda z~siedmiu pełnych analiz od 31 do 43~s.
+
+\subsection{Testy wdrożonego serwera - Amila Amarasekara}\label{subsection:testy_wdrozenie}
+
+Zachowanie serwera w~docelowym środowisku sprawdzono skryptem \texttt{stage6\_tests.py}, który wysyła serię żądań do wdrożonego API na platformie Modal i~zapisuje raport z~wynikami. Jako podstawę wykorzystano zdjęcie nr~7, największe w~zestawie, z~którego skrypt generuje warianty o~różnych rozdzielczościach, formatach i~proporcjach, a~także pliki niepoprawne. Testy podzielono na cztery grupy: rozdzielczości i~formaty, pliki niepoprawne lub nietypowe, żądania współbieżne oraz zimny start. Czas całkowity mierzono po stronie klienta, od wysłania żądania do odebrania pełnej odpowiedzi, a~czas analizy pochodzi z~pola \texttt{processing\_time\_ms} odpowiedzi. Wyniki pierwszej grupy zestawiono w~tabeli~\ref{tab:testy_stage6}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Odpowiedzi wdrożonego serwera dla wariantów zdjęcia nr~7 o~różnych rozdzielczościach i~formatach}
+  \label{tab:testy_stage6}
+  \begin{tabular}{@{}lcrrrl@{}}
+    \toprule
+    \multirow{2}{*}{Wariant} & \multirow{2}{*}{Kod} & \multicolumn{2}{c}{Czas [s]} & \multirow{2}{*}{P(zaaw.)} & \multirow{2}{*}{Wynik} \\
+    \cmidrule(lr){3-4}
+    & & całkowity & analizy & & \\
+    \midrule
+    PNG $256 \times 171$ & 200 & 3,31 & 2,90 & 42,6\% & wczesna \\
+    PNG $512 \times 342$ & 200 & 3,20 & 2,83 & 37,2\% & wczesna \\
+    PNG $1024 \times 684$ & 200 & 3,28 & 2,83 & 51,0\% & zaawansowana \\
+    PNG $2048 \times 1369$ & 200 & 3,39 & 2,88 & 58,5\% & zaawansowana \\
+    JPEG $2048 \times 1369$, jakość 95 & 200 & 3,18 & 2,87 & 60,1\% & zaawansowana \\
+    JPEG $2048 \times 1369$, jakość 60 & 200 & 3,24 & 2,94 & 52,2\% & zaawansowana \\
+    JPEG $4096 \times 2738$, jakość 90 & 200 & 3,41 & 3,06 & 56,9\% & zaawansowana \\
+    JPEG $6000 \times 4011$, jakość 90 & 200 & 3,68 & 3,20 & 56,5\% & zaawansowana \\
+    JPEG $7900 \times 5281$ (41,7~Mpx) & 422 & 0,65 & -- & -- & odrzucone \\
+    PNG $1920 \times 1080$ (16:9, czarne pasy) & 200 & 3,19 & 2,87 & 38,2\% & wczesna \\
+    PNG $3000 \times 100$ (skrajne proporcje) & 200 & 3,12 & 2,82 & 40,0\% & wczesna \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wszystkie poprawne warianty zostały przeanalizowane, a~zdjęcie przekraczające limit 40~Mpx zostało odrzucone w~czasie poniżej sekundy, bez dekodowania pikseli. Czas analizy wynosił od 2,8 do 3,2~s i~tylko nieznacznie rósł z~rozdzielczością. Zdjęcie o~wymiarach $6000 \times 4011$~px (24~Mpx) analizowane było zaledwie o~0,4~s dłużej niż zdjęcie o~boku 512~px, ponieważ sieci przetwarzają obrazy przeskalowane do stałego rozmiaru wejścia, a~z~rozdzielczością rośnie jedynie czas dekodowania i~skalowania pliku. Rozmiar odpowiedzi z~obrazami wynikowymi mieścił się w~przedziale od 112 do 268~KB.
+
+Wyniki pokazują również, jak odpowiedź aplikacji zależy od jakości przesłanego pliku. Prawdopodobieństwo jaskry we wszystkich wariantach wynosiło od 74,4 do 99,7\%, więc jaskra była wykrywana niezależnie od rozdzielczości i~formatu. Prawdopodobieństwo stadium zaawansowanego zmieniało się natomiast wyraźnie. Dla wariantów o~boku co najmniej 1024~px wynosiło od 51,0 do 60,1\%, a~po zmniejszeniu zdjęcia do boku 512~px spadło do 37,2\%, poniżej progu decyzyjnego. Silniejsza kompresja JPEG (jakość 60 zamiast 95) obniżyła je z~60,1 do 52,2\%. Wariant o~boku 256~px aplikacja potraktowała jako gotowy wycinek tarczy, ponieważ jego dłuższy bok nie przekracza 350~px. W~wariancie z~czarnymi pasami samo zdjęcie zajmuje tylko $1080 \times 722$~px, a~aplikacja dołączyła do wyniku ostrzeżenie jakości. Skrajnie zniekształcony wariant $3000 \times 100$~px nie pozwolił wykryć tarczy, przez co vCDR wyniósł 0, a~wynikowi towarzyszyły dwa ostrzeżenia jakości. Zdjęcie nr~7 już w~oryginalnej postaci ma niski poziom pewności, dlatego niewielkie zmiany obrazu przesuwają je na drugą stronę progu. Potwierdza to zasadność prezentowania poziomu pewności i~ostrzeżeń jakości w~interfejsie oraz pokazuje, że do analizy należy przesyłać zdjęcia w~oryginalnej rozdzielczości, bez dodatkowej kompresji.
+
+W~drugiej grupie sprawdzono 13 plików niepoprawnych lub nietypowych, utworzonych ze zdjęcia nr~7. Odpowiedzi serwera przedstawiono w~tabeli~\ref{tab:testy_bledy}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Odpowiedzi wdrożonego serwera dla plików niepoprawnych i~nietypowych}
+  \label{tab:testy_bledy}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth} c X@{}}
+    \toprule
+    Plik & Kod & Komunikat lub wynik \\
+    \midrule
+    plik pusty & 400 & \textit{Przesłany plik jest pusty.} \\
+    tekst z~rozszerzeniem \texttt{.png}, nagłówek pliku PDF & 415 & \textit{Nieobsługiwany format pliku. Dozwolone: JPG, JPEG, PNG.} \\
+    zdjęcie zapisane jako GIF, BMP lub WebP & 415 & \textit{Nieobsługiwany format obrazu (GIF). Dozwolone: JPG, JPEG, PNG.} (odpowiednio BMP, WEBP) \\
+    plik PNG ucięty po 30\% zawartości & 400 & \textit{Nie udało się odczytać obrazu (plik może być uszkodzony).} \\
+    obraz $32 \times 32$~px & 422 & \textit{Obraz jest za mały (32x32); minimum to 64 px.} \\
+    obraz $8100 \times 80$~px & 422 & \textit{Obraz jest za duży (8100x80); maksimum to 8000 px na bok.} \\
+    plik większy niż 10~MB & 413 & \textit{Plik jest za duży (limit 10 MB).} \\
+    PNG z~kanałem przezroczystości, PNG o~głębi 16~bitów & 200 & wynik identyczny jak dla zwykłego pliku PNG \\
+    PNG w~skali szarości & 200 & wynik z~ostrzeżeniem jakości, tarcza niewykryta \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Każdy błąd był zgłaszany w~czasie nie dłuższym niż 1,2~s (najdłużej trwało przesłanie pliku większego niż 10~MB), z~komunikatem w~języku polskim wskazującym przyczynę. Obrazy PNG z~kanałem przezroczystości i~o~głębi 16~bitów na kanał, utworzone ze zdjęcia zmniejszonego do boku 512~px, dały wynik identyczny z~wynikiem dla zwykłego pliku PNG tego samego rozmiaru (prawdopodobieństwo jaskry 99,4\%, stadium zaawansowanego 37,2\%, vCDR 0,705), co potwierdza poprawną konwersję tych formatów. Obraz w~skali szarości również został przyjęty, jednak bez informacji o~kolorze detektor nie odnalazł tarczy nerwu wzrokowego, a~aplikacja dołączyła do wyniku ostrzeżenie jakości.
+
+W~trzeciej grupie wysłano jednocześnie pięć żądań analizy zdjęcia nr~7 zapisanego jako JPEG o~jakości 95. Wszystkie zakończyły się powodzeniem i~zwróciły identyczny wynik. Czas analizy każdego z~nich wynosił od 2,90 do 3,00~s, a~kolejne odpowiedzi nadchodziły po 3,2, 6,6, 9,6, 12,6 i~15,6~s. Potwierdza to, że blokada w~usłudze analizy wykonuje analizy kolejno: łączny czas obsługi wszystkich żądań (15,6~s) był tylko nieznacznie dłuższy od sumy czasów samych analiz (14,8~s), a~żadne żądanie nie zostało odrzucone.
+
+W~czwartej grupie skrypt po zakończeniu pozostałych testów odczekał 330~s bez wysyłania żądań, czyli znacznie dłużej niż czas bezczynności, po którym platforma wyłącza kontener (120~s). Przy próbie z~krótszą przerwą (165~s) kontener wciąż działał, co wskazuje, że platforma wyłącza go z~pewnym opóźnieniem względem ustawionego czasu. Pierwsze żądanie \texttt{GET /health} po przerwie trwało 26,8~s, ponieważ obejmowało uruchomienie nowego kontenera i~wczytanie wszystkich modeli. Pierwsza analiza po zimnym starcie trwała 6,5~s, w~tym 5,2~s samej analizy, a~kolejna już 3,4~s (2,8~s). Zbliżony czas zimnego startu (28,3~s) zmierzono na początku serii testów, gdy kontener również był wyłączony. Wszystkie 29 przypadków z~pierwszych trzech grup oraz oba żądania po zimnym starcie zakończyły się zgodnie z~oczekiwaniami.
+
+\subsection{Wydajność - Amila Amarasekara}\label{subsection:testy_wydajnosc}
+
+Wydajność serwera zmierzono dwoma sposobami. Pierwszym były wywołania wdrożonego API z~komputera autora dla wszystkich dziewięciu zdjęć testowych, po trzy próby dla każdego zdjęcia, co obejmuje również przesyłanie danych przez sieć. Drugim była funkcja pomiarowa uruchamiana bezpośrednio w~kontenerze z~procesorem graficznym T4, która mierzy czas wczytywania modeli, czas analizy i~zużycie pamięci. Wyniki przedstawiono w~tabeli~\ref{tab:wydajnosc}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Wydajność serwera na platformie Modal (GPU NVIDIA T4)}
+  \label{tab:wydajnosc}
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \toprule
+    Miara & Wartość \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{Zimny start}} \\
+    pierwsze żądanie \texttt{GET /health} do wyłączonego serwera (dwa pomiary) & 26,8--28,3~s \\
+    wczytanie wag 15 sieci na GPU (pomiar w~kontenerze) & 21,4~s \\
+    pierwsza analiza po wczytaniu modeli (w~kontenerze / przez API) & 4,9 / 5,2~s \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{Działający serwer, pomiar przez API (9 zdjęć, po 3 próby)}} \\
+    \texttt{GET /health} & 0,21--0,23~s \\
+    oko zdrowe (zdjęcia nr~1--3): czas analizy & 1,96--2,16~s (śr. 2,03~s) \\
+    \quad czas całkowity & 2,27--2,76~s (śr. 2,40~s) \\
+    jaskra wczesna (zdjęcia nr~4--6): czas analizy & 2,73--2,77~s (śr. 2,74~s) \\
+    \quad czas całkowity & 3,03--3,06~s (śr. 3,05~s) \\
+    jaskra zaawansowana (zdjęcia nr~7--9): czas analizy & 2,74--2,81~s (śr. 2,76~s) \\
+    \quad czas całkowity & 3,04--3,12~s (śr. 3,07~s) \\
+    rozmiar odpowiedzi z~obrazami (zdrowe / wczesna / zaawansowana) & 165--419 / 167--228 / 164--250~KB \\
+    rozmiar odpowiedzi bez obrazów (zdrowe / jaskra) & 2,4 / 4,0--4,4~KB \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{Pomiar w~kontenerze (5 analiz zdjęcia nr~7)}} \\
+    średni czas analizy (min.--maks.) & 2,88~s (2,79--2,94~s) \\
+    pamięć GPU po wczytaniu modeli & 3,5~GB \\
+    szczytowe zużycie pamięci GPU podczas analizy & 4,9~GB (33,7\%) \\
+    pamięć operacyjna po wczytaniu modeli / szczytowo & 5,2 / 6,4~GB \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Na działającym serwerze analiza zdjęcia z~jaskrą trwa około 2,75~s niezależnie od stadium, a~zdjęcia oka zdrowego około 2,0~s, ponieważ dla oka zdrowego potok nie wykonuje klasyfikacji stadium ani jej map aktywacji. Spośród zdjęć oka zdrowego najdłużej (2,15~s) analizowane było zdjęcie nr~1, większe od pozostałych. Czasy analizy w~seriach trzech prób tego samego zdjęcia różniły się najwyżej o~0,03~s, a~pomiar w~kontenerze dał wartości zbliżone do odczytanych z~odpowiedzi API. Czas widziany przez użytkownika jest dłuższy o~około 0,3~s potrzebne na przesłanie zdjęcia i~odpowiedzi, a~dla zdjęcia nr~1, którego plik i~odpowiedź są największe, o~około 0,45~s. Pominięcie obrazów wynikowych (\texttt{include\_images=false}) zmniejsza odpowiedź do 2,4--4,4~KB i~skraca czas całkowity o~0,01--0,2~s, najbardziej dla zdjęcia nr~1. Czas analizy rzędu 2--3~s spełnia wymaganie WN2. Pierwsza analiza po wczytaniu modeli trwa dłużej (4,9--5,2~s) ze względu na jednorazową inicjalizację bibliotek obliczeniowych na GPU.
+
+Zimny start, czyli uruchomienie kontenera i~wczytanie modeli, trwał około 27--28~s, z~czego 21,4~s przypadało na wczytanie wag. Dzięki wysyłaniu żądania \texttt{GET /health} już przy otwarciu strony (podrozdział~\ref{subsection:frontend_api}) czas ten w~dużej mierze pokrywa się z~czasem, w~którym użytkownik wybiera zdjęcie. W~najgorszym przypadku, gdy użytkownik od razu uruchomi analizę, pierwsza odpowiedź nadchodzi po około 35~s, czyli w~granicach założonej minuty i~z~dużym zapasem względem limitu czasu żądania (240~s). Szczytowe zużycie pamięci GPU wynosi 4,9~GB, co stanowi około jednej trzeciej pamięci procesora T4. Wybrany procesor graficzny ma więc wystarczający zapas, a~użycie droższego nie skróciłoby istotnie czasu analizy, który przy obecnym poziomie około 3~s nie jest czynnikiem ograniczającym użyteczność aplikacji.
+
+Dla porównania na procesorze CPU stanowiska deweloperskiego pełna analiza zdjęcia w~testach automatycznych trwała od 31 do 43~s, czyli około 15 razy dłużej niż na procesorze graficznym. Potwierdza to zasadność wykorzystania GPU w~środowisku produkcyjnym.
+
+\subsection{Weryfikacja interfejsu - Amila Amarasekara}\label{subsection:testy_ui}
+
+Poprawność kodu aplikacji klienckiej kontrolowano przy każdym budowaniu: kompilator TypeScript sprawdza zgodność typów, w~tym zgodność użycia pól odpowiedzi z~typami odwzorowującymi schemat API, a~narzędzie oxlint wykrywa typowe błędy w~kodzie komponentów React. Budowanie wersji produkcyjnej zakończyło się bez błędów.
+
+Działanie wdrożonej aplikacji sprawdzono na zdjęciach testowych skryptem sterującym przeglądarką Chrome uruchomioną bez okna. Dla każdego przypadku skrypt otwiera stronę, czeka na komunikat o~gotowości serwera, wybiera zdjęcie, w~razie potrzeby przełącza tryb progu, uruchamia analizę, a~po jej zakończeniu odczytuje werdykt i~sprawdza stan strony. Wyniki przedstawiono w~tabeli~\ref{tab:testy_ui}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Wyniki automatycznego sprawdzenia interfejsu wdrożonej aplikacji (czas liczony od kliknięcia przycisku analizy do wyświetlenia werdyktu)}
+  \label{tab:testy_ui}
+  \begin{tabular}{@{}clrllr@{}}
+    \toprule
+    Zdjęcie & Tryb & Ekran [px] & Werdykt & Pewność & Czas [s] \\
+    \midrule
+    nr~2 & standardowy & 1280 & \textit{No glaucoma detected} & -- & 4,9 \\
+    nr~5 & standardowy & 1280 & \textit{Early glaucoma} & \textit{Medium} & 4,4 \\
+    nr~9 & standardowy & 1280 & \textit{Advanced glaucoma} & \textit{High} & 3,2 \\
+    nr~6 & standardowy & 1280 & \textit{Early glaucoma} & \textit{Low} & 3,3 \\
+    nr~6 & przesiewowy & 1280 & \textit{Advanced glaucoma} & \textit{Low} & 3,2 \\
+    nr~1 & standardowy & 375 & \textit{No glaucoma detected} & -- & 3,2 \\
+    nr~7 & standardowy & 375 & \textit{Advanced glaucoma} & \textit{Low} & 3,3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We wszystkich przypadkach interfejs wyświetlił werdykt i~poziom pewności zgodne z~wynikami serwera (tabela~\ref{tab:zdjecia_testowe}), a~przełączenie trybu progu dla zdjęcia nr~6 zmieniło werdykt na jaskrę zaawansowaną. Po wyświetleniu wyników fokus klawiatury trafiał na nagłówek werdyktu, zastrzeżenie, że wynik nie jest diagnozą, było widoczne na stronie, a~przy szerokości 375~px strona nie wymagała przewijania w~poziomie. Przy pierwszym otwarciu strony serwer był wyłączony, więc komunikat o~gotowości pojawił się po 30,1~s, a~pierwsza analiza trwała 4,9~s. Przy kolejnych otwarciach gotowość serwera była potwierdzana w~czasie poniżej 0,4~s, a~werdykt pojawiał się od 3,2 do 4,4~s po kliknięciu przycisku analizy. Sprawdzono również, że plik GIF zostaje odrzucony już w~przeglądarce: aplikacja wyświetla komunikat o~nieobsługiwanym typie pliku i~nie pozwala uruchomić analizy.
 
 %% ============================================================
 %% ROZDZIAŁ 8 — PODSUMOWANIE
@@ -1523,7 +2392,7 @@ Próg decyzyjny klasyfikatora przesiewowego (0,358) dobrano na zbiorze walidacyj
 %% ============================================================
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{Bibliografia}
-\begin{thebibliography}{99}
+\begin{thebibliography}{999}
 
 \bibitem{weinreb2014}
 Weinreb R.\,N., Aung T., Medeiros F.\,A.,
@@ -2067,6 +2936,103 @@ Hanley J.\,A., McNeil B.\,J.,
 \emph{The Meaning and Use of the Area under a Receiver Operating Characteristic (ROC) Curve},
 Radiology, 1982, vol.~143, nr~1, s.~29--36.
 Dostępny online: \url{https://doi.org/10.1148/radiology.143.1.7063747}.
+
+%% ---- Rozdział 7: aplikacja webowa ----
+\bibitem{vercel_docs}
+Vercel Inc., \emph{Vercel Documentation}, dokumentacja platformy, \url{https://vercel.com/docs} [dostęp: 25.11.2026].
+
+\bibitem{modal_docs}
+Modal Labs, \emph{Modal Documentation}, dokumentacja platformy, \url{https://modal.com/docs} [dostęp: 25.11.2026].
+
+\bibitem{fielding2000rest}
+Fielding R.~T.,
+\emph{Architectural Styles and the Design of Network-based Software Architectures},
+rozprawa doktorska, University of California, Irvine, 2000.
+
+\bibitem{rfc4648}
+Josefsson S.,
+\emph{The Base16, Base32, and Base64 Data Encodings},
+RFC 4648, Internet Engineering Task Force, 2006, \url{https://www.rfc-editor.org/rfc/rfc4648} [dostęp: 25.11.2026].
+
+\bibitem{fastapi}
+Ramírez S., \emph{FastAPI}, dokumentacja szkieletu, \url{https://fastapi.tiangolo.com/} [dostęp: 25.11.2026].
+
+\bibitem{pydantic}
+Pydantic Services Inc., \emph{Pydantic Documentation}, dokumentacja biblioteki, \url{https://docs.pydantic.dev/} [dostęp: 25.11.2026].
+
+\bibitem{paszke2019pytorch}
+Paszke A., Gross S., Massa F., Lerer A., Bradbury J., Chanan G. i~in.,
+\emph{PyTorch: An Imperative Style, High-Performance Deep Learning Library},
+Advances in Neural Information Processing Systems 32 (NeurIPS 2019), 2019, s.~8024--8035.
+
+\bibitem{react}
+Meta Platforms Inc., \emph{React}, dokumentacja biblioteki, \url{https://react.dev/} [dostęp: 25.11.2026].
+
+\bibitem{typescript}
+Microsoft, \emph{TypeScript Documentation}, dokumentacja języka, \url{https://www.typescriptlang.org/docs/} [dostęp: 25.11.2026].
+
+\bibitem{vite}
+Vite, \emph{Vite -- Next Generation Frontend Tooling}, dokumentacja narzędzia, \url{https://vite.dev/guide/} [dostęp: 25.11.2026].
+
+\bibitem{tailwind}
+Tailwind Labs, \emph{Tailwind CSS Documentation}, dokumentacja biblioteki, \url{https://tailwindcss.com/docs} [dostęp: 25.11.2026].
+
+\bibitem{shadcn}
+shadcn, \emph{shadcn/ui}, dokumentacja kolekcji komponentów, \url{https://ui.shadcn.com/docs} [dostęp: 25.11.2026].
+
+\bibitem{baseui}
+Base UI, \emph{Base UI -- unstyled UI components for building accessible web apps}, dokumentacja biblioteki, \url{https://base-ui.com/} [dostęp: 25.11.2026].
+
+\bibitem{jspdf}
+Hall J. i~in., \emph{jsPDF}, oprogramowanie, \url{https://github.com/parallax/jsPDF} [dostęp: 25.11.2026].
+
+\bibitem{rfc7578}
+Masinter L.,
+\emph{Returning Values from Forms: multipart/form-data},
+RFC 7578, Internet Engineering Task Force, 2015, \url{https://www.rfc-editor.org/rfc/rfc7578} [dostęp: 25.11.2026].
+
+\bibitem{openapi}
+OpenAPI Initiative, \emph{OpenAPI Specification, wersja 3.1.0}, 2021, \url{https://spec.openapis.org/oas/v3.1.0} [dostęp: 25.11.2026].
+
+\bibitem{asgi}
+\emph{ASGI (Asynchronous Server Gateway Interface) Specification}, dokumentacja standardu, \url{https://asgi.readthedocs.io/} [dostęp: 25.11.2026].
+
+\bibitem{rfc9110}
+Fielding R., Nottingham M., Reschke J.,
+\emph{HTTP Semantics},
+RFC 9110, Internet Engineering Task Force, 2022, \url{https://www.rfc-editor.org/rfc/rfc9110} [dostęp: 25.11.2026].
+
+\bibitem{owasp_upload}
+OWASP Foundation, \emph{File Upload Cheat Sheet}, OWASP Cheat Sheet Series, \url{https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html} [dostęp: 25.11.2026].
+
+\bibitem{pillow}
+Clark J.~A. i~in., \emph{Pillow (PIL Fork) Documentation}, dokumentacja biblioteki, \url{https://pillow.readthedocs.io/} [dostęp: 25.11.2026].
+
+\bibitem{viewtransitions}
+W3C, \emph{CSS View Transitions Module Level 1}, specyfikacja W3C, \url{https://www.w3.org/TR/css-view-transitions-1/} [dostęp: 25.11.2026].
+
+\bibitem{wcag22}
+W3C, \emph{Web Content Accessibility Guidelines (WCAG) 2.2}, rekomendacja W3C, 2023, \url{https://www.w3.org/TR/WCAG22/} [dostęp: 25.11.2026].
+
+\bibitem{nielsen1994heuristics}
+Nielsen J.,
+\emph{Enhancing the Explanatory Power of Usability Heuristics},
+Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '94), ACM, 1994, s.~152--158.
+
+\bibitem{modal_pricing}
+Modal Labs, \emph{Plan pricing}, cennik platformy, \url{https://modal.com/pricing} [dostęp: 25.11.2026].
+
+\bibitem{mdn_cors}
+MDN Web Docs, \emph{Cross-Origin Resource Sharing (CORS)}, Mozilla, \url{https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS} [dostęp: 25.11.2026].
+
+\bibitem{rodo}
+Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2016/679 z~dnia 27 kwietnia 2016~r. w~sprawie ochrony osób fizycznych w~związku z~przetwarzaniem danych osobowych i~w~sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o~ochronie danych), Dz.~Urz. UE L~119 z~4.05.2016, s.~1--88.
+
+\bibitem{mdr2017}
+Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2017/745 z~dnia 5 kwietnia 2017~r. w~sprawie wyrobów medycznych, zmiany dyrektywy 2001/83/WE, rozporządzenia (WE) nr~178/2002 i~rozporządzenia (WE) nr~1223/2009 oraz uchylenia dyrektyw Rady 90/385/EWG i~93/42/EWG, Dz.~Urz. UE L~117 z~5.05.2017, s.~1--175.
+
+\bibitem{pytest}
+Krekel H. i~in., \emph{pytest Documentation}, dokumentacja biblioteki, \url{https://docs.pytest.org/} [dostęp: 25.11.2026].
 
 \end{thebibliography}
 
