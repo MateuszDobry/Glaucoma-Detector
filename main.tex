@@ -331,7 +331,7 @@ Rozdział drugi omawia przegląd teoretyczny. Najpierw opisano jaskrę jako prob
 
 Rozdział trzeci opisuje wykorzystane publiczne zbiory danych, sposób ujednolicenia etykiet stadiów, przetwarzanie wstępne, augmentację oraz podział danych na zbiory uczące, walidacyjne i~testowe.
 
-W~rozdziale czwartym przedstawiono założenia projektowe i~architekturę potoku diagnostycznego. Opracowano dwa warianty potoku, które różnią się budową klasyfikatorów. Pierwszy wykorzystuje splotowe sieci neuronowe z~wielokanałowym wejściem, złożonym z~obrazu barwnego i~masek segmentacji, oraz komitet klasyfikatorów stadium. Drugi opiera się na modelu bazowym dla obrazów siatkówki RETFound i~łączy wykrywanie jaskry z~oceną stadium w~jednym, warstwowym systemie. Rozdział piąty opisuje implementację i~uczenie poszczególnych modeli obu wariantów.
+W~rozdziale czwartym przedstawiono założenia projektowe i~architekturę potoku diagnostycznego. Opracowano dwa warianty potoku, które korzystają z~tych samych modeli segmentacji i~podobnego klasyfikatora przesiewowego, a~różnią się sposobem oceny stadium. W~pierwszym, przyjętym jako system końcowy, stadium określa osobny komitet dwóch sieci, którego wejście tworzą obraz barwny wycinka tarczy, maski segmentacji i~cechy geometryczne tarczy. W~drugim stadium wyznacza głowica pomocnicza klasyfikatora przesiewowego opartego na modelu bazowym dla obrazów siatkówki RETFound, bez masek i~cech geometrycznych na wejściu. Rozdział piąty opisuje implementację i~uczenie poszczególnych modeli obu wariantów.
 
 Rozdział szósty zawiera ocenę modeli: wyniki detekcji, segmentacji i~klasyfikacji, ocenę całego potoku, porównanie obu wariantów, analizę błędów oraz analizę map aktywacji Grad-CAM. W~rozdziale siódmym opisano aplikację webową, która udostępnia działanie potoku użytkownikowi. Rozdział ósmy podsumowuje pracę, ocenia realizację celów, wskazuje ograniczenia rozwiązania i~kierunki dalszego rozwoju. Dodatek A~zawiera instrukcję użytkownika aplikacji.
 
@@ -466,7 +466,7 @@ W~uczeniu wielozadaniowym jedna sieć ma kilka głowic uczonych jednocześnie na
 W~pracy zastosowano dwa podejścia do klasyfikacji.
 \begin{itemize}
   \item \textbf{Wariant wielokanałowy (system końcowy).} Wykrywanie jaskry realizuje klasyfikator przesiewowy, w~którym wycinek tarczy (448~px, trzy kanały barwne i~kanał bezczerwony) analizuje transformer DINOv2 ViT-L/14, a~całe zdjęcie (512~px) sieć EfficientNet-B0. Stadium określa komitet dwóch sieci: transformera DINOv2 ViT-S/14 i~sieci splotowej ConvNeXt V2 Tiny, których prawdopodobieństwa są uśredniane. Wejście obu sieci składa się z~obrazu barwnego wycinka tarczy i~trzech masek segmentacji, a~ich cechy są łączone z~cechami geometrycznymi tarczy, takimi jak vCDR i~szerokość rąbka w~sektorach. Taki dobór łączy modele o~różnych założeniach, co zwykle zmniejsza korelację ich błędów.
-  \item \textbf{Wariant z~modelem bazowym.} Wycinek tarczy analizuje transformer ViT-L/14 z~wagami RETFound, a~całe zdjęcie sieć EfficientNet-B0. Cechy z~obu sieci są łączone i~trafiają do głowic wykrywania jaskry i~oceny stadium.
+  \item \textbf{Wariant z~modelem bazowym.} Wycinek tarczy analizuje transformer ViT-L/14 z~wagami RETFound, a~całe zdjęcie sieć EfficientNet-B0. Cechy obu sieci są łączone i~trafiają do głowicy wykrywania jaskry oraz głowic pomocniczych. Stadium wyznaczane jest z~głowicy pomocniczej uczonej na etykietach zbioru HVD, bez osobnego klasyfikatora stadium.
 \end{itemize}
 
 \subsection{Architektury segmentacji semantycznej - Mateusz Dobry}\label{subsection:architektury_seg}
@@ -919,6 +919,39 @@ Klasyfikacja została podzielona na dwa etapy. Pierwszy z~nich odpowiada za prze
 
 Moduł wyjaśnialności (podrozdział~\ref{section:gradcam_impl}) wyznacza mapy aktywacji wskazujące obszary zdjęcia istotne dla decyzji klasyfikatora. Dla oka zdrowego tworzone są mapy Grad-CAM obu gałęzi klasyfikatora przesiewowego. Dla oka z~jaskrą wyznaczane są mapy Grad-CAM dla sieci DINOv2 i~LayerCAM dla sieci ConvNeXt V2 oraz ich połączenie. Mapy prezentowane są użytkownikowi w~raporcie końcowym, który zawiera również diagnozę, wyniki segmentacji oraz parametry geometryczne tarczy i~kielicha.
 
+\section{Warianty potoku - Mateusz Dobry, Antoni Naczke}\label{section:warianty}
+W~pracy opracowano dwa warianty potoku. Etapy wspólne, czyli detekcja obszaru tarczy, segmentacja naczyń oraz tarczy i~kielicha, są w~obu wariantach takie same. Różnice dotyczą klasyfikatorów i~zestawiono je w~tabeli~\ref{tab:warianty}.
+
+\begin{table}[H]
+  \centering
+  \caption{Różnice między wariantami potoku}
+  \label{tab:warianty}
+  \footnotesize
+  \begin{tabular}{p{3.2cm}p{5.4cm}p{5.4cm}}
+    \toprule
+    Element & Wariant wielokanałowy (system końcowy) & Wariant z~modelem bazowym \\
+    \midrule
+    Enkoder wycinka tarczy w~wykrywaniu & DINOv2 ViT-L/14 (wagi ogólne LVD-142M) & ViT-L/14 z~wagami RETFound-DINOv2 (obrazy siatkówki) \\
+    Całe zdjęcie & EfficientNet-B0, 512 px & EfficientNet-B0, 512 px \\
+    Zbiór GLEAM w~uczeniu wykrywania & tak, jako dane głowicy pomocniczej & nie \\
+    Ocena stadium & osobny komitet: DINOv2 ViT-S/14 i~ConvNeXt V2 Tiny, 5 modeli na architekturę & głowica pomocnicza HVD klasyfikatora z~modelem bazowym \\
+    Wejście oceny stadium & obraz barwny, naczynia, tarcza, kielich (6 kanałów) i~13 cech geometrycznych & cechy obrazu z~enkoderów, bez masek i~cech geometrycznych \\
+    Dane oceny stadium & HVD i~GRAPE & HVD (głowica pomocnicza) \\
+    Reguła wykrywania & średnia dwóch modeli (dwa ziarna), próg 0,358 & zespół modeli, skierowanie, gdy którykolwiek przekroczy własny próg \\
+    Próg stadium & 0,5 (ustalony z~góry) lub 0,41 (Youden, walidacja wewnętrzna) & 0,55 (zbiór kalibracyjny) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wariant z~modelem bazowym sprawdza, czy reprezentacja modelu uczonego na obrazach siatkówki wystarcza do oceny stadium bez jawnej informacji anatomicznej. Wariant wielokanałowy przekazuje tę informację wprost, w~postaci masek i~cech geometrycznych. Sieci wykrywania jaskry mają w~obu wariantach tę samą budowę (rysunek~\ref{fig:schemat_przesiewu}), a~różnią się wagami początkowymi enkodera wycinka, danymi uczącymi i~regułą progowania. Schemat obu wariantów przedstawiono na rysunku~\ref{fig:schemat_wariantow}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/schemat_wariantow.png}
+  \caption{Porównanie wariantów potoku (opracowanie własne)}
+  \label{fig:schemat_wariantow}
+\end{figure}
+
 \section{Wielokanałowa reprezentacja wejścia klasyfikatorów - Antoni Naczke, Mateusz Dobry}\label{section:wejscie}
 
 Oba klasyfikatory w~proponowanym systemie wykorzystują wielokanałową analizę zdjęcia dna oka. Klasyfikator przesiewowy opiera się na dwóch wejściach: wycinku tarczy, w~którym do kanałów barwnych dołączono kanał bezczerwony, oraz całym zdjęciu. Ocena stadium jaskry wykorzystuje natomiast równocześnie budowę oka, czyli strukturę tarczy, kielicha oraz naczyń krwionośnych, jak i~jego zabarwienie. Ponieważ informacje o~położeniu struktur klasyfikator stadium otrzymuje już na wejściu, nie musi uczyć się ich lokalizowania i~może skupić się na analizie ich związku ze stadium zaawansowania choroby.
@@ -1262,6 +1295,13 @@ Enkoder wycinka tarczy klasyfikatora przesiewowego (DINOv2 ViT-L/14) startował 
 
 Wektory obu gałęzi łączone są z~flagą dostępności całego zdjęcia. Dla wycinków ze zbioru HVD, który nie zawiera pełnych zdjęć, flaga ma wartość 0, a~wektor gałęzi całego zdjęcia jest zerowany. Połączony wektor przechodzi przez warstwę porzucania (ang. \emph{dropout}) z~prawdopodobieństwem 0,3, warstwę w~pełni połączoną o~256 neuronach z~funkcją ReLU i~drugą warstwę porzucania (0,2). Na tej wspólnej reprezentacji pracuje głowica główna, zwracająca prawdopodobieństwo jaskry, oraz trzy głowice pomocnicze używane wyłącznie podczas uczenia. Dwie z~nich przewidują stadium jaskry w~oryginalnych skalach zbiorów HVD (3 stopnie) i~GLEAM (4 stopnie) metodą regresji porządkowej CORAL, zaproponowaną przez Wenzhi Cao, Vahida Mirjaliliego i~Sebastiana Raschkę~\cite{cao2020coral}, a~trzecia grubość warstwy włókien nerwowych siatkówki zmierzoną w~OCT, średnio oraz w~sektorach górnym, nosowym, dolnym i~skroniowym (zbiór GRAPE). Zadania te wymuszają, aby wspólna reprezentacja zawierała informację o~zaawansowaniu choroby (podrozdział~\ref{subsection:architektury_klas}). W~potoku wykorzystywana jest tylko głowica główna, a~stadium w~skali trzech klas wyznacza klasyfikator stadium (podrozdział~\ref{section:grading}).
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/schemat_przesiewu.png}
+  \caption{Budowa sieci klasyfikatora przesiewowego (opracowanie własne)}
+  \label{fig:schemat_przesiewu}
+\end{figure}
+
 \subsection*{Funkcja straty}
 Strata jest sumą strat poszczególnych głowic:
 \begin{equation}
@@ -1277,7 +1317,7 @@ Sieć uczono przez 25 epok algorytmem AdamW~\cite{loshchilov2019adamw} w~paczkac
 Każdy z~dwóch modeli ocenia zdjęcie oryginalne i~jego odbicie poziome, a~wynikiem klasyfikatora jest średnia czterech prawdopodobieństw. Zdjęcie uznaje się za podejrzane o~jaskrę, gdy prawdopodobieństwo jest równe co najmniej 0,358. Próg wyznaczono na zbiorze walidacyjnym jako najwyższą wartość zapewniającą czułość co najmniej 90\% na zbiorach głównych (podrozdział~\ref{subsection:roc}). W~badaniu przesiewowym przeoczenie chorego jest kosztowniejsze niż skierowanie zdrowego na dalsze badania, dlatego próg ustalono według czułości, a~nie według indeksu Youdena.
 
 \subsection*{Wariant z~modelem bazowym}
-W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, udostępnionych przez autorów modelu RETFound~\cite{retfound_dinov2}, a~sieć analizująca całe zdjęcie również z~wag ImageNet. W~tym wariancie nie wykorzystano w~uczeniu zbioru GLEAM, ponieważ system przyjmuje wyłącznie kolorowe zdjęcia dna oka. Pozostałe elementy budowy sieci i~procedury uczenia były takie same. Porównanie obu enkoderów przedstawiono w~podrozdziale~\ref{section:uczenie}.
+W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, udostępnionych przez autorów modelu RETFound~\cite{retfound_dinov2}, a~sieć analizująca całe zdjęcie również z~wag ImageNet. W~tym wariancie zbioru GLEAM nie wykorzystano w~uczeniu wykrywania jaskry, ponieważ system przyjmuje wyłącznie kolorowe zdjęcia dna oka. Stadium wyznacza głowica pomocnicza HVD drugiego modelu tej samej budowy, uczonego ze zbiorem GLEAM jako danymi pomocniczymi; zdjęcie otrzymuje stadium zaawansowane, gdy prawdopodobieństwo tej głowicy wynosi co najmniej 0,55 (próg wyznaczony na zbiorze kalibracyjnym). Pozostałe elementy budowy sieci i~procedury uczenia były takie same. Porównanie obu enkoderów przedstawiono w~podrozdziale~\ref{section:uczenie}, a~porównanie całych wariantów w~podrozdziale~\ref{section:wyniki_potok}.
 
 \section{Klasyfikacja stadium zaawansowania jaskry}\label{section:grading}
 Stopień zaawansowania jaskry rozpoznawany jest przez klasyfikator na podstawie sześciokanałowego wejścia opisanego w rozdziale ~\ref{section:wejscie} oraz cech geometrycznych tarczy i kielicha. Decyzja jest podejmowaa na podstawie komitetu dwóch architektór: transformera DINOv2 ViT-S/14 analizującego wycinek o~rozmiarze $224 \times 224$ pikseli oraz sieci splotowej ConvNeXt V2 Tiny analizującej wycinek o~rozmiarze $384 \times 384$ pikseli. Obie architektury mają tę samą budowę ogólną, przedstawioną na rysunku~\ref{fig:schemat_klasyfikatora}.
@@ -1610,6 +1650,35 @@ Próg decyzyjny klasyfikatora przesiewowego (0,358) dobrano na zbiorze walidacyj
 \section{Wyniki klasyfikacji stadium zaawansowania jaskry - Antoni Naczke}\label{section:wyniki_grading}
 
 \section{Ocena całego potoku diagnostycznego}\label{section:wyniki_potok}
+\subsection*{Porównanie wariantów}
+Oba warianty oceniono na tych samych 100 zdjęciach zbioru GAMMA (50 zdrowych, 26 z~jaskrą wczesną, 24 z~zaawansowaną). Żaden klasyfikator jaskry ani stadium nie był uczony na tym zbiorze. Wyniki zestawiono w~tabeli~\ref{tab:warianty_gamma}.
+
+\begin{table}[H]
+  \centering
+  \caption{Porównanie wariantów potoku na zbiorze GAMMA (100 zdjęć, trzy klasy)}
+  \label{tab:warianty_gamma}
+  \begin{tabular}{lccc}
+    \toprule
+    Wariant & Trafność & F1-macro & Kappa kwadratowa \\
+    \midrule
+    Wielokanałowy (system końcowy) & 84\% & 0,801 & 0,864 \\
+    Z~modelem bazowym & 79\% & 0,726 & 0,742 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wariant z~modelem bazowym rozpoznał wszystkie 50 zdrowych oczu, 65\% oczu z~jaskrą wczesną i~50\% z~zaawansowaną. Jedna trzecia oczu z~jaskrą zaawansowaną otrzymała stadium wczesne (rysunek~\ref{fig:macierz_bazowy_gamma}). Klasę ,,zdrowe'' przypisywano, gdy prawdopodobieństwo jaskry było niższe od progu zapewniającego czułość 90\% na zbiorze kalibracyjnym.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{img/macierz_wariant_bazowy_gamma.png}
+  \caption{Macierz pomyłek wariantu z~modelem bazowym na zbiorze GAMMA (100 zdjęć); w~nawiasach odsetek klasy rzeczywistej}
+  \label{fig:macierz_bazowy_gamma}
+\end{figure} Różnica trafności (5~punktów) jest mniejsza niż niepewność wyniku na 100 zdjęciach: 95-procentowy przedział ufności trafności każdego wariantu ma szerokość około $\pm 7$--8 punktów. Różnica kappy kwadratowej, która uwzględnia odległość pomyłki od klasy prawdziwej, jest większa (0,12), lecz bez wyników obu wariantów dla poszczególnych zdjęć nie można ocenić jej istotności testem dla prób zależnych. Z~tego samego powodu nie można wskazać, w~których klasach powstaje różnica.
+
+Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha. Maski i~cechy geometryczne są wejściem oceny stadium tylko w~wariancie wielokanałowym, dlatego to porównanie może sprzyjać systemowi końcowemu. Po drugie, zbiór jest mały i~pochodzi z~jednego ośrodka. \textcolor{red}{\textit{Do potwierdzenia u Antka: próg etapu 2 (0,5/0,41) i próg etapu 1 przy wyniku 84\%, macierz 3x3, predykcje per zdjęcie (test McNemara, wynik na 30 zdjęciach spoza segmentacji).}}
+
+Na tej podstawie jako system końcowy wybrano wariant wielokanałowy. Wybór nie wynika z~istotnej przewagi trafności, lecz z~wyższej zgodności stadium (kappa) przy porównywalnej trafności oraz z~tego, że jawne maski i~cechy geometryczne pozwalają wyjaśnić decyzję w~raporcie.
 
 \section{Analiza błędów klasyfikacji}\label{section:bledy}
 
@@ -2474,6 +2543,9 @@ We wszystkich przypadkach interfejs wyświetlił werdykt i~poziom pewności zgod
 \section{Ocena realizacji celów pracy}
 
 \section{Ograniczenia rozwiązania}
+\begin{itemize}
+  \item \textbf{Porównanie wariantów na małym zbiorze.} Warianty porównano wyłącznie na 100 zdjęciach GAMMA, częściowo widzianych przez model segmentacji. Różnica trafności mieści się w~niepewności pomiaru, a~etapu wykrywania nie porównano na tych samych danych testowych.
+\end{itemize}
 
 \section{Kierunki dalszego rozwoju}
 
