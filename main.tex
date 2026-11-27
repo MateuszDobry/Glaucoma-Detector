@@ -348,11 +348,11 @@ Praca została wykonana zespołowo. Podział zadań implementacyjnych oraz autor
     \midrule
     Antoni Naczke &
     przygotowanie danych i~etykiet stadium (HVD, GRAPE), wielokanałowa reprezentacja wejścia, uczenie i~dobór klasyfikatora stadium, moduł map aktywacji, ocena klasyfikatora stadium i~całego potoku na zbiorze GAMMA &
-    2.1, 2.1.1, 2.1.2\textsuperscript{*}, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 2.3.3, 2.4, 3.1, 3.2, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.1, 4.2, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}, 5.5, 5.7, 6.5, 6.8 \\
+    2.1, 2.1.1, 2.1.2\textsuperscript{*}, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 2.3.3, 2.4, 3.1\textsuperscript{*}, 3.2, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.1, 4.2\textsuperscript{*}, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}, 4.5\textsuperscript{*}, 5.5, 5.7\textsuperscript{*}, 6.5, 6.6\textsuperscript{*}, 6.8\textsuperscript{*} \\
     \midrule
     Mateusz Dobry &
-    segmentacja naczyń krwionośnych oraz tarczy i~kielicha, wyznaczanie vCDR, klasyfikator przesiewowy &
-    2.1.2\textsuperscript{*}, 2.2.1, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.4, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}\\
+    segmentacja naczyń krwionośnych oraz tarczy i~kielicha, wyznaczanie vCDR, klasyfikator przesiewowy (pierwszy etap systemu końcowego), wariant potoku z~modelem bazowym RETFound, porównanie wariantów, testy map aktywacji &
+    2.1.2\textsuperscript{*}, 2.2.1, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.4, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 3.1\textsuperscript{*}, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.2\textsuperscript{*}, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}, 4.5\textsuperscript{*}, 5.2, 5.3, 5.4, 5.6, 5.7\textsuperscript{*}, 6.2, 6.3, 6.4, 6.6\textsuperscript{*}, 6.7, 6.8\textsuperscript{*}, rozdz.~8\\
     \midrule
     Amila Amarasekara &
     detektor tarczy YOLO11, aplikacja webowa (interfejs użytkownika, integracja z~potokiem, wdrożenie) &
@@ -745,7 +745,7 @@ Wyniki omówionych prac zestawiono w~tabeli~\ref{tab:istniejace}. Choć wszystki
 \chapter{Dane}\label{chapter:dane}
 Duży wpływ na jakość modeli uczenia głębokiego mają dane, na których modele te są uczone i~oceniane. W~przypadku oceny stadium jaskry jest to szczególnie istotne, ponieważ dane pochodzą z~różnych ośrodków, są wykonane innymi funduskamerami, a~etykiety mogą powstawać na podstawie różnych kryteriów. W~niniejszym rozdziale opisano wykorzystane zbiory danych oraz sposób ujednolicenia etykiet stadiów. Następnie przedstawiono przetwarzanie wstępne obrazów, zastosowaną augmentację oraz sposób podziału danych na zbiory uczące, walidacyjne i~testowe.
 
-\section{Charakterystyka wykorzystanych zbiorów danych - Antoni Naczke}\label{section:zbiory}
+\section{Charakterystyka wykorzystanych zbiorów danych - Mateusz Dobry, Antoni Naczke}\label{section:zbiory}
 
 W~celu stworzenia niniejszego systemu uczono wiele modeli, które wymagały różnych rodzajów etykiet, dlatego konieczne było wykorzystanie licznych, zróżnicowanych zbiorów danych. Detektor potrzebuje informacji o~położeniu tarczy nerwu wzrokowego, modele segmentacji masek naczyń, tarczy i~kielicha, klasyfikator przesiewowy podziału na oczy zdrowe i~oczy z~jaskrą, a~klasyfikator stadium oznaczenia jaskry wczesnej i~zaawansowanej. Wszystkie wykorzystane zbiory danych są publicznie dostępne do celów naukowych.
 
@@ -877,7 +877,7 @@ Dodatkowo z~prawdopodobieństwem 50\% maski tarczy i~kielicha losowo poszerzano 
 Odpowiedni podział danych jest kluczowy zarówno dla uczenia modeli, jak i~dla wiarygodnej oceny ich działania. Szczególnym zagrożeniem jest wyciek danych (ang. \emph{data leakage}), czyli sytuacja, w~której zdjęcia tego samego pacjenta pojawiają się jednocześnie w~zbiorze uczącym i~testowym. Model może wtedy zapamiętać cechy konkretnego pacjenta zamiast rozpoznawać cechy choroby, przez co uzyskane wyniki są zawyżone.
 
 \subsubsection*{Dane klasyfikatora przesiewowego}
-Dane podzielono na zbiory uczący, walidacyjny i~testowy w~proporcjach 70\%, 15\% i~15\%, według pacjentów (oba oczy tej samej osoby w~jednym zbiorze) oraz warstwowo względem zbioru źródłowego i~klasy. Oficjalne podziały zbiorów zachowano. Maski tarczy, kielicha i~naczyń są wejściem klasyfikatora, dlatego zdjęcie testowe klasyfikatora nie mogło być wcześniej użyte do uczenia modeli segmentacji. Z~tego powodu dla zdjęć występujących również w~zbiorach segmentacji (REFUGE, ORIGA, PAPILA, Chákṣu, FIVES i~HRF) przyjęto ten sam podział co w~modelach segmentacji: zdjęcie uczące segmentacji pozostaje zdjęciem uczącym klasyfikatora, a~zdjęcie testowe segmentacji jego zdjęciem testowym. Pozostałe zdjęcia podzielono losowo według tych samych zasad. Detektor uczono wyłącznie na zbiorze G1020, którego nie wykorzystano ani do uczenia, ani do oceny klasyfikatora przesiewowego. Zbiór walidacyjny służył do wyboru epoki i~progu decyzyjnego, a~zbiór testowy wykorzystano jednorazowo, po zamrożeniu modeli i~progów.
+Dane podzielono na zbiory uczący, walidacyjny i~testowy w~proporcjach 70\%, 15\% i~15\%, według pacjentów (oba oczy tej samej osoby w~jednym zbiorze) oraz warstwowo względem zbioru źródłowego i~klasy. Oficjalne podziały zbiorów zachowano. Położenie wycinka tarczy wyznaczane jest na podstawie maski tarczy, a~maski tarczy, kielicha i~naczyń są wejściem klasyfikatora stadium, dlatego zdjęcie testowe klasyfikatora nie mogło być wcześniej użyte do uczenia modeli segmentacji. Z~tego powodu dla zdjęć występujących również w~zbiorach segmentacji (REFUGE, ORIGA, PAPILA, Chákṣu, FIVES i~HRF) przyjęto ten sam podział co w~modelach segmentacji: zdjęcie uczące segmentacji pozostaje zdjęciem uczącym klasyfikatora, a~zdjęcie testowe segmentacji jego zdjęciem testowym. Pozostałe zdjęcia podzielono losowo według tych samych zasad. Detektor uczono wyłącznie na zbiorze G1020, którego nie wykorzystano ani do uczenia, ani do oceny klasyfikatora przesiewowego. Zbiór walidacyjny służył do wyboru epoki i~progu decyzyjnego, a~zbiór testowy wykorzystano jednorazowo, po zamrożeniu modeli i~progów.
 
 \subsubsection*{Dane klasyfikatora stadium}
 W~celu uczenia oraz ewaluacji klasyfikatora stadium zaawansowania choroby zastosowano 5-krotną walidację krzyżową (ang. \emph{5-fold cross-validation})~\cite{kohavi1995}. Polega ona na podzieleniu całego zbioru na pięć części o~podobnej liczebności, a~następnie pięciokrotnym uczeniu modelu, przy czym za każdym razem inna część stanowi zbiór testowy, a~pozostałe służą do uczenia i~walidacji. Metoda ta pozwala na małym zbiorze danych trafniej ocenić jakość modelu, ponieważ wynik w~mniejszym stopniu zależy od tego, które zdjęcia przypadkowo trafią do zbioru testowego.
@@ -901,7 +901,7 @@ Mając na uwadze różnorodność ośrodków, w~których wykonywane są zdjęcia
 
 Istotnym aspektem w~planowaniu rozwiązania była wyjaśnialność modeli decyzyjnych. Potok zaprojektowano tak, aby użytkownik poza wynikiem klasyfikacji otrzymywał również wyniki pośrednie, takie jak maski segmentacji i~wartość współczynnika vCDR, które pozwalają ocenić podjętą decyzję. Dodatkowo zastosowano mapy aktywacji, które wskazują obszary zdjęcia istotne dla decyzji modeli i~umożliwiają wizualną analizę działania potoku.
 
-\section{Architektura potoku przetwarzania - Antoni Naczke}\label{section:architektura}
+\section{Architektura potoku przetwarzania - Mateusz Dobry, Antoni Naczke}\label{section:architektura}
 System diagnostyczny ma postać potoku, w którym zdjęcie pacjenta jest analizowane przez kolejne etapy detekcji, segmentacji oraz klasyfikacji. Finalny wynik potoku trafia do raportu końcowego. Schemat architektury przedstawiono na rysunku~\ref{fig:schemat_potoku}.
 
 \begin{figure}[H]
@@ -1407,7 +1407,7 @@ Ze zbioru uczącego wyłączono również zbiór G1020, którego etykiety nie wy
 \section{Implementacja map aktywacji}\label{section:gradcam_impl}
 W~niniejszym podrozdziale opisano sposób wyznaczania map aktywacji wykorzystywanych w~module wyjaśnialności, którego rolę w~potoku przedstawiono w~podrozdziale~\ref{section:architektura}.
 
-\subsection{Mechanizm wyznaczania map - Antoni Naczke}\label{subsection:cam_mechanizm}
+\subsection{Mechanizm wyznaczania map - Antoni Naczke, Mateusz Dobry}\label{subsection:cam_mechanizm}
 Do wyznaczenia map potrzebne są aktywacje wybranych warstw sieci oraz ich gradienty. W~tym celu wykorzystano mechanizm uchwytów (ang. \emph{hooks}) biblioteki PyTorch. Uchwyt to funkcja dołączana do wybranej warstwy, która zbiera te informacje podczas przetwarzania zdjęcia i~propagacji wstecznej.
 
 W~obu metodach gradient liczony jest względem różnicy wyników obu klas, a~nie względem samego wyniku przewidzianej klasy:
@@ -1495,7 +1495,7 @@ Dla zdrowych oczu mapy każdej z~gałęzi klasyfikatora przesiewowego uśrednian
 \end{figure}
 
 
-\subsection{Ilościowa ocena map - Antoni Naczke}\label{subsection:cam_ocena}
+\subsection{Ilościowa ocena map - Antoni Naczke, Mateusz Dobry}\label{subsection:cam_ocena}
 W~celu rozszerzenia analizy map aktywacji wprowadzono dodatkowo metryki ilościowe. Na podstawie masek uzyskanych w~procesie segmentacji tarczy oraz kielicha wyznaczane są trzy obszary: kielich, rąbek i~obszar poza tarczą. Dla każdego z~tych fragmentów obliczany jest procentowy udział sumy wartości aktywacji przypadającej na niego, porównywany z~procentem obszaru, jaki zajmuje on w~stosunku do całego wycinka. Na podstawie tej informacji można przeanalizować, który z~danych obszarów był ponadprzeciętnie interesujący dla modeli.
 
 
@@ -1649,7 +1649,7 @@ Próg decyzyjny klasyfikatora przesiewowego (0,358) dobrano na zbiorze walidacyj
 
 \section{Wyniki klasyfikacji stadium zaawansowania jaskry - Antoni Naczke}\label{section:wyniki_grading}
 
-\section{Ocena całego potoku diagnostycznego}\label{section:wyniki_potok}
+\section{Ocena całego potoku diagnostycznego - Mateusz Dobry, Antoni Naczke}\label{section:wyniki_potok}
 \subsection*{Porównanie wariantów}
 Oba warianty oceniono na tych samych 100 zdjęciach zbioru GAMMA (50 zdrowych, 26 z~jaskrą wczesną, 24 z~zaawansowaną). Żaden klasyfikator jaskry ani stadium nie był uczony na tym zbiorze. Wyniki zestawiono w~tabeli~\ref{tab:warianty_gamma}.
 
@@ -1680,9 +1680,10 @@ Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało
 
 Na tej podstawie jako system końcowy wybrano wariant wielokanałowy. Wybór nie wynika z~istotnej przewagi trafności, lecz z~wyższej zgodności stadium (kappa) przy porównywalnej trafności oraz z~tego, że jawne maski i~cechy geometryczne pozwalają wyjaśnić decyzję w~raporcie.
 
-\section{Analiza błędów klasyfikacji}\label{section:bledy}
+\section{Analiza błędów klasyfikacji - Mateusz Dobry}\label{section:bledy}
 
-\section{Analiza i interpretacja map aktywacji Grad-CAM - Antoni Naczke}\label{section:gradcam_wyniki}
+\section{Analiza i interpretacja map aktywacji Grad-CAM - Antoni Naczke, Mateusz Dobry}\label{section:gradcam_wyniki}
+\textcolor{red}{\textit{Do uzupełnienia po obliczeniach: testy poprawności map aktywacji (test z~losowymi wagami sieci i~zasłanianie tarczy) dla klasyfikatora przesiewowego i~klasyfikatora stadium systemu końcowego, wykonane tak samo jak dla wariantu z~modelem RETFound.}}
 
 %% ============================================================
 %% ROZDZIAŁ 7 — APLIKACJA WEBOWA
@@ -2540,14 +2541,63 @@ We wszystkich przypadkach interfejs wyświetlił werdykt i~poziom pewności zgod
 %% ============================================================
 \chapter{Podsumowanie}\label{chapter:podsumowanie}
 
-\section{Ocena realizacji celów pracy}
+\section{Ocena realizacji celów pracy - Mateusz Dobry}\label{section:ocena_celow}
+Celem pracy było opracowanie systemu, który na podstawie zdjęcia dna oka rozpoznaje jaskrę i~określa jej stadium, oraz udostępnienie go w~postaci aplikacji webowej (podrozdział~\ref{section:cel}). Cel ten zrealizowano: opracowano modułowy potok diagnostyczny złożony z~detekcji obszaru tarczy, segmentacji naczyń, segmentacji tarczy i~kielicha oraz dwuetapowej klasyfikacji, a~następnie wdrożono go jako publicznie dostępną aplikację. Poniżej odniesiono się do kolejnych punktów zakresu pracy.
 
-\section{Ograniczenia rozwiązania}
-\begin{itemize}
-  \item \textbf{Porównanie wariantów na małym zbiorze.} Warianty porównano wyłącznie na 100 zdjęciach GAMMA, częściowo widzianych przez model segmentacji. Różnica trafności mieści się w~niepewności pomiaru, a~etapu wykrywania nie porównano na tych samych danych testowych.
-\end{itemize}
+Przegląd architektur przedstawiono w~rozdziale~\ref{chapter:teoria}. W~stosunku do pierwotnego zakresu, który obejmował splotowe sieci neuronowe, analizę rozszerzono o~transformery wizyjne i~modele bazowe. Okazało się to uzasadnione: zamiana enkodera wycinka tarczy z~sieci splotowej na transformer DINOv2 dała największy zysk spośród sprawdzonych zmian klasyfikatora przesiewowego, podnosząc AUC na zbiorze walidacyjnym z~0,922 do 0,932--0,934 (tabela~\ref{tab:ablacja_przesiew}). Opracowano i~porównano dwa warianty oceny stadium (podrozdział~\ref{section:warianty}).
 
-\section{Kierunki dalszego rozwoju}
+Zebrano i~ujednolicono publiczne zbiory danych (rozdział~\ref{chapter:dane}): 3668 par zdjęcie--maska do segmentacji tarczy i~kielicha, 1042 zdjęcia z~ośmiu zbiorów do segmentacji naczyń oraz sześć zbiorów głównych i~trzy pomocnicze do uczenia klasyfikatora przesiewowego. Etykiety stadium z~różnych źródeł sprowadzono do wspólnego schematu z~progiem MD równym $-6$~dB.
+
+Wszystkie moduły potoku zaimplementowano i~oceniono na zbiorach testowych rozłącznych z~danymi uczącymi. Detektor tarczy osiągnął mAP@50 równe 98,1\% (podrozdział~\ref{section:wyniki_detekcja}), segmentacja naczyń współczynnik Dice 0,902 (podrozdział~\ref{section:wyniki_naczynia}), a~segmentacja tarczy i~kielicha współczynniki Dice 0,961 i~0,872 przy średnim błędzie vCDR równym 0,044 (podrozdział~\ref{section:wyniki_tarcza}). Wyznaczany vCDR wskazywał oczy z~dużym kielichem z~polem pod krzywą ROC równym 0,932. Cały potok poprawnie sklasyfikował 84\% zdjęć zbioru GAMMA w~trzech klasach, przy kappie kwadratowej 0,864 (podrozdział~\ref{section:wyniki_potok}). \textcolor{red}{\textit{Do uzupełnienia o wynik klasyfikatora przesiewowego na zbiorze testowym (podrozdział 6.4) i wynik klasyfikatora stadium (podrozdział 6.5).}}
+
+Ocenę uzupełniono o~mapy aktywacji Grad-CAM i~LayerCAM oraz o~miary ilościowe, które pokazują, jaka część mapy przypada na kielich, rąbek i~obszar poza tarczą (podrozdział~\ref{section:gradcam_impl}). Wraz z~maskami segmentacji i~wartością vCDR pozwalają one użytkownikowi ocenić, na czym opiera się decyzja systemu.
+
+Aplikację webową wdrożono z~częścią serwerową na platformie Modal i~częścią kliencką na platformie Vercel (rozdział~\ref{chapter:aplikacja}). Analiza jednego zdjęcia na wdrożonym serwerze trwała od 2,8 do 3,2~s, a~raport zawiera wynik, maski, biomarkery i~mapy aktywacji wraz z~objaśnieniami.
+
+Największym wyzwaniem pozostaje ocena stadium. Granica między jaskrą wczesną a~zaawansowaną wynika z~badania pola widzenia, a~nie z~wyglądu tarczy, dlatego na zdjęciu dna oka jest słabo widoczna. Klasyfikator stadium zachowuje kolejność przypadków na danych z~nowych ośrodków, ale zaniża stadium, a~optymalny próg różni się między ośrodkami. \textcolor{red}{\textit{Potrzeba info od Antka na temat: wyniki klasyfikatora stadium na PAPILA i GAMMA (AUC, czułość i swoistość dla zaawansowanej) do podania tutaj i w 6.5.}}
+
+\section{Ograniczenia rozwiązania - Mateusz Dobry}\label{section:ograniczenia}
+Części zaplanowanych analiz nie wykonano, ponieważ w~końcowym okresie pracy klaster obliczeniowy TASK, na którym uczono modele, był niedostępny. Autorzy są świadomi, że analizy te należałoby przeprowadzić, jednak ograniczenia czasowe nie pozwoliły na wykonanie związanych z~nimi obliczeń. Poniżej omówiono każde z~ograniczeń: czego dotyczy, jak może wpływać na przedstawione wyniki oraz w~jaki sposób można je zweryfikować.
+
+\subsubsection*{Wybór enkodera klasyfikatora przesiewowego}
+W~systemie końcowym wycinek tarczy analizuje ogólny model DINOv2 ViT-L/14, a~w~wariancie porównawczym model RETFound-DINOv2 uczony na zdjęciach siatkówki. Obu enkoderów nie porównano na tym samym zbiorze walidacyjnym i~przy tych samych ziarnach losowych, dlatego wyboru enkodera nie można uzasadnić wyłącznie własnymi wynikami. Literatura wskazuje, że w~zadaniach okulistycznych taki wybór jest uzasadniony. Qingshan Hou i~współautorzy~\cite{hou2025dinov2retfound} wykazali, że DINOv2 dorównuje modelowi RETFound lub go przewyższa w~wykrywaniu chorób oczu, w~tym jaskry (AUC 0,958 wobec 0,940), a~RETFound ma przewagę głównie w~przewidywaniu chorób ogólnoustrojowych. Dávid Isztl i~współautorzy~\cite{isztl2025foundation} doszli do podobnego wniosku: niewielkie ogólne modele były w~zadaniach siatkówkowych bliskie najlepszym, a~model RETFound wygrywał tylko w~najtrudniejszym zadaniu, czyli pięciostopniowej ocenie retinopatii cukrzycowej. Można więc oczekiwać, że różnica między enkoderami w~niniejszym zadaniu byłaby niewielka. Różnica rzędu 0,02 AUC mieściłaby się w~błędzie standardowym AUC na zbiorze walidacyjnym (podrozdział~\ref{subsection:porownanie_architektur}). Weryfikacja wymaga uczenia obu wariantów na tym samym podziale danych, z~co najmniej dwoma ziarnami, i~porównania ich testem DeLonga~\cite{delong1988}.
+
+\subsubsection*{Wyniki na zbiorze GAMMA i~porównanie wariantów}
+Na zbiorze GAMMA nie uczono żadnego klasyfikatora, jednak 70 ze 100 jego zdjęć wykorzystano do uczenia segmentacji tarczy i~kielicha, a~15 do jej walidacji. Na zdjęciach widzianych przez segmentację maski mogą więc być dokładniejsze niż na zdjęciach nowych. Sayash Kapoor i~Arvind Narayanan~\cite{kapoor2023leakage} zaliczają przetwarzanie wstępne wykonane wspólnie na danych uczących i~testowych do typowych przyczyn przecieku informacji, który zawyża wyniki modeli uczenia maszynowego. Maski i~wyznaczone z~nich cechy geometryczne są wejściem klasyfikatora stadium systemu końcowego, dlatego wynik całego potoku na zbiorze GAMMA należy traktować jako górne oszacowanie jego skuteczności. Z~tego samego powodu porównanie wariantów w~podrozdziale~\ref{section:wyniki_potok} może sprzyjać wariantowi wielokanałowemu. Porównanie wykonano ponadto tylko na 100 zdjęciach, więc różnica trafności między wariantami mieści się w~niepewności pomiaru, a~etapu wykrywania obu wariantów nie porównano na tych samych danych testowych. Ograniczenie nie dotyczy zbioru testowego klasyfikatora przesiewowego, którego zdjęcia nie były użyte do uczenia segmentacji (podrozdział~\ref{section:podzial}). Wpływ przecieku można oszacować, porównując wyniki na 30 zdjęciach GAMMA, których segmentacja nie widziała w~uczeniu, z~wynikami na pozostałych, a~usunąć go, ucząc segmentację bez zbioru GAMMA.
+
+\subsubsection*{Niepewność wyników i~kalibracja}
+Wyniki na zbiorze GAMMA pochodzą ze 100 zdjęć, a~porównania wariantów klasyfikatora przesiewowego ze zbioru walidacyjnego zawierającego 85 zdjęć oczu z~jaskrą. Przy takiej liczebności błąd standardowy AUC wynosi około 0,02~\cite{hanley1982}, więc różnice mniejsze niż kilka setnych nie są rozstrzygające. W~pracy nie podano przedziałów ufności wyznaczonych metodą bootstrap ani nie oceniono kalibracji prawdopodobieństw. Chuan Guo i~współautorzy~\cite{guo2017calibration} pokazali, że współczesne głębokie sieci neuronowe są zwykle źle skalibrowane i~zawyżają pewność swoich odpowiedzi. Dodatkowo dane uczące są częściowo zrównoważone, więc prawdopodobieństwo zwracane przez model nie odpowiada częstości jaskry w~populacji. Ma to znaczenie dla wartości predykcyjnej dodatniej: dla przykładowej czułości 90\% i~swoistości 80\% przy częstości jaskry 2\% wynosiłaby ona tylko około 8\% (wzór~\ref{eq:ppv_npv}), czyli większość skierowań dotyczyłaby osób zdrowych. Taka sytuacja jest typowa dla badań przesiewowych chorób rzadkich, ale wymaga opisania w~raporcie dla użytkownika.
+
+\subsubsection*{Wielokrotne wykorzystanie danych do wyboru modelu}
+Na zbiorze walidacyjnym wybierano epokę, próg decyzyjny i~wariant architektury. Cynthia Dwork i~współautorzy~\cite{dwork2015holdout} wykazali, że każde kolejne podjęcie decyzji na tym samym zbiorze stopniowo zmniejsza jego wartość jako niezależnej oceny. Dlatego wyniki na zbiorze walidacyjnym, w~tym tabela~\ref{tab:ablacja_przesiew}, są optymistyczne. Wymaga to tym większej dyscypliny w~korzystaniu ze zbioru testowego.
+
+\subsubsection*{Jakość etykiet i~podział danych}
+W~trakcie pracy wykryto błędy w~etykietach części walidacyjnej zbioru REFUGE oraz powtórzenia zdjęć między zbiorami REFUGE i~REFUGE2. Klasyfikator przesiewowy nie korzystał z~tych danych, ale jego etykiet nie porównano z~poprawioną wersją zestawienia diagnoz. Curtis Northcutt, Anish Athalye i~Jonas Mueller~\cite{northcutt2021labelerrors} pokazali, że błędy etykiet w~zbiorach testowych mogą zmienić kolejność porównywanych modeli. Drugim ograniczeniem jest zbiór HVD, który nie zawiera identyfikatorów pacjentów, przez co oba oczy tej samej osoby mogą trafić do różnych części podziału, mimo grupowania zdjęć niemal identycznych (podrozdział~\ref{section:podzial}). Ekin Yagis i~współautorzy~\cite{yagis2021leakage} wykazali na danych obrazowych, że podział na poziomie obrazów zamiast pacjentów wyraźnie zawyża wyniki. Dotyczy to odsetka wykrytej jaskry wczesnej podanego w~tabeli~\ref{tab:ablacja_przesiew} oraz wyników walidacji krzyżowej klasyfikatora stadium.
+
+\subsubsection*{Zmienność losowa uczenia}
+Każdy wariant klasyfikatora przesiewowego uczono z~jednym albo dwoma ziarnami losowymi. Xavier Bouthillier i~współautorzy~\cite{bouthillier2021variance} pokazali, że zmienność wynikająca z~ziarna losowego i~podziału danych jest często porównywalna z~różnicami między metodami raportowanymi w~literaturze. Różnice mniejsze niż 0,01 AUC między wariantami w~tabeli~\ref{tab:ablacja_przesiew} nie pozwalają więc wskazać lepszego wariantu, a~rzetelne porównanie wymagałoby co najmniej kilku ziaren dla każdego z~nich.
+
+\subsubsection*{Komitet sieci segmentacji i~czas działania}
+Komitet sześciu sieci segmentacji tarczy i~kielicha poprawia współczynnik Dice kielicha na zbiorze testowym segmentacji tylko z~0,868 do 0,872 w~porównaniu z~pojedynczą siecią, a~jest około sześciokrotnie wolniejszy. Nie zbadano, czy ta różnica przenosi się na wynik klasyfikatorów. Komitety modeli poprawiają również oszacowanie niepewności~\cite{lakshminarayanan2017}, więc ewentualną rezygnację z~komitetu należałoby ocenić także pod tym kątem.
+
+\textcolor{red}{\textit{Do rozszerzenia o~podejście Antka (ograniczenia klasyfikatora stadium i~całego potoku).}}
+
+\section{Kierunki dalszego rozwoju - Mateusz Dobry}\label{section:rozwoj}
+Najbliższym krokiem jest wykonanie analiz opisanych w~podrozdziale~\ref{section:ograniczenia}: porównania enkoderów na tym samym podziale danych oraz oceny z~przedziałami ufności i~kalibracji. Poza nimi wyniki pracy wskazują kilka kierunków rozwoju.
+
+\subsubsection*{Dane z~nowych ośrodków}
+Skuteczność modeli zależy od źródła zdjęć, co widać zarówno w~wynikach segmentacji dla poszczególnych zbiorów (podrozdziały~\ref{section:wyniki_naczynia} i~\ref{section:wyniki_tarcza}), jak i~w~zaniżaniu stadium na danych zewnętrznych. Przed użyciem systemu z~nowym aparatem należałoby sprawdzić jego działanie na próbce zdjęć z~tego aparatu i~w~razie potrzeby dobrać na niej progi decyzyjne. Docelowo dane uczące powinny obejmować więcej ośrodków, populacji i~modeli funduskamer, a~ocena kliniczna powinna odbyć się na danych zebranych prospektywnie, czyli w~warunkach rzeczywistego badania przesiewowego.
+
+\subsubsection*{Dodatkowe rodzaje badań}
+Granica między jaskrą wczesną a~zaawansowaną jest określona przez badanie pola widzenia, dlatego samo zdjęcie dna oka niesie o~niej ograniczoną informację. Naturalnym rozszerzeniem jest uwzględnienie obrazów OCT, które mierzą grubość warstwy włókien nerwowych siatkówki. Zbiór GAMMA zawiera, oprócz zdjęć dna oka, wolumeny OCT, a~zbiór GRAPE pomiary grubości tej warstwy, więc dane do takiego rozszerzenia są publicznie dostępne. W~niniejszej pracy pomiar OCT wykorzystano jedynie pośrednio, jako zadanie pomocnicze klasyfikatora przesiewowego.
+
+\subsubsection*{Dokładniejsza segmentacja kielicha}
+Kielich jest segmentowany wyraźnie gorzej niż tarcza (współczynnik Dice 0,872 wobec 0,961), a~dla oczu o~dużym kielichu vCDR jest zaniżany. Granica kielicha jest niejednoznaczna także dla ekspertów, dlatego poprawę mogą przynieść funkcje straty skupione na granicy obiektu oraz uczenie na maskach od kilku anotatorów.
+
+\subsubsection*{Czas działania i~niepewność wyniku}
+Komitet sieci segmentacji można zastąpić pojedynczą siecią, co skraca wnioskowanie około sześciokrotnie przy niewielkiej różnicy jakości. Raport mógłby ponadto podawać miarę niepewności wyniku, np.~rozrzut odpowiedzi modeli komitetu, i~zalecać potwierdzenie wyniku badaniem pola widzenia, gdy prawdopodobieństwo jest bliskie progu.
+
+\textcolor{red}{\textit{Do rozszerzenia o~podejście Antka i~Amili (rozwój klasyfikatora stadium i~aplikacji).}}
 
 %% ============================================================
 %% BIBLIOGRAFIA
@@ -3195,6 +3245,30 @@ Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2017/745 z~dnia 5 kwietnia 
 
 \bibitem{pytest}
 Krekel H. i~in., \emph{pytest Documentation}, dokumentacja biblioteki, \url{https://docs.pytest.org/} [dostęp: 25.11.2026].
+
+\bibitem{hou2025dinov2retfound}
+Hou Q., Zhou Y., Goh J.\,H.\,L. i~in., \emph{Is an Ultra Large Natural Image-Based Foundation Model Superior to a Retina-Specific Model for Detecting Ocular and Systemic Diseases?}, arXiv:2502.06289, 2025. Dostępny online: \url{https://arxiv.org/abs/2502.06289} [dostęp: 26.11.2026].
+
+\bibitem{isztl2025foundation}
+Isztl D., Spitznagel T., Somfai G.\,M., Santos R., \emph{When Do Domain-Specific Foundation Models Justify Their Cost? A~Systematic Evaluation Across Retinal Imaging Tasks}, arXiv:2511.22001, 2025. Dostępny online: \url{https://arxiv.org/abs/2511.22001} [dostęp: 26.11.2026].
+
+\bibitem{kapoor2023leakage}
+Kapoor S., Narayanan A., \emph{Leakage and the Reproducibility Crisis in Machine-Learning-Based Science}, Patterns, 2023, vol.~4, nr~9, 100804. Dostępny online: \url{https://doi.org/10.1016/j.patter.2023.100804}
+
+\bibitem{guo2017calibration}
+Guo C., Pleiss G., Sun Y., Weinberger K.\,Q., \emph{On Calibration of Modern Neural Networks}, Proceedings of the 34th International Conference on Machine Learning (ICML), PMLR, 2017, vol.~70, s.~1321--1330.
+
+\bibitem{dwork2015holdout}
+Dwork C., Feldman V., Hardt M., Pitassi T., Reingold O., Roth A., \emph{The Reusable Holdout: Preserving Validity in Adaptive Data Analysis}, Science, 2015, vol.~349, nr~6248, s.~636--638. Dostępny online: \url{https://doi.org/10.1126/science.aaa9375}
+
+\bibitem{northcutt2021labelerrors}
+Northcutt C.\,G., Athalye A., Mueller J., \emph{Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks}, Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks, 2021.
+
+\bibitem{yagis2021leakage}
+Yagis E., Atnafu S.\,W., García Seco de Herrera A. i~in., \emph{Effect of Data Leakage in Brain MRI Classification Using 2D Convolutional Neural Networks}, Scientific Reports, 2021, vol.~11, 22544. Dostępny online: \url{https://doi.org/10.1038/s41598-021-01681-w}
+
+\bibitem{bouthillier2021variance}
+Bouthillier X., Delaunay P., Bronzi M. i~in., \emph{Accounting for Variance in Machine Learning Benchmarks}, Proceedings of Machine Learning and Systems (MLSys), 2021, vol.~3, s.~747--769.
 
 \end{thebibliography}
 
