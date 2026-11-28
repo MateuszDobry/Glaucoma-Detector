@@ -304,17 +304,59 @@ YOLO     &-& \emph{You Only Look Once}~-- rodzina jednoetapowych modeli detekcji
 %% ============================================================
 \chapter{Wstęp}\label{chapter:wstep}
 
-Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~-- po zaćmie~-- drugą najczęstszą przyczyną ślepoty. Szacuje się, że w~2020~roku chorowało na nią około 76~milionów osób, a~ze względu na starzenie się społeczeństw liczba ta może wzrosnąć do około 112~milionów w~2040~roku. Znaczna część chorych nie jest świadoma swojej choroby: według metaanalizy badań populacyjnych w~każdym regionie świata ponad połowa przypadków jaskry pozostaje niewykryta. Wynika to z~faktu, że jaskra w~początkowych etapach rozwija się bezobjawowo, stopniowo zawężając pole widzenia, aż do całkowitej utraty wzroku. Dlatego kluczowe jest jak najszybsze wykrycie choroby oraz określenie stopnia jej zaawansowania, które pozwala dobrać odpowiednie metody hamowania jej postępu.
+Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie~\cite{who2019}, a~ze względu na starzenie się społeczeństw liczba chorych będzie rosła~\cite{tham2014}. Znaczna część chorych nie jest świadoma swojej choroby: według metaanalizy badań populacyjnych w~każdym regionie świata ponad połowa przypadków jaskry pozostaje niewykryta~\cite{soh2021}. Wynika to z~faktu, że jaskra w~początkowych etapach rozwija się bezobjawowo, stopniowo zawężając pole widzenia, aż do całkowitej utraty wzroku. Dane epidemiologiczne omówiono szerzej w~podrozdziale~\ref{section:jaskra}. Dlatego kluczowe jest jak najszybsze wykrycie choroby oraz określenie stopnia jej zaawansowania, które pozwala dobrać odpowiednie metody hamowania jej postępu.
 
 Diagnostyka jaskry opiera się na kilku badaniach: pomiarze ciśnienia wewnątrzgałkowego (tonometrii), badaniu pola widzenia (perymetrii), optycznej tomografii koherencyjnej (OCT) oraz ocenie tarczy nerwu wzrokowego, m.in. na fotografii dna oka. Pełna diagnostyka wymaga jednak dostępu do drogiej, specjalistycznej aparatury, co znacząco utrudnia prowadzenie masowych badań przesiewowych. Z~drugiej strony dwuwymiarowe zdjęcia dna oka, wykonywane za pomocą funduskamery, są powszechnie dostępne i~stosunkowo tanie do pozyskania. Ocena stopnia zaawansowania choroby wyłącznie na ich podstawie stanowi jednak dla specjalistów duże wyzwanie ze względu na brak informacji o~trójwymiarowej strukturze tarczy nerwu wzrokowego.
 
-Z~powodu tych ograniczeń w~ostatnich latach obserwuje się dynamiczny rozwój systemów wspomagania decyzji klinicznych opartych na sztucznej inteligencji, w~szczególności na głębokich sieciach neuronowych analizujących fotografie dna oka. Większość z~tych modeli skupia się na binarnej klasyfikacji pacjenta (chory lub zdrowy), zdecydowanie mniej jest natomiast rozwiązań dla problemu stopniowania zaawansowania jaskry. Istotnym ograniczeniem wielu takich systemów jest również brak wyjaśnienia podejmowanych decyzji, co utrudnia lekarzom zaufanie do ich wyników.
+Z~powodu tych ograniczeń w~ostatnich latach obserwuje się dynamiczny rozwój systemów wspomagania decyzji klinicznych opartych na sztucznej inteligencji, w~szczególności na głębokich sieciach neuronowych analizujących fotografie dna oka. Większość z~tych modeli skupia się na binarnej klasyfikacji pacjenta (chory lub zdrowy). Na tym zadaniu oparto m.in. międzynarodowe wyzwania REFUGE~\cite{orlando2020refuge} i~AIROGS~\cite{devente2023airogs}, w~których najlepsze rozwiązania osiągnęły skuteczność porównywalną z~okulistami. Zdecydowanie mniej jest natomiast rozwiązań dla problemu stopniowania zaawansowania jaskry: wyzwanie GAMMA~\cite{wu2023}, poświęcone ocenie stadium, łączy zdjęcia dna oka z~obrazami OCT, a~prace wykorzystujące wyłącznie zdjęcia dna oka (podrozdział~\ref{section:istniejace}) oceniano na danych z~tych samych ośrodków co dane uczące. Istotnym ograniczeniem wielu takich systemów jest również brak wyjaśnienia podejmowanych decyzji, co utrudnia lekarzom zaufanie do ich wyników.
+
+Na tym tle wkładem własnym pracy są:
+\begin{itemize}
+  \item potok, który na podstawie samego zdjęcia dna oka wykrywa obszar tarczy, segmentuje naczynia, tarczę i~kielich, rozpoznaje jaskrę i~określa jej stadium, a~oprócz etykiety zwraca wyniki pośrednie: maski, wartość vCDR i~mapy aktywacji,
+  \item klasyfikator stadium, którego wejście tworzą obraz barwny wycinka tarczy, maski segmentacji i~cechy geometryczne tarczy,
+  \item sprowadzenie etykiet stadium z~kilku publicznych zbiorów do wspólnego schematu z~progiem MD równym $-6$~dB,
+  \item ocena całego potoku na zbiorze GAMMA, niewykorzystanym w~uczeniu klasyfikatorów, oraz porównanie dwóch wariantów potoku,
+  \item aplikacja webowa udostępniająca cały potok w~przeglądarce.
+\end{itemize}
 
 Nawet skuteczny model pozostaje mało użyteczny, jeśli korzystanie z~niego wymaga znajomości języków programowania i~środowisk obliczeniowych. Dlatego oprócz opracowania samych modeli w~ramach pracy przygotowano aplikację webową, która udostępnia ich działanie w~przeglądarce internetowej bez instalowania dodatkowego oprogramowania. Aplikacja prezentuje wynik analizy w~formie raportu zrozumiałego również dla osób nieznających szczegółów technicznych rozwiązania: oprócz przewidywanego stadium choroby pokazuje wyznaczone miary i~wizualizacje, które pozwalają ocenić, na jakiej podstawie model podjął decyzję.
 
 \section{Cel i zakres pracy - Amila Amarasekara}\label{section:cel}
 
-Celem pracy jest opracowanie i~implementacja modelu opartego na głębokich sieciach neuronowych, który klasyfikuje stadium jaskry na podstawie analizy obrazów dna oka, z~wykorzystaniem uczenia transferowego i~technik augmentacji danych, w~celu zwiększenia dostępności narzędzi diagnostycznych w~ośrodkach bez dostępu do specjalistycznej aparatury okulistycznej. Opracowany system ma ułatwić przeprowadzanie masowych badań przesiewowych. Celem praktycznym jest również stworzenie aplikacji webowej, która zapewni łatwy dostęp do funkcjonalności modeli oraz umożliwi przejrzystą interpretację ich wyników.
+Celem głównym pracy jest opracowanie modelu uczenia głębokiego, który na podstawie zdjęcia dna oka rozpoznaje jaskrę i~klasyfikuje jej stadium. Rozwiązanie ma zwiększyć dostępność diagnostyki w~ośrodkach bez specjalistycznej aparatury okulistycznej i~ułatwić prowadzenie masowych badań przesiewowych.
+
+Cel główny podzielono na następujące cele szczegółowe:
+\begin{enumerate}
+  \item[C1.] wykrywanie obszaru tarczy nerwu wzrokowego na zdjęciu,
+  \item[C2.] segmentacja naczyń krwionośnych siatkówki,
+  \item[C3.] segmentacja tarczy i~kielicha nerwu wzrokowego oraz wyznaczanie współczynnika vCDR,
+  \item[C4.] rozpoznawanie jaskry w~badaniu przesiewowym (oko zdrowe lub z~jaskrą),
+  \item[C5.] określanie stadium jaskry (wczesne lub zaawansowane) również na danych z~ośrodka, z~którego nie pochodziły dane uczące,
+  \item[C6.] wyjaśnianie decyzji klasyfikatorów za pomocą map aktywacji,
+  \item[C7.] udostępnienie całego potoku w~aplikacji webowej, która przedstawia wynik w~formie zrozumiałego raportu.
+\end{enumerate}
+
+Dla każdego celu szczegółowego przyjęto mierzalne kryterium powodzenia (tabela~\ref{tab:kryteria}). Progi dla segmentacji tarczy i~kielicha oraz dla rozpoznawania jaskry odniesiono do wyników najlepszych zespołów i~okulistów w~wyzwaniach REFUGE~\cite{orlando2020refuge} i~AIROGS~\cite{devente2023airogs}, a~próg dla oceny stadium do wyników uczestników wyzwania GAMMA~\cite{wu2023}. Realizację kryteriów oceniono w~podrozdziale~\ref{section:ocena_celow}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Mierzalne kryteria powodzenia celów szczegółowych}
+  \label{tab:kryteria}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    Cel & Kryterium (na zbiorze testowym, rozłącznym z~danymi uczącymi) \\
+    \midrule
+    C1 & mAP@50 detektora tarczy co najmniej 95\% \\
+    C2 & współczynnik Dice segmentacji naczyń co najmniej 0,80 \\
+    C3 & Dice tarczy co najmniej 0,95, Dice kielicha co najmniej 0,85, średni błąd bezwzględny vCDR nie większy niż 0,05 \\
+    C4 & czułość co najmniej 85\% przy progu wybranym na zbiorze walidacyjnym, czyli na poziomie okulistów w~wyzwaniach REFUGE i~AIROGS \\
+    C5 & na zewnętrznym zbiorze GAMMA ważona kwadratowo kappa co najmniej 0,80 i~trafność trójklasowa co najmniej 80\% \\
+    C6 & mapy aktywacji zmieniają się po losowej reinicjalizacji wag sieci (test wiarygodności) i~skupiają się na tarczy nerwu wzrokowego w~większym stopniu, niż wynika to z~jej udziału w~powierzchni obrazu \\
+    C7 & czas analizy jednego zdjęcia w~aplikacji nie dłuższy niż 10~s \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 Zakres pracy obejmuje:
 \begin{itemize}
@@ -335,7 +377,7 @@ Rozdział drugi omawia przegląd teoretyczny. Najpierw opisano jaskrę jako prob
 
 Rozdział trzeci opisuje wykorzystane publiczne zbiory danych, sposób ujednolicenia etykiet stadiów, przetwarzanie wstępne, augmentację oraz podział danych na zbiory uczące, walidacyjne i~testowe.
 
-W~rozdziale czwartym przedstawiono założenia projektowe i~architekturę potoku diagnostycznego. Opracowano dwa warianty potoku, które korzystają z~tych samych modeli segmentacji i~podobnego klasyfikatora przesiewowego, a~różnią się sposobem oceny stadium. W~pierwszym, przyjętym jako system końcowy, stadium określa osobny komitet dwóch sieci, którego wejście tworzą obraz barwny wycinka tarczy, maski segmentacji i~cechy geometryczne tarczy. W~drugim stadium wyznacza głowica pomocnicza klasyfikatora przesiewowego opartego na modelu bazowym dla obrazów siatkówki RETFound, bez masek i~cech geometrycznych na wejściu. Rozdział piąty opisuje implementację i~uczenie poszczególnych modeli obu wariantów.
+W~rozdziale czwartym przedstawiono założenia projektowe i~architekturę potoku diagnostycznego. Opracowano dwa warianty potoku, które korzystają z~tych samych modeli segmentacji i~podobnego klasyfikatora przesiewowego, a~różnią się sposobem oceny stadium. W~pierwszym, przyjętym jako system końcowy, stadium określa osobny komitet dwóch sieci, którego wejście tworzą obraz barwny wycinka tarczy, maski segmentacji i~cechy geometryczne tarczy. W~drugim stadium wyznacza głowica pomocnicza klasyfikatora przesiewowego opartego na modelu bazowym dla obrazów siatkówki RETFound, bez masek i~cech geometrycznych na wejściu. Dwa warianty powstały równolegle jako dwa podejścia do oceny stadium: z~jawnie podaną informacją o~budowie tarczy i~bez niej. Ich porównanie na wspólnym zbiorze GAMMA (podrozdział~\ref{section:wyniki_potok}) miało pokazać, czy taka informacja poprawia ocenę stadium. Rozwiązaniem docelowym, działającym w~aplikacji, jest wariant pierwszy, a~drugi przedstawiono jako wariant porównawczy. Tytuł pracy mówi o~modelu uczenia głębokiego, ponieważ o~stadium decyduje ostatecznie jeden klasyfikator. Pozostałe modele potoku przygotowują dla niego wejście i~dostarczają wyników pośrednich prezentowanych w~raporcie. Rozdział piąty opisuje implementację i~uczenie poszczególnych modeli obu wariantów.
 
 Rozdział szósty zawiera ocenę modeli: wyniki detekcji, segmentacji i~klasyfikacji, ocenę całego potoku, porównanie obu wariantów, analizę błędów oraz analizę map aktywacji Grad-CAM. W~rozdziale siódmym opisano aplikację webową, która udostępnia działanie potoku użytkownikowi. Rozdział ósmy podsumowuje pracę, ocenia realizację celów, wskazuje ograniczenia rozwiązania i~kierunki dalszego rozwoju. Dodatek A~zawiera instrukcję użytkownika aplikacji.
 
@@ -351,7 +393,7 @@ Praca została wykonana zespołowo. Podział zadań implementacyjnych oraz autor
     Autor & Zakres prac implementacyjnych & Fragmenty pracy \\
     \midrule
     Antoni Naczke &
-    przygotowanie danych i~etykiet stadium (HVD, GRAPE), wielokanałowa reprezentacja wejścia, uczenie i~dobór klasyfikatora stadium, moduł map aktywacji, ocena klasyfikatora stadium i~całego potoku na zbiorze GAMMA &
+    przygotowanie danych i~etykiet stadium (KIM, GRAPE), wielokanałowa reprezentacja wejścia, uczenie i~dobór klasyfikatora stadium, moduł map aktywacji, ocena klasyfikatora stadium i~całego potoku na zbiorze GAMMA &
     2.1, 2.1.1, 2.1.2\textsuperscript{*}, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 2.3.3, 2.4, 3.1\textsuperscript{*}, 3.2, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.1, 4.2\textsuperscript{*}, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}, 4.5\textsuperscript{*}, 5.5, 5.7\textsuperscript{*}, 6.5, 6.6\textsuperscript{*}, 6.8\textsuperscript{*} \\
     \midrule
     Mateusz Dobry &
@@ -379,7 +421,7 @@ Niniejszy rozdział stanowi wprowadzenie do zagadnień teoretycznych niezbędnyc
 
 Jaskra (łac. \emph{glaucoma}) jest przewlekłą, postępującą neuropatią nerwu wzrokowego~\cite{weinreb2014}. Jej istotą jest powolne obumieranie komórek zwojowych siatkówki oraz zanik ich aksonów, co prowadzi do charakterystycznych zmian w~wyglądzie tarczy nerwu wzrokowego oraz warstwy włókien nerwowych siatkówki. Jaskra nie stanowi pojedynczej jednostki chorobowej, lecz grupę schorzeń, wśród których najczęstsze są jaskra pierwotna otwartego kąta oraz jaskra zamkniętego kąta. Głównym modyfikowalnym czynnikiem ryzyka jest podwyższone ciśnienie wewnątrzgałkowe, choć choroba może rozwijać się także przy ciśnieniu mieszczącym się w~normie. Leczenie polega na obniżaniu ciśnienia wewnątrzgałkowego, które pozwala spowolnić lub zahamować postęp choroby, lecz nie odwraca powstałych już uszkodzeń~\cite{weinreb2014}.
 
-Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~po zaćmie drugą najczęstszą przyczyną ślepoty~\cite{who2019}. Szacuje się, że w~2020~roku na jaskrę chorowało około 76~milionów osób na całym świecie, a~ze względu na globalne zjawisko starzenia się społeczeństw prognozuje się, że liczba ta wzrośnie do około 112~milionów w~2040~roku~\cite{tham2014}.
+Jaskra jest główną przyczyną nieodwracalnej utraty wzroku na świecie i~po zaćmie drugą najczęstszą przyczyną ślepoty~\cite{who2019}. Według prognozy opartej na metaanalizie badań populacyjnych z~2014~roku w~2020~roku na jaskrę miało chorować około 76~milionów osób na całym świecie, a~ze względu na globalne zjawisko starzenia się społeczeństw liczba ta ma wzrosnąć do około 112~milionów w~2040~roku~\cite{tham2014}. Liczby te są wynikiem modelowania, a~nie bezpośredniego pomiaru.
 
 Z~perspektywy zdrowia publicznego największym wyzwaniem związanym z~jaskrą jest jej bezobjawowy rozwój we wczesnych etapach. Z~tego powodu choroba ta nazywana jest \enquote{cichym złodziejem wzroku}. Ubytki w~polu widzenia pojawiają się najpierw na jego obwodzie i~na tym etapie są kompensowane przez korę wzrokową mózgu oraz drugie, zdrowe oko. Powoduje to opóźnioną reakcję pacjenta, który zgłasza się do lekarza dopiero wtedy, gdy uszkodzenia obejmują centralną część pola widzenia i~są już nieodwracalne. Badania epidemiologiczne wskazują, że ponad 50\% chorych w~krajach rozwiniętych oraz do 90\% w~krajach rozwijających się pozostaje niezdiagnozowanych~\cite{quigley2006}, a~według nowszej metaanalizy w~Afryce odsetek nierozpoznanych przypadków sięga około 94\%~\cite{soh2021}. 
 
@@ -464,13 +506,13 @@ Zhuang Liu i~współautorzy pokazali, że klasyczna sieć splotowa zmodernizowan
 Komitet modeli (ang. \emph{ensemble}) łączy predykcje kilku sieci, najczęściej przez uśrednienie prawdopodobieństw. Gdy błędy członków komitetu są słabo skorelowane, uśrednienie zmniejsza wariancję predykcji i~zwykle poprawia wynik względem pojedynczej sieci, a~rozrzut predykcji członków może służyć jako miara niepewności~\cite{lakshminarayanan2017}. W~walidacji krzyżowej $k$-krotnej zbiór dzieli się na $k$~części i~uczy $k$~modeli, z~których każdy jest oceniany na innej części~\cite{kohavi1995}. Modele uzyskane w~kolejnych podziałach mogą następnie tworzyć komitet. Dodatkowo predykcje można uśrednić po prostych przekształceniach obrazu wejściowego, np. odbiciu poziomym, wykonywanych w~czasie wnioskowania (ang. \emph{test-time augmentation}, TTA).
 
 \subsubsection*{Uczenie wielozadaniowe}
-W~uczeniu wielozadaniowym jedna sieć ma kilka głowic uczonych jednocześnie na powiązanych zadaniach, a~funkcja straty jest ważoną sumą strat poszczególnych zadań~\cite{caruana1997}. Zadanie pomocnicze działa jak regularyzacja: wymusza reprezentacje użyteczne także poza zadaniem głównym, co pomaga przy małej liczbie etykiet. W~niniejszej pracy uczenie wielozadaniowe zastosowano w~klasyfikatorze przesiewowym: oprócz głowicy wykrywania jaskry ma on głowice pomocnicze przewidujące stadium w~skalach zbiorów HVD i~GLEAM oraz grubość warstwy włókien nerwowych zmierzoną w~OCT (zbiór GRAPE), opisane w~podrozdziale~\ref{section:screening}.
+W~uczeniu wielozadaniowym jedna sieć ma kilka głowic uczonych jednocześnie na powiązanych zadaniach, a~funkcja straty jest ważoną sumą strat poszczególnych zadań~\cite{caruana1997}. Zadanie pomocnicze działa jak regularyzacja: wymusza reprezentacje użyteczne także poza zadaniem głównym, co pomaga przy małej liczbie etykiet. W~niniejszej pracy uczenie wielozadaniowe zastosowano w~klasyfikatorze przesiewowym: oprócz głowicy wykrywania jaskry ma on głowice pomocnicze przewidujące stadium w~skalach zbiorów KIM i~GLEAM oraz grubość warstwy włókien nerwowych zmierzoną w~OCT (zbiór GRAPE), opisane w~podrozdziale~\ref{section:screening}.
 
 \subsubsection*{Zastosowanie w~pracy}
 W~pracy zastosowano dwa podejścia do klasyfikacji.
 \begin{itemize}
   \item \textbf{Wariant wielokanałowy (system końcowy).} Wykrywanie jaskry realizuje klasyfikator przesiewowy, w~którym wycinek tarczy (448~px, trzy kanały barwne i~kanał bezczerwony) analizuje transformer DINOv2 ViT-L/14, a~całe zdjęcie (512~px) sieć EfficientNet-B0. Stadium określa komitet dwóch sieci: transformera DINOv2 ViT-S/14 i~sieci splotowej ConvNeXt V2 Tiny, których prawdopodobieństwa są uśredniane. Wejście obu sieci składa się z~obrazu barwnego wycinka tarczy i~trzech masek segmentacji, a~ich cechy są łączone z~cechami geometrycznymi tarczy, takimi jak vCDR i~szerokość rąbka w~sektorach. Taki dobór łączy modele o~różnych założeniach, co zwykle zmniejsza korelację ich błędów.
-  \item \textbf{Wariant z~modelem bazowym.} Wycinek tarczy analizuje transformer ViT-L/14 z~wagami RETFound, a~całe zdjęcie sieć EfficientNet-B0. Cechy obu sieci są łączone i~trafiają do głowicy wykrywania jaskry oraz głowic pomocniczych. Stadium wyznaczane jest z~głowicy pomocniczej uczonej na etykietach zbioru HVD, bez osobnego klasyfikatora stadium.
+  \item \textbf{Wariant z~modelem bazowym.} Wycinek tarczy analizuje transformer ViT-L/14 z~wagami RETFound, a~całe zdjęcie sieć EfficientNet-B0. Cechy obu sieci są łączone i~trafiają do głowicy wykrywania jaskry oraz głowic pomocniczych. Stadium wyznaczane jest z~głowicy pomocniczej uczonej na etykietach zbioru KIM, bez osobnego klasyfikatora stadium.
 \end{itemize}
 
 \subsection{Architektury segmentacji semantycznej - Mateusz Dobry}\label{subsection:architektury_seg}
@@ -712,35 +754,55 @@ Wartość mAP zależy od progu IoU, przy którym predykcja jest uznawana za popr
 \end{itemize}
 
 \section{Przegląd istniejących rozwiązań - Antoni Naczke}\label{section:istniejace}
-Zdecydowana większość prac, których tematyką jest automatyczna analiza zdjęć dna oka, skupia się na klasyfikacji binarnej: rozpoznaniu, czy oko jest zdrowe, czy dotknięte jaskrą. Publikacji skupiających się na stworzeniu rozwiązania do stopniowania zaawansowania choroby jest dużo mniej. Poniżej omówiono metody zastosowane w~pracach najbliższych tematyce niniejszej pracy.
+Zdecydowana większość prac, których tematyką jest automatyczna analiza zdjęć dna oka, skupia się na klasyfikacji binarnej: rozpoznaniu, czy oko jest zdrowe, czy dotknięte jaskrą. Publikacji skupiających się na stworzeniu rozwiązania do stopniowania zaawansowania choroby jest dużo mniej. Poniżej omówiono najpierw wyniki międzynarodowych wyzwań dotyczących wykrywania jaskry, segmentacji tarczy i~kielicha oraz oceny stadium, a~następnie metody zastosowane w~pracach najbliższych tematyce niniejszej pracy.
+
+\subsubsection*{Klasyfikacja binarna w~wyzwaniach REFUGE i~AIROGS}
+W~wyzwaniu REFUGE~\cite{orlando2020refuge} zespoły oceniano na 400 zdjęciach testowych, z~których 40 przedstawiało oczy z~jaskrą. Spośród 12 zespołów najlepszy osiągnął pole pod krzywą ROC równe 0,989 i~czułość 97,5\% przy swoistości 85\%. Dwa najlepsze zespoły uzyskały lepsze wyniki niż dwóch okulistów, którzy na tym samym zbiorze osiągnęli czułość 85\% przy swoistości około 91\%. Wyzwanie AIROGS~\cite{devente2023airogs} sprawdzało odporność modeli na dane z~wielu ośrodków. Zbiór uczący liczył 101\,442 zdjęcia, a~testowy 11\,290 zdjęć, łącznie od ponad 60 tysięcy pacjentów z~około 500 ośrodków. Najlepszy zespół osiągnął czułość 85\% przy swoistości 95\%, zbliżoną do wyników okulistów (czułość 86\% przy swoistości 94\%). Oba wyzwania dotyczyły wyłącznie rozpoznania jaskry, bez oceny jej stadium.
+
+\subsubsection*{Segmentacja tarczy i~kielicha nerwu wzrokowego}
+Wyzwanie REFUGE obejmowało również segmentację tarczy i~kielicha~\cite{orlando2020refuge}. Najlepsze zespoły uzyskały współczynnik Dice 0,960 dla tarczy i~0,884 dla kielicha oraz średni błąd bezwzględny vCDR równy 0,041. Najczęściej stosowano sieci typu U-Net uczone na wycinkach obszaru tarczy, często po przekształceniu do współrzędnych biegunowych, jak w~sieci M-Net~\cite{fu2018mnet}. Wyniki te uzyskano na innym zbiorze testowym niż wyniki niniejszej pracy, dlatego można je z~nimi porównywać tylko orientacyjnie.
+
+\subsubsection*{Ocena stadium w~wyzwaniu GAMMA}
+Wyzwanie GAMMA~\cite{wu2023} dotyczyło oceny stadium jaskry w~trzech klasach (oko zdrowe, jaskra wczesna i~zaawansowana) na podstawie zdjęcia dna oka i~obrazu OCT. Miarą rankingu była ważona kwadratowo kappa, a~zespoły oceniano na 100 parach obrazów. W~etapie wstępnym wzięło udział 70 zespołów, a~do etapu końcowego zakwalifikowano 10. Najlepsze zespoły uzyskały kappę równą 0,855, 0,850 i~0,848. Model bazowy organizatorów, korzystający wyłącznie ze zdjęć dna oka, osiągnął kappę 0,673, a~z~obu modalności 0,732. W~niniejszej pracy wykorzystano 100 publicznie dostępnych par ze zbioru GAMMA, które nie są zbiorem testowym wyzwania, dlatego wyników nie można bezpośrednio porównać z~rankingiem wyzwania.
+
+\subsubsection*{Modele bazowe dla obrazów siatkówki}
+Model RETFound~\cite{zhou2023retfound} uczono wstępnie bez etykiet na około 1,6~mln obrazów siatkówki (zdjęć dna oka i~obrazów OCT), a~następnie dostrajano do wielu zadań, w~tym wykrywania jaskry. Późniejsze porównania pokazały, że ogólny model DINOv2~\cite{oquab2024dinov2} dorównuje mu w~wykrywaniu chorób oczu~\cite{hou2025dinov2retfound}. Oba modele wykorzystano w~niniejszej pracy (podrozdział~\ref{section:warianty}).
 
 \subsubsection*{Komitet sieci splotowych do klasyfikacji stadium jaskry}
 Hyeonsung Cho i~współautorzy użyli 3460 zdjęć od 2204 pacjentów wykonanych w~dwóch szpitalach w~Korei Południowej~\cite{cho2021}. Stadium określono na podstawie wyglądu tarczy i~wartości MD według skali Hodappa, a~każdą etykietę zweryfikowało niezależnie trzech specjalistów. Jaskrę przedperymetryczną i~łagodną połączono w~klasę jaskry wczesnej, a~umiarkowaną i~ciężką w~klasę jaskry późnej, co odpowiada granicy $-6$~dB. Na wejście sieci podawano kanał bezczerwony zdjęcia o~rozmiarze $299 \times 299$ pikseli, przetworzony jednym z~kilku filtrów obrazu, m.in. wyrównaniem histogramu, filtrem medianowym lub wyostrzaniem. Łącząc dwie architektury (Inception-v3 i~Inception-ResNet-v2), różną liczbę warstw w~pełni połączonych i~różne filtry, uzyskano 56 modeli, których prawdopodobieństwa uśredniano w~komitecie. Model oceniono w~10-krotnej walidacji krzyżowej z~podziałem na poziomie oczu, przy czym do zbioru włączano oba oczy tego samego pacjenta.
 
 \subsubsection*{Wieloetapowa klasyfikacja jaskry z~fuzją głosowania sieci}
-Vijaya Kumar Velpula i~Lakhan Dev Sharma zastosowali komitet pięciu sieci splotowych uczonych wstępnie na zbiorze ImageNet: ResNet50, AlexNet, VGG19, DenseNet-201 i~Inception-ResNet-v2, których ostateczny wynik wyznaczano przez głosowanie większościowe~\cite{velpula2023}. Na zbiorach HVD i~Drishti przeprowadzili klasyfikację trójklasową, obejmującą te same klasy co w~niniejszej pracy: oko zdrowe, jaskrę wczesną i~zaawansowaną. Zbiór Drishti zawiera wyłącznie podział na oczy zdrowe i~chore, dlatego autorzy wyznaczyli w~nim stadia na podstawie współczynnika CDR, przyjmując progi 0,41 i~0,5. Takie etykiety opisują wygląd tarczy, a~nie stopień uszkodzenia czynnościowego. Ponadto wartość CDR różni się znacznie również u~osób zdrowych (podrozdział~\ref{subsection:diagnostyka}), więc oko z~naturalnie dużym kielichem może zostać błędnie oznaczone jako chore. Modele oceniono w~5-krotnej walidacji krzyżowej wewnątrz każdego zbioru.
+Vijaya Kumar Velpula i~Lakhan Dev Sharma zastosowali komitet pięciu sieci splotowych uczonych wstępnie na zbiorze ImageNet: ResNet50, AlexNet, VGG19, DenseNet-201 i~Inception-ResNet-v2, których ostateczny wynik wyznaczano przez głosowanie większościowe~\cite{velpula2023}. Na zbiorach KIM i~Drishti przeprowadzili klasyfikację trójklasową, obejmującą te same klasy co w~niniejszej pracy: oko zdrowe, jaskrę wczesną i~zaawansowaną. Zbiór Drishti zawiera wyłącznie podział na oczy zdrowe i~chore, dlatego autorzy wyznaczyli w~nim stadia na podstawie współczynnika CDR, przyjmując progi 0,41 i~0,5. Takie etykiety opisują wygląd tarczy, a~nie stopień uszkodzenia czynnościowego. Ponadto wartość CDR różni się znacznie również u~osób zdrowych (podrozdział~\ref{subsection:diagnostyka}), więc oko z~naturalnie dużym kielichem może zostać błędnie oznaczone jako chore. Modele oceniono w~5-krotnej walidacji krzyżowej wewnątrz każdego zbioru.
 
 \subsubsection*{Uczenie maszynowe w~ocenie zaawansowania jaskry}
 Sukhumal Thanapaisal i~współautorzy zebrali 2940 zdjęć od 1789 pacjentów z~dwóch szpitali w~Tajlandii i~określili stadium na podstawie pełnych kryteriów Hodappa, uwzględniających wartość MD, liczbę uszkodzonych punktów pola widzenia i~ich odległość od punktu fiksacji~\cite{thanapaisal2025}. Etykiety nadawało trzech specjalistów, a~przypadki sporne rozstrzygał czwarty. Ze względu na małą liczbę przypadków łagodnych połączono je z~umiarkowanymi, uzyskując trzy klasy: oko zdrowe, jaskrę łagodną lub umiarkowaną oraz jaskrę ciężką. Granica między klasami chorobowymi odpowiada więc wartości MD równej $-12$~dB. Z~każdego zdjęcia wycinano obszar tarczy nerwu wzrokowego i~skalowano go do $224 \times 224$ pikseli. Wykorzystano sieć EfficientNet-B7 uczoną wstępnie na zbiorze ImageNet: najpierw uczono wyłącznie nową warstwę klasyfikującą, a~następnie dostrajano ostatnie 39\% warstw sieci. Do oceny wydzielono zbiór testowy liczący 186 zdjęć, w~którym każde zdjęcie pochodziło od innego pacjenta.
 
 \subsubsection*{Porównanie wyników}
 
-Wyniki omówionych prac zestawiono w~tabeli~\ref{tab:istniejace}. Choć wszystkie trzy prace klasyfikują stadium jaskry, ich bezpośrednie porównanie nie jest możliwe, ponieważ różnią się definicją stadiów, zbiorami danych i~sposobem oceny modeli. Sama trafność nie pokazuje też, jak modele radzą sobie z~poszczególnymi stadiami. W~pracy Velpuli i~Sharmy model na zbiorze HVD poprawnie rozpoznał jedynie około 57\% przypadków jaskry wczesnej, mimo trafności przekraczającej 85\%. Z~kolei Thanapaisal i~współautorzy wskazują, że najczęstszym błędem ich modelu było zaliczenie jaskry ciężkiej do klasy łagodnej lub umiarkowanej, co tłumaczą rozbieżnością między wyglądem tarczy a~wynikiem badania pola widzenia. Wszystkie podane wyniki uzyskano na danych z~tych samych ośrodków co dane uczące, nie wiadomo więc, jak modele poradziłyby sobie ze zdjęciami wykonanymi innymi funduskamerami. Dlatego w~niniejszej pracy model sprawdzono dodatkowo na zewnętrznym zbiorze GAMMA.
+Wyniki omówionych prac zestawiono w~tabeli~\ref{tab:istniejace}. Choć wszystkie trzy prace klasyfikują stadium jaskry, ich bezpośrednie porównanie nie jest możliwe, ponieważ różnią się definicją stadiów, zbiorami danych i~sposobem oceny modeli. Sama trafność nie pokazuje też, jak modele radzą sobie z~poszczególnymi stadiami. W~pracy Velpuli i~Sharmy model na zbiorze KIM poprawnie rozpoznał jedynie około 57\% przypadków jaskry wczesnej, mimo trafności przekraczającej 85\%. Z~kolei Thanapaisal i~współautorzy wskazują, że najczęstszym błędem ich modelu było zaliczenie jaskry ciężkiej do klasy łagodnej lub umiarkowanej, co tłumaczą rozbieżnością między wyglądem tarczy a~wynikiem badania pola widzenia. Żadna z~tych prac nie podaje kappy, a~tylko jedna podaje czułość dla klasy jaskry wczesnej. Wszystkie podane wyniki uzyskano na danych z~tych samych ośrodków co dane uczące, nie wiadomo więc, jak modele poradziłyby sobie ze zdjęciami wykonanymi innymi funduskamerami. Dlatego w~niniejszej pracy model sprawdzono dodatkowo na zewnętrznym zbiorze GAMMA.
 
 \begin{table}[H]
   \centering
   \small
   \caption{Porównanie prac dotyczących oceny stadium jaskry na podstawie zdjęć dna oka}
   \label{tab:istniejace}
-  \begin{tabular}{@{}p{2.6cm}p{2.9cm}p{3.2cm}p{3.6cm}r@{}}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.5cm}rrrr@{}}
     \toprule
-    Praca & Dane & Klasy & Sposób oceny & Trafność \\
+    Praca & Dane i~sposób oceny & Klasy & Trafność & AUC & QWK & Czułość\textsuperscript{a} \\
     \midrule
-    Cho i~in.~\cite{cho2021} & niepubliczne, 3460 zdjęć & zdrowe, wczesna, późna ($-6$~dB) & walidacja krzyżowa po oczach & 88,1\% \\
-    Velpula i~Sharma~\cite{velpula2023} & HVD, 1542 zdjęcia & zdrowe, wczesna, zaawansowana & walidacja krzyżowa & 85,4\% \\
-    Thanapaisal i~in.~\cite{thanapaisal2025} & niepubliczne, 2940 zdjęć & zdrowe, łagodna lub umiarkowana, ciężka ($-12$~dB) & wydzielony zbiór testowy & 87,1\% \\
+    Cho i~in.~\cite{cho2021} & niepubliczne, 3460 zdjęć, walidacja krzyżowa po oczach & zdrowe, wczesna, późna ($-6$~dB) & 88,1\% & 0,975\textsuperscript{b} & -- & -- \\
+    Velpula i~Sharma~\cite{velpula2023} & KIM, 1542 zdjęcia, walidacja krzyżowa & zdrowe, wczesna, zaawansowana & 85,4\% & 0,97\textsuperscript{b} & -- & ok.~57\%\textsuperscript{c} \\
+    Thanapaisal i~in.~\cite{thanapaisal2025} & niepubliczne, 2940 zdjęć, wydzielony zbiór testowy & zdrowe, łagodna lub umiarkowana, ciężka ($-12$~dB) & 87,1\% & 0,932\textsuperscript{d} & -- & 82,3\%\textsuperscript{d} \\
+    \midrule
+    System końcowy (niniejsza praca) & GAMMA, 100 zdjęć, zbiór zewnętrzny & zdrowe, wczesna, zaawansowana ($-6$~dB) & 84\% & -- & 0,864 & {\color{red}?} \\
+    Wariant porównawczy (niniejsza praca) & GAMMA, 100 zdjęć, zbiór zewnętrzny & zdrowe, wczesna, zaawansowana ($-6$~dB) & 79\% & -- & 0,742 & 65\% \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
+
+  \vspace{1mm}
+  {\footnotesize \raggedright
+  \textsuperscript{a}~czułość dla klasy jaskry wczesnej, \textsuperscript{b}~uśrednione po klasach, \textsuperscript{c}~wyznaczona z~macierzy pomyłek podanej przez autorów, \textsuperscript{d}~dla klasy jaskry łagodnej lub umiarkowanej; --~miara niepodana w~pracy.\par}
 \end{table}
 
 %% ============================================================
@@ -755,10 +817,10 @@ W~celu stworzenia niniejszego systemu uczono wiele modeli, które wymagały ró�
 
 Do uczenia detektora obszaru tarczy nerwu wzrokowego wykorzystano zbiór G1020~\cite{bajwa2020g1020}, opisany w~podrozdziale~\ref{subsection:yolo_dane}.
 
-Do uczenia segmentacji tarczy i~kielicha wykorzystano 3668 par zdjęcie--maska z~sześciu zbiorów: REFUGE (1200), G1020 (790), ORIGA (650), PAPILA (488), Chákṣu (440) i~GAMMA (100). Zdjęcia GAMMA podzielono tak jak pozostałe: 70 trafiło do części uczącej, 15 do walidacyjnej i~15 do testowej modelu segmentacji. Do segmentacji naczyń wykorzystano 1042 zdjęcia z~ośmiu zbiorów: FIVES~\cite{jin2022fives} (800), TRENDS (72), HRF~\cite{budai2013hrf} (45), RETA~\cite{lyu2022reta} (35), CHASE\_DB1~\cite{fraz2012chase} (28), LES-AV~\cite{orlando2018lesav} (22), DRIVE~\cite{staal2004drive} (20) i~STARE~\cite{hoover2000stare} (20).
+Do uczenia segmentacji tarczy i~kielicha wykorzystano 3668 par zdjęcie--maska z~sześciu zbiorów: REFUGE (1200), G1020 (790), ORIGA (650), PAPILA (488), Chákṣu (440) i~GAMMA (100). Zdjęcia GAMMA podzielono tak jak pozostałe: 70 trafiło do części uczącej, 15 do walidacyjnej i~15 do testowej modelu segmentacji. Do segmentacji naczyń wykorzystano 1042 zdjęcia z~ośmiu zbiorów: FIVES~\cite{jin2022fives} (800), TREND~\cite{popovic2021trend} (72), HRF~\cite{budai2013hrf} (45), RETA~\cite{lyu2022reta} (35), CHASE\_DB1~\cite{fraz2012chase} (28), LES-AV~\cite{orlando2018lesav} (22), DRIVE~\cite{staal2004drive} (20) i~STARE~\cite{hoover2000stare} (20).
 
 \subsubsection*{Dane klasyfikatora przesiewowego}
-Klasyfikator przesiewowy uczono na sześciu zbiorach głównych: REFUGE~\cite{orlando2020refuge}, ORIGA~\cite{zhang2010origa}, Chákṣu~\cite{kumar2023chaksu}, PAPILA~\cite{kovalyk2022papila}, FIVES~\cite{jin2022fives} i~HRF~\cite{budai2013hrf}. Zbiory te powstały w~placówkach na całym świecie, a~zdjęcia wykonano różnymi funduskamerami, dzięki czemu dane wejściowe modelu są zróżnicowane. Etykiety \enquote{oko zdrowe} i~\enquote{jaskra} nadali autorzy zbiorów na podstawie diagnozy klinicznej. Ze zbioru REFUGE wykorzystano wyłącznie części uczącą i~testową, ponieważ w~części walidacyjnej stwierdzono niezgodność etykiet z~opisem zbioru. W~zbiorach FIVES i~HRF klasę negatywną stanowią także oczy z~innymi chorobami siatkówki, co uczy model odróżniać jaskrę od innych zmian. Zdjęcia oczu z~podejrzeniem jaskry ze zbioru PAPILA nie miały etykiety w~zadaniu głównym. Pomocniczo, z~wagą 0,5 w~funkcji straty, wykorzystano zbiory HVD~\cite{ahn2018} i~GLEAM (jaskra tak/nie oraz stadium) oraz GRAPE~\cite{huang2023grape} (grubość warstwy włókien nerwowych z~OCT). Zbioru G1020 nie wykorzystano, ponieważ jego etykiety nie wynikają z~wyglądu tarczy. Współczynnik vCDR wyznaczony z~masek wzorcowych ekspertów rozróżniał w~nim oczy zdrowe i~oczy z~jaskrą z~polem pod krzywą ROC równym zaledwie 0,538, a~klasyfikator osiągał na nim wynik bliski losowemu (około 0,54) niezależnie od tego, czy zbiór był w~danych uczących. Zbioru REFUGE2~\cite{fang2022refuge2} nie wykorzystano.
+Klasyfikator przesiewowy uczono na sześciu zbiorach głównych: REFUGE~\cite{orlando2020refuge}, ORIGA~\cite{zhang2010origa}, Chákṣu~\cite{kumar2023chaksu}, PAPILA~\cite{kovalyk2022papila}, FIVES~\cite{jin2022fives} i~HRF~\cite{budai2013hrf}. Zbiory te powstały w~placówkach na całym świecie, a~zdjęcia wykonano różnymi funduskamerami, dzięki czemu dane wejściowe modelu są zróżnicowane. Etykiety \enquote{oko zdrowe} i~\enquote{jaskra} nadali autorzy zbiorów na podstawie diagnozy klinicznej. Ze zbioru REFUGE wykorzystano wyłącznie części uczącą i~testową, ponieważ w~części walidacyjnej stwierdzono niezgodność etykiet z~opisem zbioru. W~zbiorach FIVES i~HRF klasę negatywną stanowią także oczy z~innymi chorobami siatkówki, co uczy model odróżniać jaskrę od innych zmian. Zdjęcia oczu z~podejrzeniem jaskry ze zbioru PAPILA nie miały etykiety w~zadaniu głównym. Pomocniczo, z~wagą 0,5 w~funkcji straty, wykorzystano zbiory KIM~\cite{ahn2018} i~GLEAM (jaskra tak/nie oraz stadium) oraz GRAPE~\cite{huang2023grape} (grubość warstwy włókien nerwowych z~OCT). Zbioru G1020 nie wykorzystano, ponieważ jego etykiety nie wynikają z~wyglądu tarczy. Współczynnik vCDR wyznaczony z~masek wzorcowych ekspertów rozróżniał w~nim oczy zdrowe i~oczy z~jaskrą z~polem pod krzywą ROC równym zaledwie 0,538, a~klasyfikator osiągał na nim wynik bliski losowemu (około 0,54) niezależnie od tego, czy zbiór był w~danych uczących. Zbioru REFUGE2~\cite{fang2022refuge2} nie wykorzystano.
 
 W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdrowych. W~zbiorach REFUGE, ORIGA i~Chákṣu klasy zrównano przez losowy wybór zdjęć oczu zdrowych, natomiast w~pozostałych zbiorach zachowano wszystkie zdjęcia, a~mniejszą liczebność klasy pozytywnej skompensowano wagą $w_{+} = 2$ w~binarnej entropii krzyżowej. Liczbę zdjęć w~poszczególnych zbiorach z~podziałem na klasy przedstawiono w~tabeli~\ref{tab:zbiory_przesiew}.
 
@@ -768,7 +830,7 @@ W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdro
     \toprule
     Zbiór źródłowy & Oko zdrowe & Jaskra & Razem \\
     \midrule
-    HVD     & 756 & 756 & 1512 \\
+    KIM     & 756 & 756 & 1512 \\
     G1020   & 296 & 296 & 592 \\
     ORIGA   & 168 & 168 & 336 \\
     REFUGE  & 120 & 120 & 280 \\
@@ -784,9 +846,9 @@ W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdro
 \end{table}
 
 \subsubsection*{Dane klasyfikatora stadium}
-Do uczenia i~oceny klasyfikatora stadium wykorzystano zbiory HVD i~GRAPE, a~zbiór GAMMA posłużył jako zewnętrzny zbiór testowy. Liczbę zdjęć w~poszczególnych klasach zestawiono w~tabeli~\ref{tab:zbiory_stadium}, a~sposób wyznaczenia etykiet stadium opisano w~podrozdziale~\ref{section:etykiety}.
+Do uczenia i~oceny klasyfikatora stadium wykorzystano zbiory KIM i~GRAPE, a~zbiór GAMMA posłużył jako zewnętrzny zbiór testowy. Liczbę zdjęć w~poszczególnych klasach zestawiono w~tabeli~\ref{tab:zbiory_stadium}, a~sposób wyznaczenia etykiet stadium opisano w~podrozdziale~\ref{section:etykiety}.
 
-Zbiór HVD (ang. \emph{Harvard Dataverse}), zawiera 1542 zdjęcia dna oka wykonane w~Kim's Eye Hospital w~Seulu i~udostępnione w~repozytorium Harvard Dataverse~\cite{ahn2018}. Zbiór obejmuje 786 zdjęć oczu zdrowych, 289 zdjęć oczu z~jaskrą wczesną i~467 zdjęć oczu z~jaskrą zaawansowaną. Stadium choroby zostało określone przez autorów zbioru. Zbiór nie zawiera wyników badania pola widzenia ani identyfikatorów pacjentów. Jest wykorzystywany przez oba klasyfikatory. W~klasyfikatorze stadium użyto losowo wybranych 336 zdjęć z~jaskrą zaawansowaną, aby ograniczyć przewagę liczebną tej klasy.
+Zbiór KIM, opracowany przez Jin Mo Ahna i~współautorów~\cite{ahn2018}, zawiera 1542 zdjęcia dna oka wykonane w~Kim's Eye Hospital w~Seulu i~udostępnione w~repozytorium Harvard Dataverse. Nazwa zbioru pochodzi od nazwy szpitala. Zbiór obejmuje 786 zdjęć oczu zdrowych, 289 zdjęć oczu z~jaskrą wczesną i~467 zdjęć oczu z~jaskrą zaawansowaną. Stadium choroby zostało określone przez autorów zbioru. Zbiór nie zawiera wyników badania pola widzenia ani identyfikatorów pacjentów. Jest wykorzystywany przez oba klasyfikatory. W~klasyfikatorze stadium użyto losowo wybranych 336 zdjęć z~jaskrą zaawansowaną, aby ograniczyć przewagę liczebną tej klasy.
 
 Zbiór GRAPE~\cite{huang2023grape} powstał z~myślą o~badaniu postępu jaskry i~zawiera dane 263 oczu 144 pacjentów obserwowanych przez kilka lat. Dla każdej wizyty udostępniono wynik badania pola widzenia, wykonanego perymetrem Octopus 900 w~programie G1, a~dla części wizyt również zdjęcie dna oka. Zbiór zawiera ponadto dane kliniczne pacjentów, takie jak wiek i~ciśnienie wewnątrzgałkowe, oraz etykiety progresji choroby, nie zawiera natomiast oznaczenia stadium. W~pracy wykorzystano zdjęcia z~pierwszej wizyty każdego oka.
 
@@ -798,7 +860,7 @@ Zbiór GAMMA~\cite{wu2023} został przygotowany na potrzeby wyzwania dotycząceg
     \toprule
     Zbiór & Jaskra wczesna & Jaskra zaawansowana & Razem \\
     \midrule
-    HVD   & 289 & 336 & 625 \\
+    KIM   & 289 & 336 & 625 \\
     GRAPE & 142 & 120 & 262 \\
     \midrule
     Razem & 431 & 456 & 887 \\
@@ -814,7 +876,7 @@ Zbiór GAMMA~\cite{wu2023} został przygotowany na potrzeby wyzwania dotycząceg
 Etykiety stadium zaawansowania jaskry w~wykorzystanych zbiorach zostały albo nadane przez ich autorów, albo wyznaczone na podstawie badania pola widzenia. Z~tego powodu przed uczeniem konieczne było sprowadzenie etykiet do wspólnego schematu, opisanego w~podrozdziale~\ref{subsection:stadia}.
 
 \subsubsection*{Etykiety nadane przez autorów zbioru}
-W~zbiorze HVD~\cite{ahn2018} stadium zostało określone na podstawie zgodnej oceny dwóch specjalistów. Jako jaskrę wczesną oznaczono oczy z~jaskrowymi ubytkami warstwy włókien nerwowych widocznymi na zdjęciach w~świetle bezczerwonym, przy braku ubytków w~polu widzenia. Jako jaskrę zaawansowaną oznaczono oczy z~niemal całkowitym wydrążeniem tarczy nerwu wzrokowego, z~ciężkim ubytkiem pola widzenia w~obrębie centralnych $10^\circ$ lub bez niego. Zbiór nie zawiera wartości MD, dlatego wykorzystano etykiety nadane przez autorów.
+W~zbiorze KIM~\cite{ahn2018} stadium zostało określone na podstawie zgodnej oceny dwóch specjalistów. Jako jaskrę wczesną oznaczono oczy z~jaskrowymi ubytkami warstwy włókien nerwowych widocznymi na zdjęciach w~świetle bezczerwonym, przy braku ubytków w~polu widzenia. Jako jaskrę zaawansowaną oznaczono oczy z~niemal całkowitym wydrążeniem tarczy nerwu wzrokowego, z~ciężkim ubytkiem pola widzenia w~obrębie centralnych $10^\circ$ lub bez niego. Zbiór nie zawiera wartości MD, dlatego wykorzystano etykiety nadane przez autorów.
 
 W~zbiorze GAMMA~\cite{wu2023} stadium zostało określone przez autorów na podstawie wartości MD z~tym samym progiem $-6$~dB, dlatego jego etykiety wykorzystano bez zmian.
 
@@ -822,7 +884,7 @@ W~zbiorze GAMMA~\cite{wu2023} stadium zostało określone przez autorów na pods
 Zbiór GRAPE~\cite{huang2023grape} nie zawiera oznaczenia stadium ani wskaźnika MD, udostępnia natomiast czułość siatkówki w~poszczególnych punktach pola widzenia. Wartość MD oszacowano więc samodzielnie na podstawie badania wykonanego podczas tej samej wizyty co zdjęcie. Obliczono średnią czułość w~59 punktach pola widzenia z~pominięciem dwóch punktów plamki ślepej, przy czym punkty bez percepcji bodźca przyjęto jako 0~dB. Od średniej czułości odjęto wartość prawidłową dla wieku pacjenta, malejącą o~0,064~dB na rok. Poziom wartości prawidłowej dobrano tak, aby średnie MD całej kohorty było równe wartości $-7{,}11$~dB podanej przez autorów zbioru. Oczy z~oszacowanym MD poniżej $-6$~dB zaliczono do jaskry zaawansowanej, a~pozostałe do wczesnej.
 
 \subsubsection*{Konsekwencje różnych definicji stadium}
-Ujednolicenie progu nie usuwa wszystkich różnic pomiędzy zbiorami. Największym problemem jest to, że w~zbiorze GRAPE granica między klasami wynika z~badania czynnościowego, a~w~zbiorze HVD głównie z~oceny struktury dna oka, obejmującej przypadki skrajne. W~efekcie jaskra wczesna ze zbioru GRAPE może obejmować oczy z~niewielkimi ubytkami w~polu widzenia, a~jaskra zaawansowana także stadium umiarkowane, w~którym tarcza nie jest jeszcze całkowicie wydrążona. Z~tego powodu w~rozdziale~\ref{chapter:wyniki} wyniki klasyfikatora stadium przedstawiono również osobno dla każdego źródła danych.
+Ujednolicenie progu nie usuwa wszystkich różnic pomiędzy zbiorami. Największym problemem jest to, że w~zbiorze GRAPE granica między klasami wynika z~badania czynnościowego, a~w~zbiorze KIM głównie z~oceny struktury dna oka, obejmującej przypadki skrajne. W~efekcie jaskra wczesna ze zbioru GRAPE może obejmować oczy z~niewielkimi ubytkami w~polu widzenia, a~jaskra zaawansowana także stadium umiarkowane, w~którym tarcza nie jest jeszcze całkowicie wydrążona. Z~tego powodu w~rozdziale~\ref{chapter:wyniki} wyniki klasyfikatora stadium przedstawiono również osobno dla każdego źródła danych.
 
 \section{Przetwarzanie wstępne i normalizacja danych - Antoni Naczke, Mateusz Dobry}\label{section:preprocessing}
 Zdjęcia w~wykorzystanych zbiorach różnią się od siebie rozdzielczością, kadrowaniem oraz funduskamerą, którą zostały wykonane. Dlatego przed podaniem ich na wejście sieci konieczne było sprowadzenie ich do jednolitej postaci, wyodrębnienie obszaru istotnego diagnostycznie oraz odrzucenie zdjęć, których nie udało się poprawnie przetworzyć.
@@ -830,10 +892,10 @@ Zdjęcia w~wykorzystanych zbiorach różnią się od siebie rozdzielczością, k
 \subsubsection*{Dane klasyfikatora przesiewowego}
 Klasyfikator przesiewowy analizuje zdjęcie w~dwóch skalach. Wycinek tarczy wyznaczany jest na podstawie maski tarczy z~zapasem 0,6 jej rozmiaru i~skalowany do $448 \times 448$ pikseli. Do trzech kanałów barwnych dołączany jest kanał bezczerwony, czyli kanał zielony po wyrównaniu histogramu metodą CLAHE, który uwydatnia warstwę włókien nerwowych. Całe zdjęcie skalowane jest do $512 \times 512$ pikseli. Do skalowania stosowano uśrednianie pikseli, a~kanały barwne normalizowano średnią i~odchyleniem standardowym zbioru ImageNet, zgodnie z~uczeniem wstępnym sieci.
 
-Maska tarczy, na podstawie której wyznaczany jest wycinek, powstaje w~wyniku segmentacji wykonywanej na fragmencie zdjęcia wskazanym przez detektor. Segmentacja całego zdjęcia przeskalowanego do rozdzielczości modelu obejmowałaby tarczę zaledwie kilkudziesięcioma pikselami, dlatego detektor jest pierwszym krokiem potoku niezależnie od dalszego kadrowania. Klasyfikator przesiewowy korzysta z~maski, ponieważ wycinek jest wtedy wyśrodkowany na tarczy, a~jego rozmiar jest proporcjonalny do jej średnicy, co ujednolica skalę między zbiorami. Klasyfikator stadium wykorzystuje ramkę detektora, ponieważ był rozwijany niezależnie i~uczony na wycinkach HVD o~stałym kadrowaniu.
+Maska tarczy, na podstawie której wyznaczany jest wycinek, powstaje w~wyniku segmentacji wykonywanej na fragmencie zdjęcia wskazanym przez detektor. Segmentacja całego zdjęcia przeskalowanego do rozdzielczości modelu obejmowałaby tarczę zaledwie kilkudziesięcioma pikselami, dlatego detektor jest pierwszym krokiem potoku niezależnie od dalszego kadrowania. Klasyfikator przesiewowy korzysta z~maski, ponieważ wycinek jest wtedy wyśrodkowany na tarczy, a~jego rozmiar jest proporcjonalny do jej średnicy, co ujednolica skalę między zbiorami. Klasyfikator stadium wykorzystuje ramkę detektora, ponieważ był rozwijany niezależnie i~uczony na wycinkach KIM o~stałym kadrowaniu.
 
 \subsubsection*{Dane klasyfikatora stadium}
-W~przypadku danych wykorzystywanych do uczenia klasyfikatora stadium zaawansowania jaskry zdjęcia w~pierwszej kolejności przycinano tak, aby przedstawiały najważniejszy obszar, czyli tarczę nerwu wzrokowego wraz z~jej otoczeniem. Obszar ten lokalizowano za pomocą detektora YOLO (podrozdział~\ref{section:detekcja}). Zdjęcia ze zbioru HVD pomijały ten etap, ponieważ zbiór zawiera gotowe wycinki tarczy przygotowane przez jego autorów. Wycinki te różnią się jednak kadrowaniem i~rozdzielczością od wycinków wyznaczanych przez detektor, co może pozwolić sieci rozpoznać źródło zdjęcia zamiast cech choroby. Z~tego powodu wyniki klasyfikatora stadium przedstawiono również osobno dla każdego źródła danych.
+W~przypadku danych wykorzystywanych do uczenia klasyfikatora stadium zaawansowania jaskry zdjęcia w~pierwszej kolejności przycinano tak, aby przedstawiały najważniejszy obszar, czyli tarczę nerwu wzrokowego wraz z~jej otoczeniem. Obszar ten lokalizowano za pomocą detektora YOLO (podrozdział~\ref{section:detekcja}). Zdjęcia ze zbioru KIM pomijały ten etap, ponieważ zbiór zawiera gotowe wycinki tarczy przygotowane przez jego autorów. Wycinki te różnią się jednak kadrowaniem i~rozdzielczością od wycinków wyznaczanych przez detektor, co może pozwolić sieci rozpoznać źródło zdjęcia zamiast cech choroby. Z~tego powodu wyniki klasyfikatora stadium przedstawiono również osobno dla każdego źródła danych.
 
 Każdy wycinek przetwarzano następnie modelami segmentacji, które wyznaczały maski naczyń krwionośnych, tarczy oraz kielicha (podrozdział~\ref{subsection:architektury_seg}). Na wejście klasyfikatora podawano maskę naczyń, maskę kielicha oraz maskę rąbka nerwowo-siatkówkowego, otrzymaną przez odjęcie maski kielicha od maski tarczy. Kolejne etapy przetwarzania przedstawiono na rysunku~\ref{fig:segmentacja}.
 
@@ -886,7 +948,7 @@ Dane podzielono na zbiory uczący, walidacyjny i~testowy w~proporcjach 70\%, 15\
 \subsubsection*{Dane klasyfikatora stadium}
 W~celu uczenia oraz ewaluacji klasyfikatora stadium zaawansowania choroby zastosowano 5-krotną walidację krzyżową (ang. \emph{5-fold cross-validation})~\cite{kohavi1995}. Polega ona na podzieleniu całego zbioru na pięć części o~podobnej liczebności, a~następnie pięciokrotnym uczeniu modelu, przy czym za każdym razem inna część stanowi zbiór testowy, a~pozostałe służą do uczenia i~walidacji. Metoda ta pozwala na małym zbiorze danych trafniej ocenić jakość modelu, ponieważ wynik w~mniejszym stopniu zależy od tego, które zdjęcia przypadkowo trafią do zbioru testowego.
 
-W~każdym podziale około 70\% danych stanowi zbiór uczący, 20\% zbiór testowy, a~pozostałe 10\% zbiór walidacyjny, na podstawie którego wybierana jest najlepsza epoka uczenia. Przy 887 zdjęciach oznacza to około 620 zdjęć uczących, 90 walidacyjnych i~177 testowych. Podział zachowywał proporcje klas w~każdej części (ang. \emph{stratified group k-fold}). W~zbiorze GRAPE zdjęcia obu oczu tego samego pacjenta umieszczano zawsze w~tej samej części. Zbiór HVD nie zawiera identyfikatorów pacjentów, dlatego podzielono go na poziomie zdjęć. Zdjęcia niemal identyczne, także po odbiciu lub obrocie o~$90^\circ$, wykrywano na podstawie skrótu dHash i~umieszczano w~tej samej części podziału.
+W~każdym podziale około 70\% danych stanowi zbiór uczący, 20\% zbiór testowy, a~pozostałe 10\% zbiór walidacyjny, na podstawie którego wybierana jest najlepsza epoka uczenia. Przy 887 zdjęciach oznacza to około 620 zdjęć uczących, 90 walidacyjnych i~177 testowych. Podział zachowywał proporcje klas w~każdej części (ang. \emph{stratified group k-fold}). W~zbiorze GRAPE zdjęcia obu oczu tego samego pacjenta umieszczano zawsze w~tej samej części. Zbiór KIM nie zawiera identyfikatorów pacjentów, dlatego podzielono go na poziomie zdjęć. Zdjęcia niemal identyczne, także po odbiciu lub obrocie o~$90^\circ$, wykrywano na podstawie skrótu dHash i~umieszczano w~tej samej części podziału.
 
 \subsubsection*{Zewnętrzny zbiór testowy}
 Zbiór GAMMA celowo nie był wykorzystywany do uczenia klasyfikatora stadium, dlatego posłużył wyłącznie do jego oceny. Pochodzi on z~innego ośrodka niż dane uczące tego klasyfikatora, co pozwala ocenić skuteczność modelu na danych spoza rozkładu uczącego. Zbiór wykorzystano również do oceny całego potoku, z~zastrzeżeniem opisanym w~podrozdziale~\ref{section:zbiory}.
@@ -938,9 +1000,9 @@ W~pracy opracowano dwa warianty potoku. Etapy wspólne, czyli detekcja obszaru t
     Enkoder wycinka tarczy w~wykrywaniu & DINOv2 ViT-L/14 (wagi ogólne LVD-142M) & ViT-L/14 z~wagami RETFound-DINOv2 (obrazy siatkówki) \\
     Całe zdjęcie & EfficientNet-B0, 512 px & EfficientNet-B0, 512 px \\
     Zbiór GLEAM w~uczeniu wykrywania & tak, jako dane głowicy pomocniczej & nie \\
-    Ocena stadium & osobny komitet: DINOv2 ViT-S/14 i~ConvNeXt V2 Tiny, 5 modeli na architekturę & głowica pomocnicza HVD klasyfikatora z~modelem bazowym \\
-    Wejście oceny stadium & obraz barwny, naczynia, tarcza, kielich (6 kanałów) i~13 cech geometrycznych & cechy obrazu z~enkoderów, bez masek i~cech geometrycznych \\
-    Dane oceny stadium & HVD i~GRAPE & HVD (głowica pomocnicza) \\
+    Ocena stadium & osobny komitet: DINOv2 ViT-S/14 i~ConvNeXt V2 Tiny, 5 modeli na architekturę & głowica pomocnicza KIM klasyfikatora z~modelem bazowym \\
+    Wejście oceny stadium & obraz barwny, naczynia, rąbek (NRR), kielich (6 kanałów) i~13 cech geometrycznych & cechy obrazu z~enkoderów, bez masek i~cech geometrycznych \\
+    Dane oceny stadium & KIM i~GRAPE & KIM (głowica pomocnicza) \\
     Reguła wykrywania & średnia dwóch modeli (dwa ziarna), próg 0,358 & zespół modeli, skierowanie, gdy którykolwiek przekroczy własny próg \\
     Próg stadium & 0,5 (ustalony z~góry) lub 0,41 (Youden, walidacja wewnętrzna) & 0,55 (zbiór kalibracyjny) \\
     \bottomrule
@@ -1019,7 +1081,7 @@ Wszystkie elementy systemu zostały zaimplementowane w~języku Python. Modele uc
   \end{tabularx}
 \end{table}
 
-Modele segmentacji i~klasyfikator przesiewowy uczono w~CI TASK. Klasyfikator przesiewowy uczono dwukrotnie, z~ziarnami generatora liczb losowych 42 i~7, a~jego wynikiem jest średnia predykcji obu modeli.
+Modele segmentacji i~klasyfikator przesiewowy uczono w~CI TASK. Aby wyniki były odtwarzalne, ustalano ziarna generatorów liczb losowych. Klasyfikator przesiewowy uczono dwukrotnie, z~ziarnami 42 i~7, a~jego wynikiem jest średnia predykcji obu modeli. Z~tymi samymi ziarnami uczono każdą z~trzech sieci segmentacji tarczy i~kielicha, co daje sześć modeli komitetu, a~model segmentacji naczyń uczono z~ziarnem 7. {\color{red}Ziarna i~podział na foldy klasyfikatora stadium: do uzupełnienia przez A.~Naczke.} Kod źródłowy potoku i~pracy znajduje się w~repozytorium \url{https://github.com/MateuszDobry/Glaucoma-Detector}, a~wagi modeli wraz z~plikami konfiguracji w~repozytorium \url{https://huggingface.co/GlaucomaDetector/ModelsForGlaucomaDetection}. {\color{red}Do potwierdzenia: czy oba repozytoria są publiczne.} Część wykorzystanych zbiorów danych udostępniono wyłącznie do celów naukowych, dlatego zbiorów tych nie umieszczono w~repozytoriach, a~skrypty przygotowania danych zakładają ich pobranie ze źródeł podanych w~podrozdziale~\ref{section:zbiory}.
 
 %% ============================================================
 %% ROZDZIAŁ 5 — IMPLEMENTACJA I UCZENIE MODELI
@@ -1227,7 +1289,7 @@ Wyznaczone współrzędne $[c_{y1}:c_{y2},\; c_{x1}:c_{x2}]$ są wycinane jednoc
 Oba warianty potoku korzystają z~tego samego modelu segmentacji naczyń. Wyznaczona przez niego maska jest jednym z~kanałów wejściowych klasyfikatora stadium (podrozdział~\ref{section:wejscie}), a~opisujące ją cechy, takie jak gęstość naczyń w~otoczeniu tarczy, są prezentowane w~raporcie końcowym.
 
 \subsection*{Dane}
-Model uczono na 1042 zdjęciach z~ośmiu zbiorów z~ręcznie oznaczonymi naczyniami: FIVES (800 zdjęć)~\cite{jin2022fives}, TRENDS (72), HRF (45)~\cite{budai2013hrf}, RETA (35)~\cite{lyu2022reta}, CHASE\_DB1 (28)~\cite{fraz2012chase}, LES-AV (22)~\cite{orlando2018lesav}, DRIVE (20)~\cite{staal2004drive} i~STARE (20)~\cite{hoover2000stare}. Zdjęcia podzielono według pacjentów na zbiory uczący, walidacyjny i~testowy w~proporcjach 70\%, 15\% i~15\%, warstwowo względem zbioru źródłowego. W~zbiorach CHASE\_DB1 i~STARE dostępne są oznaczenia drugiego eksperta, które wykorzystano do oszacowania zgodności między ekspertami (podrozdział~\ref{section:wyniki_naczynia}).
+Model uczono na 1042 zdjęciach z~ośmiu zbiorów z~ręcznie oznaczonymi naczyniami: FIVES (800 zdjęć)~\cite{jin2022fives}, TREND (72)~\cite{popovic2021trend}, HRF (45)~\cite{budai2013hrf}, RETA (35)~\cite{lyu2022reta}, CHASE\_DB1 (28)~\cite{fraz2012chase}, LES-AV (22)~\cite{orlando2018lesav}, DRIVE (20)~\cite{staal2004drive} i~STARE (20)~\cite{hoover2000stare}. Zdjęcia podzielono według pacjentów na zbiory uczący, walidacyjny i~testowy w~proporcjach 70\%, 15\% i~15\%, warstwowo względem zbioru źródłowego. W~zbiorach CHASE\_DB1 i~STARE dostępne są oznaczenia drugiego eksperta, które wykorzystano do oszacowania zgodności między ekspertami (podrozdział~\ref{section:wyniki_naczynia}).
 
 \subsection*{Przygotowanie zdjęć}
 Szerokość zdjęć w~wykorzystanych zbiorach wynosi od 565 do około 3500 pikseli, a~grubość naczyń w~pikselach zmienia się proporcjonalnie. Dlatego każde zdjęcie przycinano do pola widzenia, czyli oświetlonego przez funduskamerę obszaru siatkówki, i~skalowano tak, aby jego średnica wynosiła 1536 pikseli. Jeżeli zbiór nie zawierał maski pola widzenia, wyznaczano ją na podstawie kanału czerwonego. Za pole widzenia uznawano największy spójny obszar jaśniejszy od tła o~co najmniej 20 poziomów jasności (w~skali 0--255), przy czym jasność tła przyjmowano jako medianę pikseli z~narożników zdjęcia. Próg zależny od tła zastosowano, ponieważ w~części zbiorów tło jest szare, a~nie czarne, i~próg stały obejmował całe zdjęcie.
@@ -1295,7 +1357,7 @@ Sieć ma dwie gałęzie. Wycinek tarczy o~rozmiarze $448 \times 448$ pikseli i~c
 
 Enkoder wycinka tarczy klasyfikatora przesiewowego (DINOv2 ViT-L/14) startował z~wag uczonych samonadzorowanie na zbiorze LVD-142M~\cite{oquab2024dinov2}, a~sieć EfficientNet-B0 analizująca całe zdjęcie z~wag ImageNet. Warstwę rzutowania fragmentów na tokeny rozszerzono do czterech kanałów: filtry trzech kanałów barwnych powielono cyklicznie i~przemnożono przez $3/4$, tak aby suma odpowiedzi warstwy pozostała na tym samym poziomie co dla obrazu trójkanałowego. Kodowanie pozycji interpolowano do siatki $32 \times 32$ fragmentów.
 
-Wektory obu gałęzi łączone są z~flagą dostępności całego zdjęcia. Dla wycinków ze zbioru HVD, który nie zawiera pełnych zdjęć, flaga ma wartość 0, a~wektor gałęzi całego zdjęcia jest zerowany. Połączony wektor przechodzi przez warstwę porzucania (ang. \emph{dropout}) z~prawdopodobieństwem 0,3, warstwę w~pełni połączoną o~256 neuronach z~funkcją ReLU i~drugą warstwę porzucania (0,2). Na tej wspólnej reprezentacji pracuje głowica główna, zwracająca prawdopodobieństwo jaskry, oraz trzy głowice pomocnicze używane wyłącznie podczas uczenia. Dwie z~nich przewidują stadium jaskry w~oryginalnych skalach zbiorów HVD (3 stopnie) i~GLEAM (4 stopnie) metodą regresji porządkowej CORAL, zaproponowaną przez Wenzhi Cao, Vahida Mirjaliliego i~Sebastiana Raschkę~\cite{cao2020coral}, a~trzecia grubość warstwy włókien nerwowych siatkówki zmierzoną w~OCT, średnio oraz w~sektorach górnym, nosowym, dolnym i~skroniowym (zbiór GRAPE). Zadania te wymuszają, aby wspólna reprezentacja zawierała informację o~zaawansowaniu choroby (podrozdział~\ref{subsection:architektury_klas}). W~potoku wykorzystywana jest tylko głowica główna, a~stadium w~skali trzech klas wyznacza klasyfikator stadium (podrozdział~\ref{section:grading}).
+Wektory obu gałęzi łączone są z~flagą dostępności całego zdjęcia. Dla wycinków ze zbioru KIM, który nie zawiera pełnych zdjęć, flaga ma wartość 0, a~wektor gałęzi całego zdjęcia jest zerowany. Połączony wektor przechodzi przez warstwę porzucania (ang. \emph{dropout}) z~prawdopodobieństwem 0,3, warstwę w~pełni połączoną o~256 neuronach z~funkcją ReLU i~drugą warstwę porzucania (0,2). Na tej wspólnej reprezentacji pracuje głowica główna, zwracająca prawdopodobieństwo jaskry, oraz trzy głowice pomocnicze używane wyłącznie podczas uczenia. Dwie z~nich przewidują stadium jaskry w~oryginalnych skalach zbiorów KIM (3 stopnie) i~GLEAM (4 stopnie) metodą regresji porządkowej CORAL, zaproponowaną przez Wenzhi Cao, Vahida Mirjaliliego i~Sebastiana Raschkę~\cite{cao2020coral}, a~trzecia grubość warstwy włókien nerwowych siatkówki zmierzoną w~OCT, średnio oraz w~sektorach górnym, nosowym, dolnym i~skroniowym (zbiór GRAPE). Zadania te wymuszają, aby wspólna reprezentacja zawierała informację o~zaawansowaniu choroby (podrozdział~\ref{subsection:architektury_klas}). W~potoku wykorzystywana jest tylko głowica główna, a~stadium w~skali trzech klas wyznacza klasyfikator stadium (podrozdział~\ref{section:grading}).
 
 \begin{figure}[H]
   \centering
@@ -1307,10 +1369,10 @@ Wektory obu gałęzi łączone są z~flagą dostępności całego zdjęcia. Dla 
 \subsection*{Funkcja straty}
 Strata jest sumą strat poszczególnych głowic:
 \begin{equation}
-  L = L_{jaskra} + 0{,}3 \cdot L_{HVD} + 0{,}3 \cdot L_{GLEAM} + 0{,}3 \cdot L_{RNFL},
+  L = L_{jaskra} + 0{,}3 \cdot L_{KIM} + 0{,}3 \cdot L_{GLEAM} + 0{,}3 \cdot L_{RNFL},
   \label{eq:strata_przesiew}
 \end{equation}
-przy czym każdy składnik liczony jest tylko dla przykładów, które mają odpowiednią etykietę. $L_{jaskra}$ to binarna entropia krzyżowa z~wagą klasy dodatniej $w_{+} = 2$, uśredniana z~wagami przykładów. Przykłady ze zbiorów głównych mają wagę 1, a~wycinki HVD i~zdjęcia GLEAM wagę 0,5, ponieważ pochodzą z~innego rodzaju obrazowania (gotowe wycinki tarczy albo skaningowa oftalmoskopia laserowa, SLO). $L_{HVD}$ i~$L_{GLEAM}$ to straty CORAL, a~$L_{RNFL}$ to strata Hubera z~parametrem 1 (ang. \emph{smooth L1}) liczona na grubościach znormalizowanych średnią i~odchyleniem standardowym ze zbioru uczącego. Zdjęcia GRAPE nie mają etykiety w~zadaniu głównym i~uczą wyłącznie głowicę RNFL.
+przy czym każdy składnik liczony jest tylko dla przykładów, które mają odpowiednią etykietę. $L_{jaskra}$ to binarna entropia krzyżowa z~wagą klasy dodatniej $w_{+} = 2$, uśredniana z~wagami przykładów. Przykłady ze zbiorów głównych mają wagę 1, a~wycinki KIM i~zdjęcia GLEAM wagę 0,5, ponieważ pochodzą z~innego rodzaju obrazowania (gotowe wycinki tarczy albo skaningowa oftalmoskopia laserowa, SLO). $L_{KIM}$ i~$L_{GLEAM}$ to straty CORAL, a~$L_{RNFL}$ to strata Hubera z~parametrem 1 (ang. \emph{smooth L1}) liczona na grubościach znormalizowanych średnią i~odchyleniem standardowym ze zbioru uczącego. Zdjęcia GRAPE nie mają etykiety w~zadaniu głównym i~uczą wyłącznie głowicę RNFL.
 
 \subsection*{Uczenie}
 Sieć uczono przez 25 epok algorytmem AdamW~\cite{loshchilov2019adamw} w~paczkach po 16 przykładów. Współczynnik uczenia głowic wynosił $2 \cdot 10^{-4}$, a~obu enkoderów dziesięć razy mniej ($2 \cdot 10^{-5}$), aby dostrajanie nie zatarło cech wyuczonych wstępnie. Rozkład wag wynosił $10^{-4}$. Współczynnik uczenia rósł liniowo przez pierwszą epokę, a~następnie malał do $10^{-6}$ zgodnie z~funkcją kosinus~\cite{loshchilov2017sgdr}. Normę gradientu ograniczano do 5, obliczenia wykonywano w~mieszanej precyzji (bfloat16), a~wagi uśredniano wykładniczo ze współczynnikiem 0,999~\cite{polyak1992}. Po każdej epoce uśrednione wagi oceniano na zbiorze walidacyjnym i~zachowywano model o~największym polu pod krzywą ROC w~zadaniu głównym, liczonym na zbiorach głównych. Uczenie powtórzono z~dwoma ziarnami losowymi (42 i~7). Dla ziarna 42 najlepszy model pochodził z~9.~epoki, a~uczenie trwało około 40 minut.
@@ -1319,7 +1381,7 @@ Sieć uczono przez 25 epok algorytmem AdamW~\cite{loshchilov2019adamw} w~paczkac
 Każdy z~dwóch modeli ocenia zdjęcie oryginalne i~jego odbicie poziome, a~wynikiem klasyfikatora jest średnia czterech prawdopodobieństw. Zdjęcie uznaje się za podejrzane o~jaskrę, gdy prawdopodobieństwo jest równe co najmniej 0,358. Próg wyznaczono na zbiorze walidacyjnym jako najwyższą wartość zapewniającą czułość co najmniej 90\% na zbiorach głównych (podrozdział~\ref{subsection:roc}). W~badaniu przesiewowym przeoczenie chorego jest kosztowniejsze niż skierowanie zdrowego na dalsze badania, dlatego próg ustalono według czułości, a~nie według indeksu Youdena.
 
 \subsection*{Wariant z~modelem bazowym}
-W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, udostępnionych przez autorów modelu RETFound~\cite{retfound_dinov2}, a~sieć analizująca całe zdjęcie również z~wag ImageNet. W~tym wariancie zbioru GLEAM nie wykorzystano w~uczeniu wykrywania jaskry, ponieważ system przyjmuje wyłącznie kolorowe zdjęcia dna oka. Stadium wyznacza głowica pomocnicza HVD drugiego modelu tej samej budowy, uczonego ze zbiorem GLEAM jako danymi pomocniczymi; zdjęcie otrzymuje stadium zaawansowane, gdy prawdopodobieństwo tej głowicy wynosi co najmniej 0,55 (próg wyznaczony na zbiorze kalibracyjnym). Pozostałe elementy budowy sieci i~procedury uczenia były takie same. Porównanie obu enkoderów przedstawiono w~podrozdziale~\ref{section:uczenie}, a~porównanie całych wariantów w~podrozdziale~\ref{section:wyniki_potok}.
+W~wariancie opartym na modelu bazowym enkoder wycinka tarczy startował z~wag RETFound w~wersji uczonej metodą DINOv2, udostępnionych przez autorów modelu RETFound~\cite{retfound_dinov2}, a~sieć analizująca całe zdjęcie również z~wag ImageNet. W~tym wariancie zbioru GLEAM nie wykorzystano w~uczeniu wykrywania jaskry, ponieważ system przyjmuje wyłącznie kolorowe zdjęcia dna oka. Stadium wyznacza głowica pomocnicza KIM drugiego modelu tej samej budowy, uczonego ze zbiorem GLEAM jako danymi pomocniczymi; zdjęcie otrzymuje stadium zaawansowane, gdy prawdopodobieństwo tej głowicy wynosi co najmniej 0,55 (próg wyznaczony na zbiorze kalibracyjnym). Pozostałe elementy budowy sieci i~procedury uczenia były takie same. Porównanie obu enkoderów przedstawiono w~podrozdziale~\ref{section:uczenie}, a~porównanie całych wariantów w~podrozdziale~\ref{section:wyniki_potok}.
 
 \section{Klasyfikacja stadium zaawansowania jaskry}\label{section:grading}
 Stopień zaawansowania jaskry rozpoznawany jest przez klasyfikator na podstawie sześciokanałowego wejścia opisanego w~podrozdziale~\ref{section:wejscie} oraz cech geometrycznych tarczy i kielicha. Decyzja jest podejmowana na podstawie komitetu dwóch architektur: transformera DINOv2 ViT-S/14 analizującego wycinek o~rozmiarze $224 \times 224$ pikseli oraz sieci splotowej ConvNeXt V2 Tiny analizującej wycinek o~rozmiarze $384 \times 384$ pikseli. Obie architektury mają tę samą budowę ogólną, przedstawioną na rysunku~\ref{fig:schemat_klasyfikatora}.
@@ -1351,7 +1413,7 @@ Ważone wejście trafia do sieci bazowej, której pierwszą warstwę dostosowano
 \section{Proces uczenia klasyfikatorów}\label{section:uczenie}
 
 \subsection{Porównanie architektur bazowych - Mateusz Dobry}\label{subsection:porownanie_architektur}
-Ostateczną postać klasyfikatora przesiewowego wybrano, porównując kolejne warianty na zbiorze walidacyjnym. Punktem wyjścia była sieć EfficientNet-B3 analizująca wycinek tarczy w~kanałach barwnych. Kolejno dodawano kanał bezczerwony, głowice pomocnicze i~cechy kliniczne wyznaczone z~masek (m.in. vCDR i~szerokość rąbka w~sektorach), a~następnie zastąpiono enkoder wycinka transformerem DINOv2 w~wersji bazowej (ViT-B/14) i~dużej (ViT-L/14). Wyniki zestawiono w~tabeli~\ref{tab:ablacja_przesiew}. Oprócz pola pod krzywą ROC na zbiorach głównych podano odsetek wycinków HVD z~jaskrą wczesną rozpoznanych jako jaskra, ponieważ wczesne stadium jest najtrudniejsze do wykrycia, a~jego wykrycie najcenniejsze w~badaniu przesiewowym.
+Ostateczną postać klasyfikatora przesiewowego wybrano, porównując kolejne warianty na zbiorze walidacyjnym. Punktem wyjścia była sieć EfficientNet-B3 analizująca wycinek tarczy w~kanałach barwnych. Kolejno dodawano kanał bezczerwony, głowice pomocnicze i~cechy kliniczne wyznaczone z~masek (m.in. vCDR i~szerokość rąbka w~sektorach), a~następnie zastąpiono enkoder wycinka transformerem DINOv2 w~wersji bazowej (ViT-B/14) i~dużej (ViT-L/14). Wyniki zestawiono w~tabeli~\ref{tab:ablacja_przesiew}. Oprócz pola pod krzywą ROC na zbiorach głównych podano odsetek wycinków KIM z~jaskrą wczesną rozpoznanych jako jaskra, ponieważ wczesne stadium jest najtrudniejsze do wykrycia, a~jego wykrycie najcenniejsze w~badaniu przesiewowym.
 
 \begin{table}[H]
   \centering
@@ -1359,7 +1421,7 @@ Ostateczną postać klasyfikatora przesiewowego wybrano, porównując kolejne wa
   \label{tab:ablacja_przesiew}
   \begin{tabular}{@{}lcc@{}}
     \toprule
-    Wariant & AUC & Wykryta jaskra wczesna (HVD) \\
+    Wariant & AUC & Wykryta jaskra wczesna (KIM) \\
     \midrule
     EfficientNet-B3, kanały barwne & 0,915 & -- \\
     \quad + kanał bezczerwony & 0,922 & -- \\
@@ -1376,7 +1438,7 @@ Ostateczną postać klasyfikatora przesiewowego wybrano, porównując kolejne wa
   {\footnotesize AUC liczone na zbiorach głównych bez G1020. Warianty z~transformerem DINOv2 zawierają kanał bezczerwony i~głowice pomocnicze, bez cech klinicznych.}
 \end{table}
 
-Największy zysk dała zamiana enkodera wycinka na transformer DINOv2 (wzrost AUC z~0,922 do 0,932--0,934). Pozostałe różnice są mniejsze niż 0,01 i~mieszczą się w~zmienności losowej: zbiór walidacyjny zawiera 85 zdjęć z~jaskrą, więc błąd standardowy AUC wynosi około 0,02~\cite{hanley1982}. Dodanie cech klinicznych do sieci nie poprawiło wyniku, ponieważ sieć widzi to samo zdjęcie, z~którego cechy wyznaczono; cechy te wykorzystano wyłącznie do uzasadnienia wyniku w~raporcie. Wyłączenie G1020 nie zmieniło AUC na pozostałych zbiorach, ale zwiększyło odsetek wykrytej jaskry wczesnej z~80\% do 86\%. Model DINOv2 ViT-L/14 wybrano ze względu na najwyższy odsetek wykrytej jaskry wczesnej. Wartości tego odsetka mogą być zawyżone, ponieważ zbiór HVD nie zawiera identyfikatorów pacjentów i~zawiera zdjęcia niemal identyczne (podrozdział~\ref{section:podzial}). Wybór wariantu na podstawie zbioru walidacyjnego sprawia też, że wyniki z~tabeli są optymistyczne; niezależną ocenę przedstawiono w~podrozdziale~\ref{section:wyniki_screening}.
+Największy zysk dała zamiana enkodera wycinka na transformer DINOv2 (wzrost AUC z~0,922 do 0,932--0,934). Pozostałe różnice są mniejsze niż 0,01 i~mieszczą się w~zmienności losowej: zbiór walidacyjny zawiera 85 zdjęć z~jaskrą, więc błąd standardowy AUC wynosi około 0,02~\cite{hanley1982}. Dodanie cech klinicznych do sieci nie poprawiło wyniku, ponieważ sieć widzi to samo zdjęcie, z~którego cechy wyznaczono; cechy te wykorzystano wyłącznie do uzasadnienia wyniku w~raporcie. Wyłączenie G1020 nie zmieniło AUC na pozostałych zbiorach, ale zwiększyło odsetek wykrytej jaskry wczesnej z~80\% do 86\%. Model DINOv2 ViT-L/14 wybrano ze względu na najwyższy odsetek wykrytej jaskry wczesnej. Wartości tego odsetka mogą być zawyżone, ponieważ zbiór KIM nie zawiera identyfikatorów pacjentów i~zawiera zdjęcia niemal identyczne (podrozdział~\ref{section:podzial}). Wybór wariantu na podstawie zbioru walidacyjnego sprawia też, że wyniki z~tabeli są optymistyczne; niezależną ocenę przedstawiono w~podrozdziale~\ref{section:wyniki_screening}.
 
 \textcolor{red}{\textit{Do uzupełnienia po obliczeniach: porównanie enkoderów DINOv2 ViT-L/14 i~RETFound-DINOv2 na tym samym zbiorze walidacyjnym (dwa ziarna).}}
 
@@ -1388,7 +1450,7 @@ Hiperparametrów klasyfikatora przesiewowego nie dobierano przez systematyczne p
 \textcolor{red}{\textit{Do rozszerzenia o~podejście Antka.}}
 
 \subsection{Równoważenie klas - Mateusz Dobry}\label{subsection:rownowazenie}
-W~danych klasyfikatora przesiewowego zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdrowych. Nierównowagę ograniczono na dwa sposoby. W~zbiorach REFUGE, ORIGA i~Chákṣu klasy zrównano przez losowy wybór zdjęć oczu zdrowych (podrozdział~\ref{section:zbiory}), a~w~funkcji straty klasie dodatniej nadano wagę $w_{+} = 2$. Przykłady ze zbiorów pomocniczych miały wagę 0,5, aby wycinki HVD i~zdjęcia SLO ze zbioru GLEAM nie zdominowały uczenia zadania głównego. Próg decyzyjny wyznaczono na zbiorze walidacyjnym według czułości (podrozdział~\ref{section:screening}), zamiast przyjąć domyślną wartość 0,5. Ze względu na wyrównanie klas i~wagę $w_{+}$ prawdopodobieństwa zwracane przez model nie odpowiadają częstości jaskry w~populacji i~nie należy ich interpretować jako bezwzględnego ryzyka choroby.
+W~danych klasyfikatora przesiewowego zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdrowych. Nierównowagę ograniczono na dwa sposoby. W~zbiorach REFUGE, ORIGA i~Chákṣu klasy zrównano przez losowy wybór zdjęć oczu zdrowych (podrozdział~\ref{section:zbiory}), a~w~funkcji straty klasie dodatniej nadano wagę $w_{+} = 2$. Przykłady ze zbiorów pomocniczych miały wagę 0,5, aby wycinki KIM i~zdjęcia SLO ze zbioru GLEAM nie zdominowały uczenia zadania głównego. Próg decyzyjny wyznaczono na zbiorze walidacyjnym według czułości (podrozdział~\ref{section:screening}), zamiast przyjąć domyślną wartość 0,5. Ze względu na wyrównanie klas i~wagę $w_{+}$ prawdopodobieństwa zwracane przez model nie odpowiadają częstości jaskry w~populacji i~nie należy ich interpretować jako bezwzględnego ryzyka choroby.
 
 \textcolor{red}{\textit{Do rozszerzenia o~podejście Antka.}}
 
@@ -1570,7 +1632,7 @@ Model segmentacji naczyń oceniono na zbiorze testowym liczącym 157 zdjęć z~o
     CHASE\_DB1 & 0,839 & 0,879 & 0,803 \\
     HRF & 0,825 & 0,845 & 0,815 \\
     DRIVE & 0,769 & 0,742 & 0,802 \\
-    TRENDS & 0,686 & 0,751 & 0,629 \\
+    TREND & 0,686 & 0,751 & 0,629 \\
     \midrule
     Wszystkie zbiory & 0,902 & 0,921 & 0,908 \\
     \bottomrule
@@ -1595,7 +1657,7 @@ Macierze pomyłek pikseli dla całego zbioru testowego i~dla poszczególnych zbi
 
 Na całym zbiorze testowym współczynnik Dice wyniósł 0,902 i~był zbliżony do wyniku na zbiorze walidacyjnym (0,893), co wskazuje, że wybór epoki i~progu nie był nadmiernie dopasowany do walidacji. Wynik łączny jest jednak zdominowany przez zbiór FIVES, który stanowi większość zdjęć i~na którym model osiąga najwyższą zgodność. Czułość i~precyzja są zbliżone, więc model nie ma wyraźnej skłonności do przeoczania ani do nadmiarowego oznaczania naczyń.
 
-Najsłabsze wyniki uzyskano dla zbiorów TRENDS i~DRIVE, przy czym przyczyny są różne. W~zbiorze TRENDS precyzja wynosi tylko 0,629: model oznacza jako naczynia piksele, których nie ma w~masce wzorcowej. Naczynia w~tym zbiorze oznaczono cieńszą linią niż w~pozostałych zbiorach, a~maski obejmują tylko 6\% pola widzenia wobec około 10\% w~pozostałych zbiorach, dlatego znaczna część tych błędów wynika z~odmiennego sposobu oznaczania, a~nie z~pomyłek modelu. W~zbiorze DRIVE dominuje natomiast niska czułość (0,742): model pomija część najcieńszych naczyń. Zdjęcia DRIVE mają najmniejszą rozdzielczość spośród wykorzystanych zbiorów (szerokość 565 pikseli) i~przed segmentacją są powiększane do średnicy pola widzenia 1536 pikseli, przez co najcieńsze naczynia są rozmyte.
+Najsłabsze wyniki uzyskano dla zbiorów TREND i~DRIVE, przy czym przyczyny są różne. W~zbiorze TREND precyzja wynosi tylko 0,629: model oznacza jako naczynia piksele, których nie ma w~masce wzorcowej. Naczynia w~tym zbiorze oznaczono cieńszą linią niż w~pozostałych zbiorach, a~maski obejmują tylko 6\% pola widzenia wobec około 10\% w~pozostałych zbiorach, dlatego znaczna część tych błędów wynika z~odmiennego sposobu oznaczania, a~nie z~pomyłek modelu. W~zbiorze DRIVE dominuje natomiast niska czułość (0,742): model pomija część najcieńszych naczyń. Zdjęcia DRIVE mają najmniejszą rozdzielczość spośród wykorzystanych zbiorów (szerokość 565 pikseli) i~przed segmentacją są powiększane do średnicy pola widzenia 1536 pikseli, przez co najcieńsze naczynia są rozmyte.
 
 Dla oceny tych wyników ważna jest zgodność między ekspertami. W~zbiorach CHASE\_DB1 i~STARE dostępne są oznaczenia dwóch ekspertów. Na zbiorze walidacyjnym współczynnik Dice między oznaczeniami drugiego i~pierwszego eksperta wyniósł 0,759, podczas gdy zgodność modelu z~pierwszym ekspertem na tych samych zbiorach wynosiła 0,83. Model odtwarza więc oznaczenia pierwszego eksperta dokładniej niż drugi ekspert, a~dalsza poprawa wyników na tych zbiorach byłaby w~dużej mierze dopasowaniem do stylu jednego eksperta.
 
@@ -1665,7 +1727,7 @@ Wyniki przedstawione poniżej uzyskano na zbiorze walidacyjnym, który posłuży
     ORIGA & główny & 0,844 \\
     Chákṣu (28 zdjęć) & główny & 1,000 \\
     HRF & główny & 1,000 \\
-    HVD (wycinki tarczy) & pomocniczy & 0,968 \\
+    KIM (wycinki tarczy) & pomocniczy & 0,968 \\
     GLEAM (zdjęcia SLO) & pomocniczy & 0,81--0,83 \\
     G1020 (cały zbiór, poza uczeniem) & -- & 0,54 \\
     \bottomrule
@@ -1675,7 +1737,7 @@ Wyniki przedstawione poniżej uzyskano na zbiorze walidacyjnym, który posłuży
   {\footnotesize Dla HRF oba modele składowe rozdzieliły klasy bezbłędnie, przy bardzo małej liczbie zdjęć walidacyjnych. Dla GLEAM i~G1020 podano zakres wyników obu modeli składowych.}
 \end{table}
 
-Najsłabszy wynik spośród zbiorów głównych klasyfikator uzyskał na zbiorze ORIGA (0,844). Ten sam zbiór odpowiadał za większość przeoczeń wariantu z~modelem bazowym (podrozdział~\ref{section:bledy}), co sugeruje, że trudność wynika z~samych danych, a~nie z~wyboru enkodera. Na wycinkach HVD klasyfikator rozpoznał jako jaskrę 88--93\% oczu z~jaskrą wczesną i~wszystkie oczy z~jaskrą zaawansowaną, ale jednocześnie 24--29\% oczu zdrowych. Próg dobrano na zbiorach głównych, a~wycinki HVD różnią się od pełnych zdjęć, dlatego może być dla nich zbyt niski. Na zdjęciach SLO ze zbioru GLEAM wynik (AUC 0,81--0,83) jest wyraźnie niższy niż na zdjęciach barwnych, co jest zgodne z~ograniczeniem systemu do zdjęć barwnych. Wynik na zbiorze G1020 omówiono w~podrozdziale~\ref{section:zbiory}.
+Najsłabszy wynik spośród zbiorów głównych klasyfikator uzyskał na zbiorze ORIGA (0,844). Ten sam zbiór odpowiadał za większość przeoczeń wariantu z~modelem bazowym (podrozdział~\ref{section:bledy}), co sugeruje, że trudność wynika z~samych danych, a~nie z~wyboru enkodera. Na wycinkach KIM klasyfikator rozpoznał jako jaskrę 88--93\% oczu z~jaskrą wczesną i~wszystkie oczy z~jaskrą zaawansowaną, ale jednocześnie 24--29\% oczu zdrowych. Próg dobrano na zbiorach głównych, a~wycinki KIM różnią się od pełnych zdjęć, dlatego może być dla nich zbyt niski. Na zdjęciach SLO ze zbioru GLEAM wynik (AUC 0,81--0,83) jest wyraźnie niższy niż na zdjęciach barwnych, co jest zgodne z~ograniczeniem systemu do zdjęć barwnych. Wynik na zbiorze G1020 omówiono w~podrozdziale~\ref{section:zbiory}.
 
 \textcolor{red}{\textit{Do uzupełnienia po obliczeniach: wynik klasyfikatora na zbiorze testowym (AUC, czułość i~swoistość przy progu 0,358, wyniki dla poszczególnych zbiorów).}}
 
@@ -1713,7 +1775,7 @@ Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało
 Na tej podstawie jako system końcowy wybrano wariant wielokanałowy. Wybór nie wynika z~istotnej przewagi trafności, lecz z~wyższej zgodności stadium (kappa) przy porównywalnej trafności oraz z~tego, że jawne maski i~cechy geometryczne pozwalają wyjaśnić decyzję w~raporcie.
 
 \subsection*{Porównanie z~innymi pracami}
-Wyniki można odnieść do prac omówionych w~podrozdziale~\ref{section:istniejace} (tabela~\ref{tab:istniejace}) tylko w~przybliżeniu, ponieważ różnią się definicje stadiów i~zbiory danych. Tamte prace podają trafność od 85,4\% do 88,1\%, uzyskaną na danych z~tych samych ośrodków co dane uczące. Trafność systemu końcowego na zbiorze GAMMA (84\%) jest zbliżona, choć uzyskano ją na danych z~ośrodka nieobecnego w~danych uczących klasyfikatora stadium. Przy 100 zdjęciach 95-procentowy przedział ufności tej wartości obejmuje w~przybliżeniu od 76\% do 90\%, a~więc również wyniki wszystkich trzech prac. Podobnie jak w~pracy~\cite{velpula2023}, najtrudniejsze okazało się rozpoznanie jaskry wczesnej: wariant z~modelem bazowym rozpoznał ją w~17 z~26 przypadków (65\%), wobec około 57\% w~cytowanej pracy na zbiorze HVD. \textcolor{red}{\textit{Do uzupełnienia o~wyniki systemu końcowego dla poszczególnych klas (macierz pomyłek na zbiorze GAMMA).}}
+Wyniki można odnieść do prac omówionych w~podrozdziale~\ref{section:istniejace} (tabela~\ref{tab:istniejace}) tylko w~przybliżeniu, ponieważ różnią się definicje stadiów i~zbiory danych. Tamte prace podają trafność od 85,4\% do 88,1\%, uzyskaną na danych z~tych samych ośrodków co dane uczące. Trafność systemu końcowego na zbiorze GAMMA (84\%) jest zbliżona, choć uzyskano ją na danych z~ośrodka nieobecnego w~danych uczących klasyfikatora stadium. Przy 100 zdjęciach 95-procentowy przedział ufności tej wartości obejmuje w~przybliżeniu od 76\% do 90\%, a~więc również wyniki wszystkich trzech prac. Podobnie jak w~pracy~\cite{velpula2023}, najtrudniejsze okazało się rozpoznanie jaskry wczesnej: wariant z~modelem bazowym rozpoznał ją w~17 z~26 przypadków (65\%), wobec około 57\% w~cytowanej pracy na zbiorze KIM. \textcolor{red}{\textit{Do uzupełnienia o~wyniki systemu końcowego dla poszczególnych klas (macierz pomyłek na zbiorze GAMMA).}}
 
 \section{Analiza błędów klasyfikacji - Mateusz Dobry}\label{section:bledy}
 Szczegółową analizę błędów wykonano dla wariantu z~modelem bazowym, dla którego zapisano predykcje dla każdego zdjęcia zbioru testowego (część testowa zbiorów głównych oraz zbiór ORIGA, łącznie 634 zdjęcia) i~zbioru GAMMA. Błędy detekcji i~segmentacji są wspólne dla obu wariantów, natomiast opisane niżej błędy klasyfikacji dotyczą wariantu z~modelem bazowym i~mogą różnić się od błędów systemu końcowego. \textcolor{red}{\textit{Do uzupełnienia o~analizę błędów systemu końcowego po otrzymaniu jego predykcji dla poszczególnych zdjęć.}}
@@ -1725,7 +1787,7 @@ W~segmentacji tarczy i~kielicha prawie wszystkie błędy leżą na granicy kieli
 Na zbiorze testowym wariant z~modelem bazowym przeoczył 18 z~254 oczu z~jaskrą (czułość 92,9\%) przy swoistości 63,7\%. Aż 13 z~18 przeoczeń dotyczyło zbioru ORIGA, w~którym swoistość wyniosła tylko 53,6\%. Bez zbioru ORIGA czułość wyniosła 94,2\%, a~swoistość 71,7\%. Przeoczone zdjęcia ORIGA otrzymały prawdopodobieństwo jaskry od 0,00 do 0,03, a~więc model był pewny, że oko jest zdrowe. Nie jest to zatem problem progu, lecz różnicy danych: zbiór ORIGA pochodzi z~populacji singapurskiej, a~etykieta wynika z~diagnozy klinicznej, a~nie z~samego wyglądu tarczy~\cite{zhang2010origa}. Część tych oczu może nie mieć zmian tarczy widocznych na zdjęciu. Najwięcej fałszywych alarmów wystąpiło w~zbiorze Chákṣu (7 z~16 zdrowych oczu), ale przy 24 zdjęciach wynik ten jest bardzo niepewny.
 
 \subsubsection*{Ocena stadium}
-Błędy oceny stadium mają różny kierunek w~zależności od zbioru (tabela~\ref{tab:bledy_stadium}). Na części testowej zbiorów PAPILA i~HVD model zawyżał stadium: 18 z~52 oczu z~jaskrą wczesną (35\%) zaliczył do zaawansowanej, a~12 (23\%) do oczu zdrowych, natomiast jaskrę zaawansowaną rozpoznał w~70 z~71 przypadków. Na zbiorze GAMMA błąd szedł w~przeciwną stronę: 8 z~24 oczu z~jaskrą zaawansowaną (33\%) otrzymało stadium wczesne. Granica stadiów, wyznaczona progiem 0,55 dobranym na zbiorze kalibracyjnym, jest więc różnie położona w~różnych ośrodkach. Wynika to z~tego, że granica ta jest określona wynikiem badania pola widzenia ($-6$~dB), który słabo przekłada się na wygląd tarczy (podrozdział~\ref{subsection:stadia}). Część testowa zawierała przy tym tylko 11 oczu z~jaskrą ze zbioru PAPILA, dla których stadium wynika z~pomiaru MD, dlatego wyniki stadium są obarczone dużą niepewnością.
+Błędy oceny stadium mają różny kierunek w~zależności od zbioru (tabela~\ref{tab:bledy_stadium}). Na części testowej zbiorów PAPILA i~KIM model zawyżał stadium: 18 z~52 oczu z~jaskrą wczesną (35\%) zaliczył do zaawansowanej, a~12 (23\%) do oczu zdrowych, natomiast jaskrę zaawansowaną rozpoznał w~70 z~71 przypadków. Na zbiorze GAMMA błąd szedł w~przeciwną stronę: 8 z~24 oczu z~jaskrą zaawansowaną (33\%) otrzymało stadium wczesne. Granica stadiów, wyznaczona progiem 0,55 dobranym na zbiorze kalibracyjnym, jest więc różnie położona w~różnych ośrodkach. Wynika to z~tego, że granica ta jest określona wynikiem badania pola widzenia ($-6$~dB), który słabo przekłada się na wygląd tarczy (podrozdział~\ref{subsection:stadia}). Część testowa zawierała przy tym tylko 11 oczu z~jaskrą ze zbioru PAPILA, dla których stadium wynika z~pomiaru MD, dlatego wyniki stadium są obarczone dużą niepewnością.
 
 \begin{table}[H]
   \centering
@@ -1733,7 +1795,7 @@ Błędy oceny stadium mają różny kierunek w~zależności od zbioru (tabela~\r
   \label{tab:bledy_stadium}
   \begin{tabular}{@{}lccc|ccc@{}}
     \toprule
-    & \multicolumn{3}{c|}{Test PAPILA i~HVD (294)} & \multicolumn{3}{c}{GAMMA (100)} \\
+    & \multicolumn{3}{c|}{Test PAPILA i~KIM (294)} & \multicolumn{3}{c}{GAMMA (100)} \\
     Klasa rzeczywista & Zdrowe & Wczesna & Zaaw. & Zdrowe & Wczesna & Zaaw. \\
     \midrule
     Zdrowe       & 161 & 4  & 6  & 50 & 0  & 0  \\
@@ -2639,7 +2701,7 @@ Wyniki na zbiorze GAMMA pochodzą ze 100 zdjęć, a~porównania wariantów klasy
 Na zbiorze walidacyjnym wybierano epokę, próg decyzyjny i~wariant architektury. Cynthia Dwork i~współautorzy~\cite{dwork2015holdout} wykazali, że każde kolejne podjęcie decyzji na tym samym zbiorze stopniowo zmniejsza jego wartość jako niezależnej oceny. Dlatego wyniki na zbiorze walidacyjnym, w~tym tabela~\ref{tab:ablacja_przesiew}, są optymistyczne. Wymaga to tym większej dyscypliny w~korzystaniu ze zbioru testowego.
 
 \subsubsection*{Jakość etykiet i~podział danych}
-W~trakcie pracy wykryto błędy w~etykietach części walidacyjnej zbioru REFUGE oraz powtórzenia zdjęć między zbiorami REFUGE i~REFUGE2. Klasyfikator przesiewowy nie korzystał z~tych danych, ale jego etykiet nie porównano z~poprawioną wersją zestawienia diagnoz. Curtis Northcutt, Anish Athalye i~Jonas Mueller~\cite{northcutt2021labelerrors} pokazali, że błędy etykiet w~zbiorach testowych mogą zmienić kolejność porównywanych modeli. Drugim ograniczeniem jest zbiór HVD, który nie zawiera identyfikatorów pacjentów, przez co oba oczy tej samej osoby mogą trafić do różnych części podziału, mimo grupowania zdjęć niemal identycznych (podrozdział~\ref{section:podzial}). Ekin Yagis i~współautorzy~\cite{yagis2021leakage} wykazali na danych obrazowych, że podział na poziomie obrazów zamiast pacjentów wyraźnie zawyża wyniki. Dotyczy to odsetka wykrytej jaskry wczesnej podanego w~tabeli~\ref{tab:ablacja_przesiew} oraz wyników walidacji krzyżowej klasyfikatora stadium.
+W~trakcie pracy wykryto błędy w~etykietach części walidacyjnej zbioru REFUGE oraz powtórzenia zdjęć między zbiorami REFUGE i~REFUGE2. Klasyfikator przesiewowy nie korzystał z~tych danych, ale jego etykiet nie porównano z~poprawioną wersją zestawienia diagnoz. Curtis Northcutt, Anish Athalye i~Jonas Mueller~\cite{northcutt2021labelerrors} pokazali, że błędy etykiet w~zbiorach testowych mogą zmienić kolejność porównywanych modeli. Drugim ograniczeniem jest zbiór KIM, który nie zawiera identyfikatorów pacjentów, przez co oba oczy tej samej osoby mogą trafić do różnych części podziału, mimo grupowania zdjęć niemal identycznych (podrozdział~\ref{section:podzial}). Ekin Yagis i~współautorzy~\cite{yagis2021leakage} wykazali na danych obrazowych, że podział na poziomie obrazów zamiast pacjentów wyraźnie zawyża wyniki. Dotyczy to odsetka wykrytej jaskry wczesnej podanego w~tabeli~\ref{tab:ablacja_przesiew} oraz wyników walidacji krzyżowej klasyfikatora stadium.
 
 \subsubsection*{Zmienność losowa uczenia}
 Każdy wariant klasyfikatora przesiewowego uczono z~jednym albo dwoma ziarnami losowymi. Xavier Bouthillier i~współautorzy~\cite{bouthillier2021variance} pokazali, że zmienność wynikająca z~ziarna losowego i~podziału danych jest często porównywalna z~różnicami między metodami raportowanymi w~literaturze. Różnice mniejsze niż 0,01 AUC między wariantami w~tabeli~\ref{tab:ablacja_przesiew} nie pozwalają więc wskazać lepszego wariantu, a~rzetelne porównanie wymagałoby co najmniej kilku ziaren dla każdego z~nich.
@@ -2673,12 +2735,6 @@ Komitet sieci segmentacji można zastąpić pojedynczą siecią, co skraca wnios
 \addcontentsline{toc}{chapter}{Bibliografia}
 \begin{thebibliography}{999}
 
-\bibitem{weinreb2014}
-Weinreb R.\,N., Aung T., Medeiros F.\,A.,
-\emph{The Pathophysiology and Treatment of Glaucoma: A Review},
-JAMA, 2014, vol.~311, nr~18, s.~1901--1911.
-Dostępny online: \url{https://doi.org/10.1001/jama.2014.3192}.
-
 \bibitem{who2019}
 World Health Organization,
 \emph{World Report on Vision},
@@ -2691,17 +2747,41 @@ Tham Y.\,C., Li X., Wong T.\,Y., Quigley H.\,A., Aung T., Cheng C.\,Y.,
 Ophthalmology, 2014, vol.~121, nr~11, s.~2081--2090.
 Dostępny online: \url{https://www.aaojournal.org/article/S0161-6420(14)00433-3/fulltext}.
 
-\bibitem{quigley2006}
-Quigley H.\,A., Broman A.\,T.,
-\emph{The Number of People with Glaucoma Worldwide in 2010 and 2020},
-British Journal of Ophthalmology, 2006, vol.~90, nr~3, s.~262--267.
-Dostępny online: \url{https://doi.org/10.1136/bjo.2005.081224}.
-
 \bibitem{soh2021}
 Soh Z., Yu M., Betzler B.\,K., Majithia S., Thakur S., Tham Y.\,C., Wong T.\,Y., Aung T., Friedman D.\,S., Cheng C.\,Y.,
 \emph{The Global Extent of Undetected Glaucoma in Adults: A Systematic Review and Meta-Analysis},
 Ophthalmology, 2021, vol.~128, nr~10, s.~1393--1404.
 Dostępny online: \url{https://doi.org/10.1016/j.ophtha.2021.04.009}.
+
+\bibitem{orlando2020refuge}
+Orlando J.\,I., Fu H., Barbosa Breda J. i~in.,
+\emph{REFUGE Challenge: A Unified Framework for Evaluating Automated Methods for Glaucoma Assessment from Fundus Photographs},
+Medical Image Analysis, 2020, vol.~59, art.~101570.
+Dostępny online: \url{https://doi.org/10.1016/j.media.2019.101570}.
+
+\bibitem{devente2023airogs}
+de Vente C., Vermeer K.\,A., Jaccard N. i~in.,
+\emph{AIROGS: Artificial Intelligence for RObust Glaucoma Screening Challenge},
+arXiv:2302.01738, 2023.
+Dostępny online: \url{https://arxiv.org/abs/2302.01738}.
+
+\bibitem{wu2023}
+Wu J., Fang H., Li F., Fu H., Lin F., Li J., Huang Y., Yu Q., Song S., Xu X. i~in.,
+\emph{GAMMA Challenge: Glaucoma Grading from Multi-Modality Images},
+Medical Image Analysis, 2023, vol.~90, art.~102938.
+Dostępny online: \url{https://doi.org/10.1016/j.media.2023.102938}.
+
+\bibitem{weinreb2014}
+Weinreb R.\,N., Aung T., Medeiros F.\,A.,
+\emph{The Pathophysiology and Treatment of Glaucoma: A Review},
+JAMA, 2014, vol.~311, nr~18, s.~1901--1911.
+Dostępny online: \url{https://doi.org/10.1001/jama.2014.3192}.
+
+\bibitem{quigley2006}
+Quigley H.\,A., Broman A.\,T.,
+\emph{The Number of People with Glaucoma Worldwide in 2010 and 2020},
+British Journal of Ophthalmology, 2006, vol.~90, nr~3, s.~262--267.
+Dostępny online: \url{https://doi.org/10.1136/bjo.2005.081224}.
 
 \bibitem{burr2007}
 Burr J.\,M., Mowatt G., Hernández R., Siddiqui M.\,A.\,R., Cook J., Lourenco T., Ramsay C., Vale L., Fraser C., Azuara-Blanco A., Deeks J., Cairns J., Wormald R., McPherson S., Rabindranath K., Grant A.,
@@ -2740,12 +2820,6 @@ Sensors, 2015, vol.~15, nr~9, s.~23617--23667.
 Dostępny online: \url{https://doi.org/10.3390/s150923617}.
 
 
-
-\bibitem{wu2023}
-Wu J., Fang H., Li F., Fu H., Lin F., Li J., Huang Y., Yu Q., Song S., Xu X. i~in.,
-\emph{GAMMA Challenge: Glaucoma Grading from Multi-Modality Images},
-Medical Image Analysis, 2023, vol.~90, art.~102938.
-Dostępny online: \url{https://doi.org/10.1016/j.media.2023.102938}.
 
 \bibitem{hodapp1993}
 Hodapp E., Parrish R.\,K., Anderson D.\,R.,
@@ -3037,6 +3111,15 @@ Everingham M., Van Gool L., Williams C.\,K.\,I., Winn J., Zisserman A.,
 \emph{The PASCAL Visual Object Classes (VOC) challenge},
 International Journal of Computer Vision, 2010, vol.~88, nr~2, s.~303--338.
 
+\bibitem{fu2018mnet}
+Fu H., Cheng J., Xu Y., Wong D.\,W.\,K., Liu J., Cao X.,
+\emph{Joint Optic Disc and Cup Segmentation Based on Multi-Label Deep Network and Polar Transformation},
+IEEE Transactions on Medical Imaging, 2018, vol.~37, nr~7, s.~1597--1605.
+Dostępny online: \url{https://doi.org/10.1109/TMI.2018.2791488}.
+
+\bibitem{hou2025dinov2retfound}
+Hou Q., Zhou Y., Goh J.\,H.\,L. i~in., \emph{Is an Ultra Large Natural Image-Based Foundation Model Superior to a Retina-Specific Model for Detecting Ocular and Systemic Diseases?}, arXiv:2502.06289, 2025. Dostępny online: \url{https://arxiv.org/abs/2502.06289} [dostęp: 26.11.2026].
+
 \bibitem{cho2021}
 Cho H., Hwang Y.\,H., Chung J.\,K., Lee K.\,B., Park J.\,S., Kim H.-G., Jeong J.\,H.,
 \emph{Deep Learning Ensemble Method for Classifying Glaucoma Stages Using Fundus Photographs and Convolutional Neural Networks},
@@ -3064,6 +3147,12 @@ International Joint Conference on Neural Networks (IJCNN), 2020, s.~1--7.
 Jin K., Huang X., Zhou J., Li Y., Yan Y., Sun Y., Zhang Q., Wang Y., Ye J.,
 \emph{FIVES: A Fundus Image Dataset for Artificial Intelligence based Vessel Segmentation},
 Scientific Data, 2022, vol.~9, art.~475.
+
+\bibitem{popovic2021trend}
+Popovic N., Vujosevic S., Radunović M., Radunović M., Popovic T.,
+\emph{TREND Database: Retinal Images of Healthy Young Subjects Visualized by a Portable Digital Non-Mydriatic Fundus Camera},
+PLoS ONE, 2021, vol.~16, nr~7, e0254918.
+Dostępny online: \url{https://doi.org/10.1371/journal.pone.0254918}.
 
 \bibitem{budai2013hrf}
 Budai A., Bock R., Maier A., Hornegger J., Michelson G.,
@@ -3094,12 +3183,6 @@ IEEE Transactions on Medical Imaging, 2004, vol.~23, nr~4, s.~501--509.
 Hoover A.\,D., Kouznetsova V., Goldbaum M.,
 \emph{Locating Blood Vessels in Retinal Images by Piecewise Threshold Probing of a Matched Filter Response},
 IEEE Transactions on Medical Imaging, 2000, vol.~19, nr~3, s.~203--210.
-
-\bibitem{orlando2020refuge}
-Orlando J.\,I., Fu H., Barbosa Breda J. i~in.,
-\emph{REFUGE Challenge: A Unified Framework for Evaluating Automated Methods for Glaucoma Assessment from Fundus Photographs},
-Medical Image Analysis, 2020, vol.~59, art.~101570.
-Dostępny online: \url{https://doi.org/10.1016/j.media.2019.101570}.
 
 \bibitem{zhang2010origa}
 Zhang Z., Yin F.\,S., Liu J., Wong W.\,K., Tan N.\,M., Lee B.\,H., Cheng J., Wong T.\,Y.,
@@ -3182,12 +3265,6 @@ Tan M., Le Q.\,V.,
 \emph{EfficientNetV2: Smaller Models and Faster Training},
 International Conference on Machine Learning (ICML), Proceedings of Machine Learning Research, vol.~139, 2021, s.~10096--10106.
 
-\bibitem{fu2018mnet}
-Fu H., Cheng J., Xu Y., Wong D.\,W.\,K., Liu J., Cao X.,
-\emph{Joint Optic Disc and Cup Segmentation Based on Multi-Label Deep Network and Polar Transformation},
-IEEE Transactions on Medical Imaging, 2018, vol.~37, nr~7, s.~1597--1605.
-Dostępny online: \url{https://doi.org/10.1109/TMI.2018.2791488}.
-
 \bibitem{cao2020coral}
 Cao W., Mirjalili V., Raschka S.,
 \emph{Rank Consistent Ordinal Regression for Neural Networks with Application to Age Estimation},
@@ -3217,6 +3294,7 @@ Radiology, 1982, vol.~143, nr~1, s.~29--36.
 Dostępny online: \url{https://doi.org/10.1148/radiology.143.1.7063747}.
 
 %% ---- Rozdział 7: aplikacja webowa ----
+
 \bibitem{vercel_docs}
 Vercel Inc., \emph{Vercel Documentation}, dokumentacja platformy, \url{https://vercel.com/docs} [dostęp: 25.11.2026].
 
@@ -3313,9 +3391,6 @@ Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2017/745 z~dnia 5 kwietnia 
 \bibitem{pytest}
 Krekel H. i~in., \emph{pytest Documentation}, dokumentacja biblioteki, \url{https://docs.pytest.org/} [dostęp: 25.11.2026].
 
-\bibitem{hou2025dinov2retfound}
-Hou Q., Zhou Y., Goh J.\,H.\,L. i~in., \emph{Is an Ultra Large Natural Image-Based Foundation Model Superior to a Retina-Specific Model for Detecting Ocular and Systemic Diseases?}, arXiv:2502.06289, 2025. Dostępny online: \url{https://arxiv.org/abs/2502.06289} [dostęp: 26.11.2026].
-
 \bibitem{isztl2025foundation}
 Isztl D., Spitznagel T., Somfai G.\,M., Santos R., \emph{When Do Domain-Specific Foundation Models Justify Their Cost? A~Systematic Evaluation Across Retinal Imaging Tasks}, arXiv:2511.22001, 2025. Dostępny online: \url{https://arxiv.org/abs/2511.22001} [dostęp: 26.11.2026].
 
@@ -3336,7 +3411,6 @@ Yagis E., Atnafu S.\,W., García Seco de Herrera A. i~in., \emph{Effect of Data 
 
 \bibitem{bouthillier2021variance}
 Bouthillier X., Delaunay P., Bronzi M. i~in., \emph{Accounting for Variance in Machine Learning Benchmarks}, Proceedings of Machine Learning and Systems (MLSys), 2021, vol.~3, s.~747--769.
-
 \end{thebibliography}
 
 %% ============================================================
