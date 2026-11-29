@@ -1815,6 +1815,56 @@ Błędy oceny stadium mają różny kierunek w~zależności od zbioru (tabela~\r
 Najwięcej błędów wynika z~różnic między ośrodkami, a~nie z~ustawienia progów. Największy wpływ miałoby poszerzenie danych uczących klasyfikatora przesiewowego o~zdjęcia z~innych populacji i~funduskamer, ponieważ zbiór ORIGA odpowiadał za 72\% przeoczeń. W~ocenie stadium potrzebna jest dodatkowa informacja o~funkcji nerwu, np. z~badania pola widzenia lub OCT, albo kalibracja progu dla danego ośrodka. W~segmentacji poprawę granicy kielicha mogłaby dać funkcja straty uwzględniająca granicę lub etykiety od kilku ekspertów. Kierunki te opisano w~podrozdziale~\ref{section:rozwoj}.
 
 \section{Analiza i interpretacja map aktywacji Grad-CAM - Antoni Naczke, Mateusz Dobry}\label{section:gradcam_wyniki}
+\subsection*{Wariant z~modelem bazowym}
+Testy poprawności map wykonano dla klasyfikatora wykrywającego jaskrę w~wariancie z~modelem bazowym RETFound-DINOv2. Mapy Grad-CAM gałęzi analizującej wycinek tarczy wyznaczono dla 385 zdjęć części testowej zbiorów REFUGE, G1020, PAPILA, Chákṣu, FIVES i~HRF, dla których znana jest etykieta jaskry. Aktywacje pobierano z~warstwy normalizacji na początku ostatniego bloku transformera. Wyjście tego bloku nie nadaje się do tego celu, ponieważ głowica klasyfikatora korzysta wyłącznie z~tokenu klasy, więc gradient względem pozostałych tokenów jest tam zerowy. Mapę uśredniano dla dwóch modeli uczonych z~różnymi ziarnami losowymi. Zdjęcia podzielono na przypadki prawdziwie i~fałszywie dodatnie oraz ujemne przy progu 0,667, który jest progiem podstawowym modelu, a~nie progiem przesiewowym stosowanym w~potoku. Przy tym progu model wykrył 73 ze 128 oczu z~jaskrą.
+
+Na podstawie maski tarczy wyznaczono trzy obszary wycinka: tarczę, pierścień okołotarczowy sięgający do 1,75 promienia tarczy, w~którym widoczna jest warstwa włókien nerwowych siatkówki, oraz pozostałą część wycinka. Udział każdego obszaru w~sumie wartości mapy porównano z~jego udziałem w~powierzchni wycinka (tabela~\ref{tab:cam_obszary_hybryda}). Na tarczę przypada średnio 30,5\% mapy, choć zajmuje ona tylko 14,9\% powierzchni, czyli model zwraca na nią uwagę około dwukrotnie częściej, niż wynikałoby to z~jej wielkości. Pierścień okołotarczowy otrzymuje natomiast tyle uwagi, ile wynika z~jego powierzchni. Model opiera się więc głównie na wyglądzie samej tarczy, a~w~niewielkim stopniu na warstwie włókien nerwowych wokół niej. W~78\% zdjęć ponad połowa mapy przypadała na tarczę i~pierścień okołotarczowy. Udział ten był podobny we wszystkich zbiorach (od 58\% w~zbiorze Chákṣu do 65\% w~zbiorze FIVES), a~wyższy dla zdjęć uznanych za jaskrę (74\%) niż dla zdjęć uznanych za zdrowe (59\%).
+
+\begin{table}[H]
+  \centering
+  \caption{Rozkład mapy Grad-CAM wariantu z~modelem bazowym między obszarami wycinka tarczy (385 zdjęć testowych)}
+  \label{tab:cam_obszary_hybryda}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Obszar & Udział w~powierzchni & Udział w~mapie & Stosunek \\
+    \midrule
+    Tarcza nerwu wzrokowego & 14,9\% & 30,5\% & 2,05 \\
+    Pierścień okołotarczowy (do 1,75 promienia) & 34,7\% & 31,7\% & 0,91 \\
+    Pozostała część wycinka & 50,4\% & 37,8\% & 0,75 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wiarygodność map sprawdzono testem z~losowymi wagami zaproponowanym przez Juliusa Adebayo i~współpracowników~\cite{adebayo2018}. Po zastąpieniu wag warstwy łączącej gałęzie i~głowicy klasyfikatora wartościami losowymi średnia korelacja nowych map z~mapami oryginalnymi wyniosła $-0{,}015$. Mapy zależą więc od wyuczonych wag, a~nie tylko od wyglądu zdjęcia. Test wykonano na ośmiu zdjęciach i~bez losowania wag enkodera, dlatego jest on sprawdzeniem podstawowym, a~nie pełnym testem kaskadowym.
+
+Uzupełnieniem map był test zasłaniania. Obszar tarczy na wycinku wypełniano średnim kolorem wycinka, a~w~drugim wariancie testu zachowywano tylko tarczę z~pierścieniem okołotarczowym i~wypełniano średnim kolorem resztę wycinka. Zdjęcie całego oka analizowane przez drugą gałąź pozostawało bez zmian. Wyniki przedstawiono w~tabeli~\ref{tab:cam_zaslanianie_hybryda}. Dla oczu poprawnie rozpoznanych jako chore średnie prawdopodobieństwo jaskry spadło po zasłonięciu tarczy z~0,97 do 0,26, a~dla oczu zdrowych błędnie uznanych za chore z~0,90 do 0,01. Pozostawienie samej okolicy tarczy zmieniało wynik w~niewielkim stopniu (0,94 i~0,72). Decyzja o~jaskrze opiera się zatem na wyglądzie tarczy, mimo że według iloczynu gradientu i~wejścia gałąź analizująca całe zdjęcie odpowiada za około 83\% wrażliwości modelu. Iloczyn ten mierzy jednak wrażliwość na drobne zmiany pikseli, a~nie wpływ całych obszarów, dlatego rozstrzygający jest test zasłaniania. Map gałęzi analizującej całe zdjęcie nie oceniano ilościowo.
+
+\begin{table}[H]
+  \centering
+  \caption{Średnie prawdopodobieństwo jaskry w~teście zasłaniania wariantu z~modelem bazowym}
+  \label{tab:cam_zaslanianie_hybryda}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Grupa & Liczba zdjęć & Oryginał & Tylko okolica tarczy & Tarcza zasłonięta \\
+    \midrule
+    Prawdziwie dodatnie & 73  & 0,972 & 0,944 & 0,255 \\
+    Fałszywie dodatnie  & 12  & 0,899 & 0,721 & 0,007 \\
+    Fałszywie ujemne    & 55  & 0,120 & 0,109 & 0,019 \\
+    Prawdziwie ujemne   & 245 & 0,053 & 0,052 & 0,004 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Przykładowe mapy przedstawiono na rysunku~\ref{fig:mapy_hybryda}. W~przypadkach dodatnich, zarówno prawdziwie, jak i~fałszywie, mapa skupia się na jasnym, poszerzonym kielichu. W~pokazanych fałszywych alarmach model prawdopodobnie myli duży kielich fizjologiczny z~wydrążeniem jaskrowym, jednak na podstawie 12 takich przypadków nie można tego uogólnić. W~przypadku prawdziwie ujemnym mapa wskazuje szeroki rąbek nerwowo-siatkówkowy, czyli cechę przemawiającą za zdrowym okiem. W~przypadku fałszywie ujemnym mapa jest rozproszona i~nie obejmuje tarczy, co wskazuje, że model nie znalazł na wycinku cech jaskry. Mapy mają ograniczoną rozdzielczość, wynikającą z~podziału obrazu na fragmenty w~transformerze, dlatego należy je traktować jako wskazanie obszaru, a~nie dokładnej struktury.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/mapy_hybryda.png}
+  \caption{Mapy Grad-CAM gałęzi analizującej wycinek tarczy w~wariancie z~modelem bazowym. W~każdej parze po lewej wycinek z~konturem tarczy, po prawej mapa; $p$~-- prawdopodobieństwo jaskry, próg 0,667}
+  \label{fig:mapy_hybryda}
+\end{figure}
+
+\subsection*{System końcowy}
 \textcolor{red}{\textit{Do uzupełnienia po obliczeniach: testy poprawności map aktywacji (test z~losowymi wagami sieci i~zasłanianie tarczy) dla klasyfikatora przesiewowego i~klasyfikatora stadium systemu końcowego, wykonane tak samo jak dla wariantu z~modelem RETFound.}}
 
 %% ============================================================
