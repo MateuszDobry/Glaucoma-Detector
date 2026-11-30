@@ -1771,9 +1771,9 @@ Wariant z~modelem bazowym rozpoznał wszystkie 50 zdrowych oczu, 65\% oczu z~jas
   \includegraphics[width=0.55\textwidth]{img/macierz_wariant_bazowy_gamma.png}
   \caption{Macierz pomyłek wariantu z~modelem bazowym na zbiorze GAMMA (100 zdjęć); w~nawiasach odsetek klasy rzeczywistej}
   \label{fig:macierz_bazowy_gamma}
-\end{figure} Różnica trafności (5~punktów) jest mniejsza niż niepewność wyniku na 100 zdjęciach: 95-procentowy przedział ufności trafności każdego wariantu ma szerokość około $\pm 7$--8 punktów. Różnica kappy kwadratowej, która uwzględnia odległość pomyłki od klasy prawdziwej, jest większa (0,12), lecz bez wyników obu wariantów dla poszczególnych zdjęć nie można ocenić jej istotności testem dla prób zależnych. Z~tego samego powodu nie można wskazać, w~których klasach powstaje różnica.
+\end{figure} Oba warianty porównano na tych samych zdjęciach dokładnym testem McNemara~\cite{mcnemar1947}, który uwzględnia wyłącznie zdjęcia ocenione przez warianty różnie. Według predykcji obu wariantów dla poszczególnych zdjęć system końcowy poprawnie sklasyfikował 10 zdjęć błędnie sklasyfikowanych przez wariant z~modelem bazowym, a~wariant z~modelem bazowym 8 zdjęć błędnie sklasyfikowanych przez system końcowy ($p = 0{,}81$). Różnica trafności nie jest więc statystycznie istotna. Na 15 zdjęciach GAMMA należących do zbioru testowego segmentacji, a~więc niewykorzystanych w~jej uczeniu, system końcowy poprawnie sklasyfikował 11 zdjęć, a~wariant z~modelem bazowym 10 ($p = 1{,}0$); tak mała próba nie pozwala na wnioski. Test McNemara nie uwzględnia odległości pomyłki od klasy prawdziwej, dlatego większa różnica kappy kwadratowej świadczy jedynie o~tym, że pomyłki systemu końcowego częściej dotyczą sąsiednich klas.
 
-Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha. Maski i~cechy geometryczne są wejściem oceny stadium tylko w~wariancie wielokanałowym, dlatego to porównanie może sprzyjać systemowi końcowemu. Po drugie, zbiór jest mały i~pochodzi z~jednego ośrodka. \textcolor{red}{\textit{Do potwierdzenia u Antka: próg etapu 2 (0,5/0,41) i próg etapu 1 przy wyniku 84\%, macierz 3x3, predykcje per zdjęcie (test McNemara, wynik na 30 zdjęciach spoza segmentacji).}}
+Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha. Maski i~cechy geometryczne są wejściem oceny stadium tylko w~wariancie wielokanałowym, dlatego to porównanie może sprzyjać systemowi końcowemu. Po drugie, zbiór jest mały i~pochodzi z~jednego ośrodka. \textcolor{red}{\textit{Do wyjaśnienia z~Antkiem: przesłane predykcje dla poszczególnych zdjęć dają trafność 81\% i~kappę kwadratową 0,831 (próg etapu 2 między 0,56 a~0,61), a~tabela podaje 84\% i~0,864. Po ustaleniu wersji poprawić tabelę, ten podrozdział, podrozdział 8.1 i~streszczenia. Wynik na pozostałych 15 zdjęciach spoza segmentacji (zbiór walidacyjny) do uzupełnienia po obliczeniach.}}
 
 Na tej podstawie jako system końcowy wybrano wariant wielokanałowy. Wybór nie wynika z~istotnej przewagi trafności, lecz z~wyższej zgodności stadium (kappa) przy porównywalnej trafności oraz z~tego, że jawne maski i~cechy geometryczne pozwalają wyjaśnić decyzję w~raporcie.
 
@@ -3357,6 +3357,12 @@ Radiology, 1982, vol.~143, nr~1, s.~29--36.
 Dostępny online: \url{https://doi.org/10.1148/radiology.143.1.7063747}.
 
 %% ---- Rozdział 7: aplikacja webowa ----
+
+\bibitem{mcnemar1947}
+McNemar Q.,
+\emph{Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+Psychometrika, 1947, vol.~12, nr~2, s.~153--157.
+Dostępny online: \url{https://doi.org/10.1007/BF02295996}.
 
 \bibitem{vercel_docs}
 Vercel Inc., \emph{Vercel Documentation}, dokumentacja platformy, \url{https://vercel.com/docs} [dostęp: 25.11.2026].
