@@ -78,7 +78,8 @@
 \renewcommand{\cftsecaftersnum}{.}
 \renewcommand{\cftsubsecaftersnum}{.}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
-\renewcommand{\cfttoctitlefont}{\normalfont\fontsize{12}{15}\selectfont\bfseries\MakeUppercase}
+\renewcommand{\cfttoctitlefont}{\normalfont\fontsize{12}{15}\selectfont\bfseries}
+\addto\captionspolish{\renewcommand{\contentsname}{SPIS TREŚCI}\renewcommand{\listfigurename}{WYKAZ RYSUNKÓW}\renewcommand{\listtablename}{WYKAZ TABEL}}
 \renewcommand{\cftloftitlefont}{\cfttoctitlefont}
 \renewcommand{\cftlottitlefont}{\cfttoctitlefont}
 \setlength{\cftbeforetoctitleskip}{0pt}
@@ -150,6 +151,8 @@
   \chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
 
 %% ============================================================
+\setlength{\emergencystretch}{1.5em}
+\makeatletter\renewcommand{\@pnumwidth}{2.2em}\makeatother
 \begin{document}
 %% ============================================================
 
@@ -1041,7 +1044,8 @@ W~pracy opracowano dwa warianty potoku. Etapy wspólne, czyli detekcja obszaru t
   \caption{Różnice między wariantami potoku}
   \label{tab:warianty}
   \footnotesize
-  \begin{tabular}{p{3.2cm}p{5.4cm}p{5.4cm}}
+  \small
+  \begin{tabular}{@{}p{3.0cm}p{5.5cm}p{5.5cm}@{}}
     \toprule
     Element & Wariant wielokanałowy (system końcowy) & Wariant z~modelem bazowym \\
     \midrule
@@ -2046,7 +2050,7 @@ System końcowy rozpoznał 94\% oczu zdrowych (47 z~50), 92\% oczu z~jaskrą wcz
 
 Porównanie obu macierzy pokazuje, że różnica między wariantami powstaje przede wszystkim w~klasie jaskry wczesnej: system końcowy rozpoznał ją u~92\% oczu, a~wariant z~modelem bazowym u~65\%. W~klasie zaawansowanej oba warianty wypadły podobnie (54\% i~50\%), a~wariant z~modelem bazowym lepiej rozpoznawał oczy zdrowe (100\% wobec 94\%).
 
-Oba warianty porównano na tych samych zdjęciach dokładnym testem McNemara~\cite{mcnemar1947}, który uwzględnia wyłącznie zdjęcia ocenione przez warianty różnie. Według predykcji obu wariantów dla poszczególnych zdjęć system końcowy poprawnie sklasyfikował 11 zdjęć błędnie sklasyfikowanych przez wariant z~modelem bazowym, a~wariant z~modelem bazowym 6 zdjęć błędnie sklasyfikowanych przez system końcowy ($p = 0{,}33$). Różnica trafności nie jest więc statystycznie istotna. Na 15 zdjęciach GAMMA należących do zbioru testowego segmentacji, a~więc niewykorzystanych w~jej uczeniu, system końcowy poprawnie sklasyfikował 11 zdjęć, a~wariant z~modelem bazowym 10 ($p = 1{,}0$); tak mała próba nie pozwala na wnioski. Test McNemara nie uwzględnia odległości pomyłki od klasy prawdziwej, dlatego większa różnica kappy kwadratowej świadczy jedynie o~tym, że pomyłki systemu końcowego częściej dotyczą sąsiednich klas.
+Oba warianty porównano na tych samych zdjęciach dokładnym testem McNemara~\cite{mcnemar1947}, który uwzględnia wyłącznie zdjęcia ocenione przez warianty różnie. Według predykcji obu wariantów dla poszczególnych zdjęć system końcowy poprawnie sklasyfikował 11 zdjęć błędnie sklasyfikowanych przez wariant z~modelem bazowym, a~wariant z~modelem bazowym 6 zdjęć błędnie sklasyfikowanych przez system końcowy ($p = 0{,}33$). Różnica trafności nie jest więc statystycznie istotna. Test McNemara nie uwzględnia odległości pomyłki od klasy prawdziwej, dlatego większa różnica kappy kwadratowej świadczy jedynie o~tym, że pomyłki systemu końcowego częściej dotyczą sąsiednich klas.
 
 Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha. Maski i~cechy geometryczne są wejściem oceny stadium tylko w~wariancie wielokanałowym, dlatego to porównanie może sprzyjać systemowi końcowemu. Po drugie, zbiór jest mały i~pochodzi z~jednego ośrodka. Aby ocenić wpływ pierwszego ograniczenia, oba warianty oceniono osobno na 30 zdjęciach GAMMA spoza zbioru uczącego segmentacji (15 walidacyjnych i~15 testowych; 12 oczu zdrowych, 8 z~jaskrą wczesną i~10 z~zaawansowaną). System końcowy poprawnie sklasyfikował na nich 24 zdjęcia (80\%, kappa kwadratowa 0,840), a~wariant z~modelem bazowym 22 (73\%, kappa 0,672). Różnica nie jest istotna (5 do 3 zdjęć ocenionych różnie, $p = 0{,}73$). Na pozostałych 70 zdjęciach, użytych w~uczeniu segmentacji, trafność wyniosła odpowiednio 86\% i~81\%. Oba warianty wypadły więc na zdjęciach spoza uczenia segmentacji o~około 6 punktów procentowych gorzej, a~ich kolejność się nie zmieniła. Przy 30 zdjęciach różnica ta mieści się w~granicach niepewności, nie można jednak wykluczyć, że wynik na pełnym zbiorze GAMMA jest nieco zawyżony.
 
@@ -2129,6 +2133,7 @@ Na podstawie maski tarczy wyznaczono trzy obszary wycinka: tarczę, pierścień 
   \centering
   \caption{Rozkład mapy Grad-CAM wariantu z~modelem bazowym między obszarami wycinka tarczy (385 zdjęć testowych)}
   \label{tab:cam_obszary_hybryda}
+  \small
   \begin{tabular}{@{}lccc@{}}
     \toprule
     Obszar & Udział w~powierzchni & Udział w~mapie & Stosunek \\
@@ -2176,6 +2181,7 @@ Testy poprawności map systemu końcowego wykonano na zbiorze GAMMA: dla klasyfi
   \centering
   \caption{Testy poprawności map aktywacji systemu końcowego na zbiorze GAMMA (klasyfikator przesiewowy: 100 zdjęć, klasyfikator stadium: 50 zdjęć z~jaskrą)}
   \label{tab:testy_map}
+  \small
   \begin{tabular}{@{}lcc@{}}
     \toprule
     \multicolumn{3}{@{}l}{\textit{Test z~losowymi wagami: mediana korelacji rang z~mapą sieci wyuczonej}} \\
