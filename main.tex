@@ -321,7 +321,7 @@ Na tym tle wkładem własnym pracy są:
 
 Nawet skuteczny model pozostaje mało użyteczny, jeśli korzystanie z~niego wymaga znajomości języków programowania i~środowisk obliczeniowych. Dlatego oprócz opracowania samych modeli w~ramach pracy przygotowano aplikację webową, która udostępnia ich działanie w~przeglądarce internetowej bez instalowania dodatkowego oprogramowania. Aplikacja prezentuje wynik analizy w~formie raportu zrozumiałego również dla osób nieznających szczegółów technicznych rozwiązania: oprócz przewidywanego stadium choroby pokazuje wyznaczone miary i~wizualizacje, które pozwalają ocenić, na jakiej podstawie model podjął decyzję.
 
-\section{Cel i zakres pracy - Amila Amarasekara}\label{section:cel}
+\section{Cel i zakres pracy - Amila Amarasekara, Mateusz Dobry}\label{section:cel}
 
 Celem głównym pracy jest opracowanie modelu uczenia głębokiego, który na podstawie zdjęcia dna oka rozpoznaje jaskrę i~klasyfikuje jej stadium. Rozwiązanie ma zwiększyć dostępność diagnostyki w~ośrodkach bez specjalistycznej aparatury okulistycznej i~ułatwić prowadzenie masowych badań przesiewowych.
 
@@ -398,11 +398,11 @@ Praca została wykonana zespołowo. Podział zadań implementacyjnych oraz autor
     \midrule
     Mateusz Dobry &
     segmentacja naczyń krwionośnych oraz tarczy i~kielicha, wyznaczanie vCDR, klasyfikator przesiewowy (pierwszy etap systemu końcowego), wariant potoku z~modelem bazowym RETFound, porównanie wariantów, testy map aktywacji &
-    2.1.2\textsuperscript{*}, 2.2.1, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.4, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 3.1\textsuperscript{*}, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.2\textsuperscript{*}, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}, 4.5\textsuperscript{*}, 5.2, 5.3, 5.4, 5.6, 5.7\textsuperscript{*}, 6.2, 6.3, 6.4, 6.6\textsuperscript{*}, 6.7, 6.8\textsuperscript{*}, rozdz.~8\\
+    1.1\textsuperscript{*}, 2.1.2\textsuperscript{*}, 2.2.1, 2.2.2\textsuperscript{*}, 2.2.3\textsuperscript{*}, 2.2.4, 2.2.6\textsuperscript{*}, 2.3.1\textsuperscript{*}, 2.3.2\textsuperscript{*}, 3.1\textsuperscript{*}, 3.3\textsuperscript{*}, 3.4\textsuperscript{*}, 3.5\textsuperscript{*}, 4.2\textsuperscript{*}, 4.3\textsuperscript{*}, 4.4\textsuperscript{*}, 4.5\textsuperscript{*}, 5.2, 5.3, 5.4, 5.6, 5.7\textsuperscript{*}, 6.2, 6.3, 6.4, 6.6\textsuperscript{*}, 6.7, 6.8\textsuperscript{*}, rozdz.~8\\
     \midrule
     Amila Amarasekara &
     detektor tarczy YOLO11, aplikacja webowa (interfejs użytkownika, integracja z~potokiem, wdrożenie) &
-    1.1, 2.2.5, 2.3.4, 5.1, 6.1 rozdz.~7, dodatek~A \\
+    1.1\textsuperscript{*}, 2.2.5, 2.3.4, 5.1, 6.1 rozdz.~7, dodatek~A \\
     \bottomrule
   \end{tabularx}
 
@@ -759,7 +759,7 @@ Zdecydowana większość prac, których tematyką jest automatyczna analiza zdj�
 \subsubsection*{Wykrywanie jaskry na zdjęciach dna oka}
 Skutecznym sposobem na przegląd metod wykrywania jaskry są publiczne wyzwania, w~których wszystkie zespoły są oceniane na tym samym zbiorze testowym. Wśród rozwiązań zaproponowanych w~wyzwaniu REFUGE popularne były metody klasyfikujące wycinek obszaru tarczy nerwu wzrokowego oraz łączące wynik sieci ze współczynnikiem vCDR. Zwycięski zespół analizował jednak pełne zdjęcie, osiągając AUC równe 0,9885 oraz czułość 97,5\% przy swoistości 85\%~\cite{orlando2020refuge}.
 
-Znacznie większe było wyzwanie AIROGS, obejmujące około 113~tys. zdjęć z~500 ośrodków przesiewowych, w~tym zdjęcia złej jakości, dzięki czemu sprawdzano w~nim również odporność rozwiązań na zdjęcia z~różnych źródeł~\cite{devente2024airogs}. Wśród najlepszych rozwiązań dominowały metody, które lokalizowały tarczę siecią segmentacyjną lub detektorem YOLO, a~wycięty obszar klasyfikowały transformerem wizyjnym, czasem w~komitecie z~sieciami splotowymi. Takie podejście zastosował również zwycięski zespół, osiągając czułość 85\% przy swoistości 95\%. Uśrednienie wyników najlepszych zespołów podniosło czułość jedynie do 87\%~\cite{devente2024airogs}.
+Znacznie większe było wyzwanie AIROGS, obejmujące około 113~tys. zdjęć z~500 ośrodków przesiewowych, w~tym zdjęcia złej jakości, dzięki czemu sprawdzano w~nim również odporność rozwiązań na zdjęcia z~różnych źródeł~\cite{devente2023airogs}. Wśród najlepszych rozwiązań dominowały metody, które lokalizowały tarczę siecią segmentacyjną lub detektorem YOLO, a~wycięty obszar klasyfikowały transformerem wizyjnym, czasem w~komitecie z~sieciami splotowymi. Takie podejście zastosował również zwycięski zespół, osiągając czułość 85\% przy swoistości 95\%. Uśrednienie wyników najlepszych zespołów podniosło czułość jedynie do 87\%~\cite{devente2023airogs}.
 
 \subsubsection*{Segmentacja tarczy i~kielicha nerwu wzrokowego}
 Wyzwanie REFUGE obejmowało również segmentację tarczy i~kielicha~\cite{orlando2020refuge}. Najlepsze zespoły uzyskały współczynnik Dice 0,960 dla tarczy i~0,884 dla kielicha oraz średni błąd bezwzględny vCDR równy 0,041. Najczęściej stosowano sieci typu U-Net uczone na wycinkach obszaru tarczy, często po przekształceniu do współrzędnych biegunowych, jak w~sieci M-Net~\cite{fu2018mnet}. Wyniki te uzyskano na innym zbiorze testowym niż wyniki niniejszej pracy, dlatego można je z~nimi porównywać tylko orientacyjnie.
@@ -771,7 +771,7 @@ Przykładem wyzwania, którego celem było porównanie systemów oceny stadium z
 Model RETFound~\cite{zhou2023retfound} uczono wstępnie bez etykiet na około 1,6~mln obrazów siatkówki (zdjęć dna oka i~obrazów OCT), a~następnie dostrajano do wielu zadań, w~tym wykrywania jaskry. Późniejsze porównania pokazały, że ogólny model DINOv2~\cite{oquab2024dinov2} dorównuje mu w~wykrywaniu chorób oczu~\cite{hou2025dinov2retfound}. Oba modele wykorzystano w~niniejszej pracy (podrozdział~\ref{section:warianty}).
 
 \subsubsection*{Modele bazowe w~wykrywaniu jaskry}
-Modele bazowe to modele, które w~procesie uczenia wykorzystały bardzo duże zbiory danych, ucząc się na nich w~sposób samonadzorowany (podrozdział~\ref{subsection:transfer}). Przykładem takiego modelu jest RETFound, opracowany przez Yukuna Zhou i~współautorów na podstawie zdjęć dna oka i~skanów OCT~\cite{zhou2023retfound}. Benton Chuter i~współautorzy dostroili go do wykrywania jaskry i~osiągnęli AUC równe 0,86, przy czym skuteczność rosła wraz z~liczbą zdjęć uczących~\cite{chuter2025}. Model ten ma jednak problemy z~wykrywaniem wczesnego stadium jaskry: dla jaskry łagodnej AUC wyniosło 0,84, a~dla umiarkowanej i~ciężkiej 0,95~\cite{chuter2025}. W~porównaniu z~ogólnym modelem DINOv2, uczonym wyłącznie na zdjęciach naturalnych, RETFound osiągnął nawet nieco gorsze wyniki (AUC 0,940 wobec 0,958)~\cite{hou2025}. Warto odnotować, że oba modele wykazały wyraźny spadek jakości oceny przy teście na zbiorze zewnętrznym, gdzie AUC wyniosło 0,63 dla DINOv2 i~0,56 dla RETFound~\cite{hou2025}.
+Modele bazowe to modele, które w~procesie uczenia wykorzystały bardzo duże zbiory danych, ucząc się na nich w~sposób samonadzorowany (podrozdział~\ref{subsection:transfer}). Przykładem takiego modelu jest RETFound, opracowany przez Yukuna Zhou i~współautorów na podstawie zdjęć dna oka i~skanów OCT~\cite{zhou2023retfound}. Benton Chuter i~współautorzy dostroili go do wykrywania jaskry i~osiągnęli AUC równe 0,86, przy czym skuteczność rosła wraz z~liczbą zdjęć uczących~\cite{chuter2025}. Model ten ma jednak problemy z~wykrywaniem wczesnego stadium jaskry: dla jaskry łagodnej AUC wyniosło 0,84, a~dla umiarkowanej i~ciężkiej 0,95~\cite{chuter2025}. W~porównaniu z~ogólnym modelem DINOv2, uczonym wyłącznie na zdjęciach naturalnych, RETFound osiągnął nawet nieco gorsze wyniki (AUC 0,940 wobec 0,958)~\cite{hou2025dinov2retfound}. Warto odnotować, że oba modele wykazały wyraźny spadek jakości oceny przy teście na zbiorze zewnętrznym, gdzie AUC wyniosło 0,63 dla DINOv2 i~0,56 dla RETFound~\cite{hou2025dinov2retfound}.
 
 \subsubsection*{Systemy komercyjne}
 Istnieją również komercyjne systemy wykrywania jaskry na zdjęciach dna oka, przy czym ich ocenę publikowali zwykle autorzy związani z~producentami. System Pegasus firmy Visulytix oceniono na 94 stereoskopowych zdjęciach tarczy nerwu wzrokowego. Osiągnął trafność 83,4\%, porównywalną ze średnią 243 okulistów (80,5\%) i~208 optometrystów (80\%)~\cite{rogers2019pegasus}. System Medios AI-Glaucoma, działający bez połączenia z~internetem na smartfonowej funduskamerze Remidio, sprawdzono prospektywnie u~243 pacjentów w~Indiach. Względem rozpoznania specjalisty uzyskał czułość 93,7\% i~swoistość 85,6\%~\cite{rao2024medios}. Oba systemy zwracają wyłącznie wynik przesiewu, bez oceny stadium choroby.
@@ -1894,10 +1894,10 @@ Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało
 Na tej podstawie jako system końcowy wybrano wariant wielokanałowy. Wybór nie wynika z~istotnej przewagi trafności, lecz z~wyższej zgodności stadium (kappa) przy porównywalnej trafności oraz z~tego, że jawne maski i~cechy geometryczne pozwalają wyjaśnić decyzję w~raporcie.
 
 \subsection*{Porównanie z~innymi pracami}
-Wyniki można odnieść do prac omówionych w~podrozdziale~\ref{section:istniejace} (tabela~\ref{tab:istniejace}) tylko w~przybliżeniu, ponieważ różnią się definicje stadiów i~zbiory danych. Tamte prace podają trafność od 85,4\% do 88,1\%, uzyskaną na danych z~tych samych ośrodków co dane uczące. Trafność systemu końcowego na zbiorze GAMMA (84\%) jest zbliżona, choć uzyskano ją na danych z~ośrodka nieobecnego w~danych uczących klasyfikatora stadium. Przy 100 zdjęciach 95-procentowy przedział ufności tej wartości obejmuje w~przybliżeniu od 76\% do 90\%, a~więc również wyniki wszystkich trzech prac. Podobnie jak w~pracy~\cite{velpula2023}, najtrudniejsze okazało się rozpoznanie jaskry wczesnej: wariant z~modelem bazowym rozpoznał ją w~17 z~26 przypadków (65\%), wobec około 57\% w~cytowanej pracy na zbiorze KIM. \textcolor{red}{\textit{Do uzupełnienia o~wyniki systemu końcowego dla poszczególnych klas (macierz pomyłek na zbiorze GAMMA).}}
+Wyniki można odnieść do prac omówionych w~podrozdziale~\ref{section:istniejace} (tabela~\ref{tab:istniejace}) tylko w~przybliżeniu, ponieważ różnią się definicje stadiów i~zbiory danych. Tamte prace podają trafność od 85,4\% do 88,1\%, uzyskaną na danych z~tych samych ośrodków co dane uczące. Trafność systemu końcowego na zbiorze GAMMA (84\%) jest zbliżona, choć uzyskano ją na danych z~ośrodka nieobecnego w~danych uczących klasyfikatora stadium. Przy 100 zdjęciach 95-procentowy przedział ufności tej wartości obejmuje w~przybliżeniu od 76\% do 90\%, a~więc również wyniki wszystkich trzech prac. Podobnie jak w~pracy~\cite{velpula2023}, najtrudniejsze okazało się rozpoznanie jaskry wczesnej: wariant z~modelem bazowym rozpoznał ją w~17 z~26 przypadków (65\%), wobec około 57\% w~cytowanej pracy na zbiorze KIM. System końcowy zachował się odwrotnie: jaskrę wczesną rozpoznał w~24 z~26 przypadków (92\%), a~zaawansowaną w~13 z~24 (54\%), ponieważ wszystkie jego błędy oceny stadium polegały na zaniżeniu stadium (podrozdział~\ref{section:bledy}).
 
 \section{Analiza błędów klasyfikacji - Mateusz Dobry}\label{section:bledy}
-Szczegółową analizę błędów wykonano dla wariantu z~modelem bazowym, dla którego zapisano predykcje dla każdego zdjęcia zbioru testowego (część testowa zbiorów głównych oraz zbiór ORIGA, łącznie 634 zdjęcia) i~zbioru GAMMA. Błędy detekcji i~segmentacji są wspólne dla obu wariantów, natomiast opisane niżej błędy klasyfikacji dotyczą wariantu z~modelem bazowym i~mogą różnić się od błędów systemu końcowego. \textcolor{red}{\textit{Do uzupełnienia o~analizę błędów systemu końcowego po otrzymaniu jego predykcji dla poszczególnych zdjęć.}}
+Szczegółową analizę błędów wykonano dla wariantu z~modelem bazowym, dla którego zapisano predykcje dla każdego zdjęcia zbioru testowego (część testowa zbiorów głównych oraz zbiór ORIGA, łącznie 634 zdjęcia) i~zbioru GAMMA. Błędy detekcji i~segmentacji są wspólne dla obu wariantów, natomiast opisane niżej błędy wykrywania jaskry na zbiorze testowym dotyczą wariantu z~modelem bazowym. Dla systemu końcowego predykcje dla poszczególnych zdjęć są dostępne dla zbioru GAMMA, dlatego jego błędy omówiono osobno.
 
 \subsubsection*{Segmentacja kielicha}
 W~segmentacji tarczy i~kielicha prawie wszystkie błędy leżą na granicy kielicha i~rąbka. Na zbiorze testowym 10,6\% pikseli kielicha oznaczono jako rąbek, a~4,3\% pikseli rąbka jako kielich, natomiast piksele tła i~kielicha praktycznie się nie mylą (0,03\%). Model dobrze znajduje więc tarczę, a~systematycznie zaniża kielich. Prowadzi to do zaniżenia vCDR dużych kielichów (podrozdział~\ref{section:wyniki_tarcza}) i~może przesuwać przypadki jaskry wczesnej w~stronę oka zdrowego. Granica kielicha na zdjęciu dwuwymiarowym często nie ma wyraźnej krawędzi (podrozdział~\ref{subsection:diagnostyka}).
@@ -1926,6 +1926,13 @@ Błędy oceny stadium mają różny kierunek w~zależności od zbioru (tabela~\r
   \vspace{1mm}
   {\footnotesize Klasę ,,zdrowe'' przypisywano, gdy prawdopodobieństwo jaskry było niższe od progu zapewniającego czułość 90\% na zbiorze kalibracyjnym.}
 \end{table}
+
+\subsubsection*{Błędy systemu końcowego na zbiorze GAMMA}
+System końcowy pomylił się na 16 ze 100 zdjęć zbioru GAMMA (rysunek~\ref{fig:macierz_system_gamma}). Jedenaście błędów dotyczyło oczu z~jaskrą zaawansowaną, którym przypisano stadium wczesne; żadnego oka z~jaskrą zaawansowaną nie uznano za zdrowe. Trzy oczy zdrowe zakwalifikowano jako jaskrę wczesną, przy prawdopodobieństwie jaskry od 0,48 do 0,62, a~dwa oczy z~jaskrą wczesną uznano za zdrowe (prawdopodobieństwo jaskry 0,08 i~0,26).
+
+Błędów oceny stadium nie da się usunąć zmianą progu etapu drugiego. Oczy z~jaskrą zaawansowaną zaliczone do stadium wczesnego otrzymały prawdopodobieństwo stadium zaawansowanego od 0,03 do 0,48, czyli w~tym samym zakresie co poprawnie rozpoznane oczy z~jaskrą wczesną (od 0,02 do 0,45). Na przykład obniżenie progu do 0,30 przeniosłoby do klasy zaawansowanej cztery z~tych oczu, ale jednocześnie cztery oczy z~jaskrą wczesną. Dla klasyfikatora przypadki te wyglądają więc jak jaskra wczesna, co jest zgodne z~tym, że granica stadiów wynika z~badania pola widzenia, a~nie z~wyglądu tarczy (podrozdział~\ref{subsection:stadia}).
+
+Oba warianty pomyliły się na tych samych 10 zdjęciach, w~tym na 8 z~11 oczu z~jaskrą zaawansowaną, którym system końcowy przypisał stadium wczesne, oraz na obu oczach z~jaskrą wczesną uznanych przez niego za zdrowe. Są to zatem przypadki trudne niezależnie od modelu. System końcowy poprawnie sklasyfikował 11 zdjęć, na których mylił się wariant z~modelem bazowym, w~tym 7 oczu z~jaskrą wczesną, które tamten wariant uznał za zdrowe (3) lub zaawansowane (4). Wariant z~modelem bazowym poprawnie sklasyfikował natomiast 6 zdjęć błędnie ocenionych przez system końcowy: trzy opisane wyżej oczy zdrowe i~trzy oczy z~jaskrą zaawansowaną.
 
 \subsubsection*{Wnioski}
 Najwięcej błędów wynika z~różnic między ośrodkami, a~nie z~ustawienia progów. Największy wpływ miałoby poszerzenie danych uczących klasyfikatora przesiewowego o~zdjęcia z~innych populacji i~funduskamer, ponieważ zbiór ORIGA odpowiadał za 72\% przeoczeń. W~ocenie stadium potrzebna jest dodatkowa informacja o~funkcji nerwu, np. z~badania pola widzenia lub OCT, albo kalibracja progu dla danego ośrodka. W~segmentacji poprawę granicy kielicha mogłaby dać funkcja straty uwzględniająca granicę lub etykiety od kilku ekspertów. Kierunki te opisano w~podrozdziale~\ref{section:rozwoj}.
@@ -3287,6 +3294,12 @@ Dostępny online: \url{https://doi.org/10.1109/TMI.2018.2791488}.
 \bibitem{hou2025dinov2retfound}
 Hou Q., Zhou Y., Goh J.\,H.\,L. i~in., \emph{Is an Ultra Large Natural Image-Based Foundation Model Superior to a Retina-Specific Model for Detecting Ocular and Systemic Diseases?}, arXiv:2502.06289, 2025. Dostępny online: \url{https://arxiv.org/abs/2502.06289} [dostęp: 26.11.2026].
 
+\bibitem{chuter2025}
+Chuter B., Huynh J., Hallaj S. i~in.,
+\emph{Evaluating a Foundation Artificial Intelligence Model for Glaucoma Detection Using Color Fundus Photographs},
+Ophthalmology Science, 2025, vol.~5, nr~1, 100623.
+Dostępny online: \url{https://doi.org/10.1016/j.xops.2024.100623}.
+
 \bibitem{rogers2019pegasus}
 Rogers T.\,W., Jaccard N., Carbonaro F., Lemij H.\,G., Vermeer K.\,A., Reus N.\,J., Trikha S.,
 \emph{Evaluation of an AI System for the Automated Detection of Glaucoma from Stereoscopic Optic Disc Photographs: the European Optic Disc Assessment Study},
@@ -3596,6 +3609,7 @@ Yagis E., Atnafu S.\,W., García Seco de Herrera A. i~in., \emph{Effect of Data 
 
 \bibitem{bouthillier2021variance}
 Bouthillier X., Delaunay P., Bronzi M. i~in., \emph{Accounting for Variance in Machine Learning Benchmarks}, Proceedings of Machine Learning and Systems (MLSys), 2021, vol.~3, s.~747--769.
+
 \end{thebibliography}
 
 %% ============================================================
