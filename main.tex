@@ -838,7 +838,7 @@ Do uczenia segmentacji tarczy i~kielicha wykorzystano 3668 par zdjęcie-maska z~
 \end{table}
 
 \subsubsection*{Dane klasyfikatora przesiewowego}
-Klasyfikator przesiewowy uczono na sześciu zbiorach głównych: REFUGE~\cite{orlando2020refuge}, ORIGA~\cite{zhang2010origa}, Chákṣu~\cite{kumar2023chaksu}, PAPILA~\cite{kovalyk2022papila}, FIVES~\cite{jin2022fives} i~HRF~\cite{budai2013hrf}. Zbiory te powstały w~placówkach na całym świecie, a~zdjęcia wykonano różnymi funduskamerami, dzięki czemu dane wejściowe modelu są zróżnicowane. Etykiety \enquote{oko zdrowe} i~\enquote{jaskra} nadali autorzy zbiorów na podstawie diagnozy klinicznej. Ze zbioru REFUGE wykorzystano wyłącznie część uczącą i~testową, ponieważ w~części walidacyjnej stwierdzono niezgodność etykiet z~opisem zbioru. W~zbiorach FIVES i~HRF klasę negatywną stanowią także oczy z~innymi chorobami siatkówki, co uczy model odróżniać jaskrę od innych zmian. Zdjęcia oczu z~podejrzeniem jaskry ze zbioru PAPILA nie miały etykiety w~zadaniu głównym. Pomocniczo, z~wagą 0,5 w~funkcji straty, wykorzystano zbiory KIM~\cite{ahn2018} i~GLEAM (jaskra tak/nie oraz stadium) oraz GRAPE~\cite{huang2023grape} (grubość warstwy włókien nerwowych z~OCT). Zbioru G1020 nie wykorzystano, ponieważ jego etykiety nie wynikają z~wyglądu tarczy. Współczynnik vCDR wyznaczony z~masek wzorcowych ekspertów rozróżniał w~nim oczy zdrowe i~oczy z~jaskrą z~polem pod krzywą ROC równym zaledwie 0,538, a~klasyfikator osiągał na nim wynik bliski losowemu (około 0,54) niezależnie od tego, czy zbiór był w~danych uczących. Zbioru REFUGE2~\cite{fang2022refuge2} nie wykorzystano.
+Klasyfikator przesiewowy uczono na sześciu zbiorach głównych: REFUGE~\cite{orlando2020refuge}, ORIGA~\cite{zhang2010origa}, Chákṣu~\cite{kumar2023chaksu}, PAPILA~\cite{kovalyk2022papila}, FIVES~\cite{jin2022fives} i~HRF~\cite{budai2013hrf}. Zbiory te powstały w~placówkach na całym świecie, a~zdjęcia wykonano różnymi funduskamerami, dzięki czemu dane wejściowe modelu są zróżnicowane. Etykiety \enquote{oko zdrowe} i~\enquote{jaskra} nadali autorzy zbiorów na podstawie diagnozy klinicznej. Ze zbioru REFUGE wykorzystano wyłącznie część uczącą i~testową, ponieważ w~części walidacyjnej stwierdzono niezgodność etykiet z~opisem zbioru. W~zbiorach FIVES i~HRF klasę negatywną stanowią także oczy z~innymi chorobami siatkówki, co uczy model odróżniać jaskrę od innych zmian. Zdjęcia oczu z~podejrzeniem jaskry ze zbioru PAPILA nie miały etykiety w~zadaniu głównym. Pomocniczo, z~wagą 0,5 w~funkcji straty, wykorzystano zbiory KIM~\cite{ahn2018} i~GLEAM~\cite{wang2026gleam} (jaskra tak/nie oraz stadium) oraz GRAPE~\cite{huang2023grape} (grubość warstwy włókien nerwowych z~OCT). Zbioru G1020 nie wykorzystano, ponieważ jego etykiety nie wynikają z~wyglądu tarczy. Współczynnik vCDR wyznaczony z~masek wzorcowych ekspertów rozróżniał w~nim oczy zdrowe i~oczy z~jaskrą z~polem pod krzywą ROC równym zaledwie 0,538, a~klasyfikator osiągał na nim wynik bliski losowemu (około 0,54) niezależnie od tego, czy zbiór był w~danych uczących. Zbioru REFUGE2~\cite{fang2022refuge2} nie wykorzystano.
 
 W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdrowych. W~zbiorach ORIGA i~Chákṣu klasy zrównano przez losowy wybór zdjęć oczu zdrowych, w~zbiorze REFUGE w~ten sam sposób ograniczono liczbę oczu zdrowych do 114, natomiast w~pozostałych zbiorach zachowano wszystkie zdjęcia, a~mniejszą liczebność klasy pozytywnej skompensowano wagą $w_{+} = 2$ w~binarnej entropii krzyżowej. Liczbę zdjęć w~poszczególnych zbiorach z~podziałem na klasy przedstawiono w~tabeli~\ref{tab:zbiory_przesiew}.
 
@@ -863,6 +863,31 @@ W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdro
   {\footnotesize Pominięto 68 zdjęć oczu z~podejrzeniem jaskry ze zbioru PAPILA (bez etykiety w~zadaniu głównym). Zbiory pomocnicze, użyte z~wagą 0,5: KIM (opisany niżej), GLEAM (600 zdjęć oczu zdrowych i~600 z~jaskrą) oraz GRAPE (263 zdjęcia z~pomiarem grubości RNFL).}
   \caption{Liczba zdjęć zbiorów głównych klasyfikatora przesiewowego z~podziałem na klasy oraz na zbiory uczący, walidacyjny i~testowy}
   \label{tab:zbiory_przesiew}
+\end{table}
+
+Warunki udostępnienia zbiorów wykorzystanych do segmentacji tarczy i~kielicha oraz do klasyfikacji zestawiono w~tabeli~\ref{tab:licencje}, a~zbiorów użytych do segmentacji naczyń w~tabeli~\ref{tab:zbiory_naczynia}. Adresy, pod którymi zbiory są udostępniane, podano w~bibliografii.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}lp{0.68\textwidth}@{}}
+    \toprule
+    Zbiór & Licencja lub warunki udostępnienia \\
+    \midrule
+    REFUGE~\cite{orlando2020refuge} & CC BY 4.0 (IEEE DataPort) \\
+    ORIGA~\cite{zhang2010origa} & brak licencji; oryginalna strona zbioru nie jest już dostępna~\cite{kovalyk2022papila} \\
+    Chákṣu~\cite{kumar2023chaksu} & CC BY 4.0 (figshare) \\
+    PAPILA~\cite{kovalyk2022papila} & GNU GPL 3.0+ (figshare) \\
+    G1020~\cite{bajwa2020g1020} & brak licencji \\
+    GAMMA~\cite{wu2023} & brak licencji na stronie wyzwania \\
+    KIM~\cite{ahn2018} & CC0 1.0 (Harvard Dataverse) \\
+    GLEAM~\cite{wang2026gleam} & CC BY-NC-ND 4.0 (Kaggle) \\
+    GRAPE~\cite{huang2023grape} & CC0 1.0 (figshare) \\
+    FIVES~\cite{jin2022fives}, HRF~\cite{budai2013hrf} & CC BY 4.0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Licencje i~warunki udostępnienia zbiorów wykorzystanych do segmentacji tarczy i~kielicha oraz do klasyfikacji}
+  \label{tab:licencje}
 \end{table}
 
 \subsubsection*{Dane klasyfikatora stadium}
@@ -3164,6 +3189,7 @@ Orlando J.\,I., Fu H., Barbosa Breda J. i~in.:
 \emph{REFUGE Challenge: A Unified Framework for Evaluating Automated Methods for Glaucoma Assessment from Fundus Photographs},
 Medical Image Analysis, 2020, vol.~59, art.~101570.
 DOI: \url{https://doi.org/10.1016/j.media.2019.101570}.
+Zbiór danych: \url{https://ieee-dataport.org/documents/refuge-retinal-fundus-glaucoma-challenge}, licencja CC BY 4.0 [dostęp: 01.12.2026].
 
 \bibitem{devente2023airogs}
 de Vente C., Vermeer K.\,A., Jaccard N. i~in.:
@@ -3176,6 +3202,7 @@ Wu J., Fang H., Li F. i~in.:
 \emph{GAMMA Challenge: Glaucoma Grading from Multi-Modality Images},
 Medical Image Analysis, 2023, vol.~90, art.~102938.
 DOI: \url{https://doi.org/10.1016/j.media.2023.102938}.
+Zbiór danych: \url{https://gamma.grand-challenge.org/}, brak licencji [dostęp: 01.12.2026].
 
 \bibitem{weinreb2014}
 Weinreb R.\,N., Aung T., Medeiros F.\,A.:
@@ -3599,6 +3626,7 @@ Bajwa M.\,N., Singh G.\,A.\,P., Neumeier W. i~in.:
 \emph{G1020: A Benchmark Retinal Fundus Image Dataset for Computer-Aided Glaucoma Detection},
 Proceedings of the International Joint Conference on Neural Networks (IJCNN), 2020, s.~1-7.
 DOI: \url{https://doi.org/10.1109/IJCNN48605.2020.9207664}.
+Zbiór danych: \url{https://www.dfki.uni-kl.de/g1020}, brak licencji [dostęp: 01.12.2026].
 
 \bibitem{jin2022fives}
 Jin K., Huang X., Zhou J. i~in.:
@@ -3661,30 +3689,42 @@ Zhang Z., Yin F.\,S., Liu J. i~in.:
 \emph{ORIGA-light: An Online Retinal Fundus Image Database for Glaucoma Analysis and Research},
 Proceedings of the Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2010, s.~3065-3068.
 DOI: \url{https://doi.org/10.1109/IEMBS.2010.5626137}.
+Zbiór danych: brak licencji; oryginalna strona zbioru nie jest już dostępna.
 
 \bibitem{kumar2023chaksu}
 Kumar J.\,R.\,H., Seelamantula C.\,S., Mohan N.\,J. i~in.:
 \emph{Ch\'ak\d{s}u: A Glaucoma Specific Fundus Image Database},
 Scientific Data, 2023, vol.~10, art.~70.
 DOI: \url{https://doi.org/10.1038/s41597-023-01943-4}.
+Zbiór danych: \url{https://doi.org/10.6084/m9.figshare.20123135}, licencja CC BY 4.0 [dostęp: 01.12.2026].
 
 \bibitem{kovalyk2022papila}
 Kovalyk O., Morales-Sánchez J., Verdú-Monedero R. i~in.:
 \emph{PAPILA: Dataset with Fundus Images and Clinical Data of Both Eyes of the Same Patient for Glaucoma Assessment},
 Scientific Data, 2022, vol.~9, art.~291.
 DOI: \url{https://doi.org/10.1038/s41597-022-01388-1}.
+Zbiór danych: \url{https://doi.org/10.6084/m9.figshare.14798004}, licencja GNU GPL 3.0+ [dostęp: 01.12.2026].
 
 \bibitem{ahn2018}
 Ahn J.\,M., Kim S., Ahn K.\,S. i~in.:
 \emph{A Deep Learning Model for the Detection of Both Advanced and Early Glaucoma Using Fundus Photography},
 PLoS ONE, 2018, vol.~13, nr~11, art.~e0207982.
 DOI: \url{https://doi.org/10.1371/journal.pone.0207982}.
+Zbiór danych: \url{https://doi.org/10.7910/DVN/1YRRAC}, licencja CC0 1.0 [dostęp: 01.12.2026].
+
+\bibitem{wang2026gleam}
+Wang J., Liu C., Zhang Y. i~in.:
+\emph{GLEAM: A Multimodal Imaging Dataset and HAMM for Glaucoma Classification},
+arXiv:2603.12800, 2026.
+Dostępny w Internecie: \url{https://arxiv.org/abs/2603.12800}.
+Zbiór danych: \url{https://www.kaggle.com/datasets/zhangyiyinge/gleam-dataset}, licencja CC BY-NC-ND 4.0 [dostęp: 01.12.2026].
 
 \bibitem{huang2023grape}
 Huang X., Kong X., Shen Z. i~in.:
 \emph{GRAPE: A Multi-Modal Dataset of Longitudinal Follow-Up Visual Field and Fundus Images for Glaucoma Management},
 Scientific Data, 2023, vol.~10, art.~520.
 DOI: \url{https://doi.org/10.1038/s41597-023-02424-4}.
+Zbiór danych: \url{https://doi.org/10.6084/m9.figshare.c.6406319}, licencja CC0 1.0 [dostęp: 01.12.2026].
 
 \bibitem{fang2022refuge2}
 Fang H., Li F., Wu J. i~in.:
@@ -3991,6 +4031,7 @@ DOI: \url{https://doi.org/10.1038/s41598-021-01681-w}.
 Bouthillier X., Delaunay P., Bronzi M. i~in.:
 \emph{Accounting for Variance in Machine Learning Benchmarks},
 Proceedings of Machine Learning and Systems (MLSys), 2021, vol.~3, s.~747-769.
+
 \end{thebibliography}
 
 
