@@ -196,7 +196,7 @@ Przedmiotem niniejszej pracy inżynierskiej jest opracowanie, wytrenowanie oraz 
 
 Opracowane rozwiązanie ma postać wieloetapowego potoku przetwarzania, w~którym współpracuje pięć modeli: detektor obszaru tarczy nerwu wzrokowego, model segmentacji naczyń krwionośnych, model segmentacji tarczy i~kielicha nerwu wzrokowego, klasyfikator przesiewowy rozróżniający oczy zdrowe i~dotknięte jaskrą oraz klasyfikator określający stadium choroby (wczesne lub zaawansowane). Wyniki segmentacji pozwalają wyznaczyć pionowy współczynnik stosunku kielicha do tarczy (vCDR), wskazują położenie wycinka tarczy analizowanego przez klasyfikator przesiewowy i~są przekazywane do klasyfikatora stadium jako dodatkowe kanały wejściowe obok barwnego obrazu siatkówki. W~ramach badań zweryfikowano zdolność algorytmów do ekstrakcji cech strukturalnych z~dwuwymiarowych fotografii siatkówki i~przypisywania ich do odpowiednich stadiów choroby~-- zadania, które w~praktyce klinicznej wymaga badań dodatkowych, przede wszystkim badania pola widzenia (perymetrii) oraz optycznej tomografii koherencyjnej (OCT).
 
-Detektor tarczy osiągnął na zbiorze testowym mAP@50 równe 98,1\%, segmentacja tarczy i~kielicha współczynniki Dice 0,961 i~0,872 przy średnim błędzie vCDR równym 0,044, a~segmentacja naczyń współczynnik Dice 0,902. Klasyfikator przesiewowy uzyskał na zbiorze walidacyjnym pole pod krzywą ROC równe 0,935. Na zbiorze GAMMA, niewykorzystanym do uczenia klasyfikatorów, cały potok poprawnie przypisał 84\% zdjęć do jednej z~trzech klas (oko zdrowe, jaskra wczesna, jaskra zaawansowana) przy kwadratowo ważonym współczynniku kappa równym 0,864.
+Detektor tarczy osiągnął na zbiorze testowym mAP@50 równe 98,4\%, segmentacja tarczy i~kielicha współczynniki Dice 0,961 i~0,872 przy średnim błędzie vCDR równym 0,044, a~segmentacja naczyń współczynnik Dice 0,902. Klasyfikator przesiewowy uzyskał na zbiorze walidacyjnym pole pod krzywą ROC równe 0,935. Na zbiorze GAMMA, niewykorzystanym do uczenia klasyfikatorów, cały potok poprawnie przypisał 84\% zdjęć do jednej z~trzech klas (oko zdrowe, jaskra wczesna, jaskra zaawansowana) przy kwadratowo ważonym współczynniku kappa równym 0,864.
 
 Działanie modeli udostępniono w~postaci aplikacji webowej. Użytkownik przesyła w~niej zdjęcie dna oka za pośrednictwem przeglądarki internetowej, a~analiza wykonywana jest na serwerze wyposażonym w~procesor graficzny. Po kilku sekundach aplikacja prezentuje przejrzysty raport zawierający predykcję stadium choroby wraz z~prawdopodobieństwami, wartość vCDR, wizualizacje segmentacji oraz mapy aktywacji Grad-CAM wskazujące obszary zdjęcia, które wpłynęły na wynik. Wyniki wskazują, że połączenie powszechnie dostępnego obrazowania z~narzędziami sztucznej inteligencji może wspierać badania przesiewowe, jednak przed zastosowaniem klinicznym wymaga walidacji prospektywnej.
 
@@ -215,7 +215,7 @@ The subject of this engineering thesis is the development, training, and impleme
 
 The developed solution is a multi-stage processing pipeline in which five models cooperate: a detector of the optic disc region, a retinal vessel segmentation model, an optic disc and optic cup segmentation model, a screening classifier that distinguishes healthy eyes from eyes affected by glaucoma, and a classifier that determines the disease stage (early or advanced). The segmentation results are used to calculate the vertical cup-to-disc ratio (vCDR), determine the location of the optic disc crop analysed by the screening classifier, and are passed to the stage classifier as additional input channels alongside the colour fundus image. The research verified the ability of the algorithms to extract structural features from two-dimensional retinal photographs and assign them to the appropriate disease stages, a task that in clinical practice requires additional examinations, primarily visual field testing (perimetry) and optical coherence tomography (OCT).
 
-On the test sets, the optic disc detector achieved an mAP@50 of 98.1\%, the optic disc and cup segmentation achieved Dice coefficients of 0.961 and 0.872 with a mean vCDR error of 0.044, and the vessel segmentation achieved a Dice coefficient of 0.902. The screening classifier reached an area under the ROC curve of 0.935 on the validation set. On the GAMMA dataset, which was not used to train the classifiers, the complete pipeline assigned 84\% of the images to the correct one of three classes (healthy, early glaucoma, advanced glaucoma), with a quadratic weighted kappa of 0.864.
+On the test sets, the optic disc detector achieved an mAP@50 of 98.4\%, the optic disc and cup segmentation achieved Dice coefficients of 0.961 and 0.872 with a mean vCDR error of 0.044, and the vessel segmentation achieved a Dice coefficient of 0.902. The screening classifier reached an area under the ROC curve of 0.935 on the validation set. On the GAMMA dataset, which was not used to train the classifiers, the complete pipeline assigned 84\% of the images to the correct one of three classes (healthy, early glaucoma, advanced glaucoma), with a quadratic weighted kappa of 0.864.
 
 The models were made available as a web application. The user uploads a fundus image through a web browser, and the analysis is performed on a server equipped with a graphics processing unit. Within a few seconds, the application presents a clear report containing the predicted disease stage with its probabilities, the vCDR value, visualizations of the segmentations, and Grad-CAM activation maps indicating the image regions that influenced the result. The results indicate that combining widely accessible imaging with artificial intelligence tools can support screening, although prospective validation is required before clinical use.
 
@@ -541,37 +541,24 @@ Modele segmentacji naczyń oraz tarczy i~kielicha zbudowane na tych architektura
 
 \subsection{Detekcja obiektów - Amila Amarasekara}\label{subsection:detekcja_teoria}
 
-Detekcja obiektów (ang. \emph{object detection}) jest zadaniem wizji komputerowej, które łączy lokalizację i~klasyfikację. Dla obrazu wejściowego model ma wskazać wszystkie wystąpienia obiektów z~określonego zbioru klas, a~dla każdego z~nich zwrócić ramkę ograniczającą (ang. \emph{bounding box}), etykietę klasy oraz współczynnik pewności (ang. \emph{confidence score}). Ramka ograniczająca jest najczęściej prostokątem o~bokach równoległych do krawędzi obrazu, opisanym współrzędnymi dwóch przeciwległych narożników $(x_1, y_1, x_2, y_2)$ albo współrzędnymi środka wraz z~szerokością i~wysokością $(x_c, y_c, w, h)$. W~odróżnieniu od segmentacji semantycznej detektor nie przypisuje klasy poszczególnym pikselom, lecz jedynie wskazuje prostokątny obszar, w~którym znajduje się obiekt. Dzięki temu zadanie jest prostsze obliczeniowo, a~jego wynik dobrze nadaje się do kadrowania obrazu przed dalszą, dokładniejszą analizą.
+Detekcja obiektów (ang. \emph{object detection}) łączy lokalizację i~klasyfikację: dla każdego wystąpienia obiektu model zwraca ramkę ograniczającą (ang. \emph{bounding box}), etykietę klasy i~współczynnik pewności (ang. \emph{confidence score}). W~odróżnieniu od segmentacji detektor nie wyznacza konturu obiektu, a~jedynie prostokątny obszar, w~którym obiekt się znajduje. Taki wynik dobrze nadaje się do kadrowania obrazu przed dokładniejszą analizą i~w~tej roli detektor wykorzystano w~niniejszej pracy.
 
-Metody detekcji opartej na głębokich sieciach neuronowych dzieli się zwykle na dwie grupy. Detektory dwuetapowe, takie jak R-CNN~\cite{girshick2014rcnn} i~Faster R-CNN~\cite{ren2015fasterrcnn}, w~pierwszym kroku generują zbiór regionów kandydujących, a~w~drugim klasyfikują je i~korygują położenie ramek. Detektory jednoetapowe wykonują oba kroki jednocześnie, w~pojedynczym przebiegu sieci przez obraz. Najbardziej rozpowszechnioną rodziną detektorów jednoetapowych jest YOLO (ang. \emph{You Only Look Once}), zaproponowana przez Josepha Redmona i~współpracowników~\cite{redmon2016yolo}. Jej podstawowym założeniem jest potraktowanie detekcji jako jednego problemu regresji: sieć splotowa przetwarza cały obraz naraz i~bezpośrednio przewiduje położenie ramek oraz prawdopodobieństwa klas dla gęstej siatki pozycji na mapach cech. Takie podejście zapewnia krótki czas wnioskowania i~pozwala modelowi korzystać z~kontekstu całego obrazu.
+\subsubsection*{Rola detektora w~potoku}
 
-\subsubsection*{Architektura YOLO11}
+Tarcza nerwu wzrokowego jest segmentowana w~dalszej części potoku, mimo to potrzebny jest osobny etap jej lokalizacji. Tarcza zajmuje zwykle mniej niż 2\% pikseli zdjęcia dna oka (podrozdział~\ref{section:detekcja}), a~model segmentacji tarczy i~kielicha pracuje w~rozdzielczości $512 \times 512$ pikseli. Po przeskalowaniu całego zdjęcia do tego rozmiaru tarcza obejmowałaby zaledwie kilkadziesiąt pikseli, co nie pozwala dokładnie wyznaczyć granicy kielicha, od której zależy współczynnik vCDR (podrozdział~\ref{section:preprocessing}). Detektor wskazuje więc zgrubnie obszar tarczy, a~segmentacja i~klasyfikatory analizują ten obszar w~pełnej rozdzielczości. Jest to typowy schemat dwuetapowy: najpierw tania lokalizacja, potem dokładna analiza wycinka. Ramka detektora wyznacza ponadto wycinek analizowany przez klasyfikator stadium, uczony właśnie na takich wycinkach.
 
-W~niniejszej pracy wykorzystano model YOLO11, udostępniony w~2024~roku przez firmę Ultralytics w~ramach biblioteki o~tej samej nazwie~\cite{ultralytics2024yolo11, khanam2024yolo11}. Model jest dostępny w~pięciu wariantach rozmiaru, oznaczanych literami n, s, m, l oraz x, które różnią się szerokością (liczbą kanałów) i~głębokością (liczbą powtórzeń bloków) sieci przy zachowaniu tej samej struktury. Architektura YOLO11 składa się z~trzech głównych części: szkieletu (ang. \emph{backbone}), szyi (ang. \emph{neck}) i~głowicy detekcyjnej (ang. \emph{head}).
+Rozważano prostsze sposoby lokalizacji tarczy. Metody heurystyczne, wyszukujące najjaśniejszy owalny obszar zdjęcia, są wrażliwe na nierównomierne oświetlenie, refleksy świetlne i~jasne zmiany chorobowe, a~ich parametry trzeba dostrajać do konkretnej funduskamery, co stoi w~sprzeczności z~założeniem uniwersalności potoku (podrozdział~\ref{section:zalozenia}). Sieć splotowa regresująca bezpośrednio współrzędne ramki zwraca natomiast ramkę dla każdego zdjęcia, także takiego, na którym tarczy nie widać. Detektor podaje współczynnik pewności, dzięki czemu potok może rozpoznać brak tarczy i~oznaczyć wynik ostrzeżeniem jakości.
 
-Szkielet odpowiada za ekstrakcję cech z~obrazu wejściowego. Tworzą go warstwy splotowe o~kroku 2, które stopniowo zmniejszają rozdzielczość przestrzenną map cech, przeplatane blokami C3k2. Blok C3k2 jest odmianą bloku CSP (ang. \emph{Cross Stage Partial})~\cite{wang2020cspnet}: mapa cech dzielona jest na dwie części, z~których tylko jedna przechodzi przez sekwencję modułów splotowych, a~następnie obie części są łączone. Ogranicza to liczbę obliczeń i~parametrów przy zachowaniu bogatej reprezentacji cech. Na końcu szkieletu znajduje się moduł SPPF (ang. \emph{Spatial Pyramid Pooling - Fast}), który za pomocą kilku kolejnych operacji łączenia maksymalnego (ang. \emph{max pooling}) agreguje informację z~obszarów o~różnej wielkości~\cite{he2015spp}, oraz moduł C2PSA (ang. \emph{Cross Stage Partial with Position-Sensitive Attention}), wprowadzający do sieci mechanizm uwagi przestrzennej. Pozwala on modelowi skupić się na najistotniejszych fragmentach map cech~\cite{khanam2024yolo11}.
+\subsubsection*{Model YOLO11}
 
-Szyja łączy mapy cech pochodzące z~różnych poziomów szkieletu. Wykorzystuje w~tym celu połączenie piramidy cech FPN (ang. \emph{Feature Pyramid Network})~\cite{lin2017fpn}, w~której informacja semantyczna z~głębokich warstw przekazywana jest w~dół do map o~większej rozdzielczości, ze ścieżką agregacji PAN (ang. \emph{Path Aggregation Network})~\cite{liu2018panet}, przekazującą precyzyjną informację o~położeniu w~przeciwnym kierunku. W~efekcie powstają trzy mapy cech o~krokach 8, 16 i~32 pikseli względem obrazu wejściowego, przeznaczone odpowiednio do wykrywania obiektów małych, średnich i~dużych. Dla obrazu o~rozdzielczości $512 \times 512$ pikseli mapy te mają wymiary $64 \times 64$, $32 \times 32$ oraz $16 \times 16$, co daje łącznie 5376 pozycji, w~których model formułuje predykcje.
+Wybrano jednoetapowy detektor z~rodziny YOLO (ang. \emph{You Only Look Once})~\cite{redmon2016yolo}, który w~jednym przebiegu sieci przez obraz przewiduje położenie ramek i~prawdopodobieństwa klas. Detektory dwuetapowe, takie jak Faster R-CNN~\cite{girshick2014rcnn, ren2015fasterrcnn}, najpierw generują regiony kandydujące, a~dopiero potem je klasyfikują, co przy jednym obiekcie na zdjęciu nie daje korzyści, a~wydłuża wnioskowanie. Wykorzystano model YOLO11 firmy Ultralytics~\cite{ultralytics2024yolo11, khanam2024yolo11}. O~jego wyborze nie zdecydowała architektura, lecz praktyczne zalety: dojrzała biblioteka obejmująca cały proces uczenia, walidacji i~wnioskowania, wagi wstępnie wytrenowane na zbiorze COCO, które pozwalają uczyć model na niewielkim zbiorze danych, oraz krótki czas działania. Detektor jest więc gotowym komponentem, którego przygotowanie sprowadziło się do przygotowania danych i~dostrajania, a~nie do projektowania sieci. Uzyskana skuteczność (mAP@50 równe 98,4\% oraz wykrycie tarczy na wszystkich zdjęciach testowych z~pięciu innych zbiorów, podrozdział~\ref{section:wyniki_detekcja}) potwierdza, że takie rozwiązanie jest wystarczające.
 
-Głowica detekcyjna jest rozdzielona (ang. \emph{decoupled head}), tzn. zawiera osobne gałęzie do regresji położenia ramki i~do klasyfikacji. Model nie korzysta z~predefiniowanych ramek kotwiczących (ang. \emph{anchor-free}). Dla każdej pozycji na mapie cech gałąź regresji przewiduje odległości od tego punktu do czterech krawędzi ramki, przy czym każda z~odległości jest modelowana jako rozkład prawdopodobieństwa na dyskretnym zbiorze wartości. Gałąź klasyfikacji zwraca natomiast niezależne prawdopodobieństwa przynależności do każdej z~klas. Podczas uczenia pozycje odpowiedzialne za wykrycie danego obiektu wybierane są przez mechanizm przypisania dopasowanego do zadania TAL (ang. \emph{Task-Aligned Assigner})~\cite{feng2021tood}, który uwzględnia jednocześnie jakość klasyfikacji i~stopień pokrycia przewidywanej ramki z~ramką referencyjną.
-
-\subsubsection*{Funkcja straty}
-
-Funkcja straty modelu YOLO11 jest ważoną sumą trzech składników:
+YOLO11 występuje w~pięciu wariantach rozmiaru (n, s, m, l, x) o~tej samej strukturze. Szkielet z~blokami typu CSP~\cite{wang2020cspnet} i~modułem SPPF~\cite{he2015spp} wydobywa cechy obrazu, szyja łączy je w~piramidę cech FPN~\cite{lin2017fpn} ze ścieżką agregacji PAN~\cite{liu2018panet}, a~głowica bez ramek kotwiczących (ang. \emph{anchor-free}) przewiduje ramki na trzech poziomach rozdzielczości. Pozycje odpowiedzialne za wykrycie obiektu wybierane są podczas uczenia mechanizmem TAL~\cite{feng2021tood}. Funkcja straty jest ważoną sumą trzech składników:
 \begin{equation}
   L = \lambda_{box} \, L_{box} + \lambda_{cls} \, L_{cls} + \lambda_{dfl} \, L_{dfl},
   \label{eq:yolo_loss}
 \end{equation}
-gdzie $L_{box}$ jest stratą lokalizacji opartą na mierze CIoU (ang. \emph{Complete Intersection over Union})~\cite{zheng2020diou}, $L_{cls}$~-- binarną entropią krzyżową dla predykcji klas, a~$L_{dfl}$~-- ogniskową stratą rozkładu DFL (ang. \emph{Distribution Focal Loss})~\cite{li2020gfl}. Miara CIoU rozszerza klasyczny współczynnik IoU (opisany w~podrozdziale~\ref{subsection:metryki_detekcji}) o~karę za odległość między środkami ramek oraz za różnicę ich proporcji:
-\begin{equation}
-  \mathrm{CIoU} = \mathrm{IoU} - \frac{\rho^2(\mathbf{b}, \mathbf{b}^{gt})}{c^2} - \alpha v,
-  \label{eq:ciou}
-\end{equation}
-gdzie $\rho(\mathbf{b}, \mathbf{b}^{gt})$ oznacza odległość euklidesową między środkami ramki przewidzianej i~referencyjnej, $c$~-- długość przekątnej najmniejszego prostokąta obejmującego obie ramki, $v$~-- miarę rozbieżności proporcji szerokości do wysokości obu ramek, a~$\alpha$~-- współczynnik wagowy zależny od $v$ i~IoU. Strata $L_{box} = 1 - \mathrm{CIoU}$ dostarcza użytecznego gradientu także wtedy, gdy ramki się nie pokrywają. Strata DFL uczy natomiast model koncentrować rozkład przewidywanej odległości do krawędzi wokół wartości rzeczywistej, co poprawia precyzję lokalizacji granic obiektu. Na wykresach uczenia generowanych przez bibliotekę Ultralytics składniki te oznaczane są odpowiednio jako \texttt{box\_loss}, \texttt{cls\_loss} oraz \texttt{dfl\_loss}.
-
-\subsubsection*{Przetwarzanie końcowe}
-
-Ponieważ model formułuje predykcje dla tysięcy pozycji jednocześnie, ten sam obiekt jest zwykle wskazywany przez wiele nakładających się ramek. Wynik końcowy otrzymuje się w~dwóch krokach. Najpierw odrzucane są ramki, których współczynnik pewności jest niższy od zadanego progu. Następnie stosowany jest algorytm tłumienia niemaksymalnego NMS (ang. \emph{Non-Maximum Suppression}): spośród ramek, których wzajemne IoU przekracza ustalony próg, zachowywana jest tylko ta o~najwyższym współczynniku pewności.
+gdzie $L_{box} = 1 - \mathrm{CIoU}$ jest stratą lokalizacji opartą na mierze CIoU, która rozszerza współczynnik IoU (podrozdział~\ref{subsection:metryki_detekcji}) o~karę za odległość środków i~różnicę proporcji ramek~\cite{zheng2020diou}, $L_{cls}$ binarną entropią krzyżową klasyfikacji, a~$L_{dfl}$ ogniskową stratą rozkładu DFL, poprawiającą dokładność położenia krawędzi ramki~\cite{li2020gfl}. Na koniec ramki o~pewności niższej od progu są odrzucane, a~z~nakładających się ramek algorytm tłumienia niemaksymalnego NMS (ang. \emph{Non-Maximum Suppression}) zachowuje tę o~najwyższej pewności. Wybór wariantu, przygotowanie danych i~przebieg uczenia opisano w~podrozdziale~\ref{section:detekcja}.
 
 \subsection{Wyjaśnialność modeli i metoda Grad-CAM - Mateusz Dobry, Antoni Naczke}\label{subsection:gradcam_teoria}
 
@@ -1108,7 +1095,7 @@ Model zainicjalizowano wagami wstępnie wytrenowanymi przez firmę Ultralytics n
 
 \subsection{Przygotowanie danych uczących - Amila Amarasekara}\label{subsection:yolo_dane}
 
-Do uczenia detektora wykorzystano zbiór G1020~\cite{bajwa2020g1020}, który jest publicznie dostępnym zbiorem kolorowych zdjęć dna oka przygotowanym na potrzeby komputerowego wspomagania wykrywania jaskry. W~wykorzystanej wersji zbioru każdemu pełnemu zdjęciu dna oka odpowiada jego wycinek obejmujący obszar tarczy nerwu wzrokowego. Do uczenia detektora potrzebne są jednak etykiety w~postaci ramek ograniczających zapisanych w~formacie YOLO. Dlatego położenie każdego wycinka na pełnym zdjęciu odtworzono automatycznie, za pomocą przygotowanego w~tym celu skryptu w~języku Python, korzystającego z~biblioteki OpenCV.
+Do uczenia detektora wykorzystano zbiór G1020~\cite{bajwa2020g1020}, publicznie dostępny zbiór 1020 kolorowych zdjęć dna oka przygotowany na potrzeby komputerowego wspomagania wykrywania jaskry. W~wykorzystanej wersji zbioru każdemu z~1020 pełnych zdjęć dna oka odpowiada wycinek obszaru tarczy nerwu wzrokowego (ROI) przygotowany przez autorów zbioru. Para \enquote{pełne zdjęcie i~wycinek ROI} zawiera więc dokładnie tę informację, której uczy się detektor: obraz wejściowy oraz oczekiwany obszar wynikowy. Brakuje jedynie zapisu położenia wycinka w~postaci ramki ograniczającej w~formacie YOLO. Położenie to odtworzono automatycznie dla wszystkich 1020 zdjęć, za pomocą przygotowanego w~tym celu skryptu w~języku Python korzystającego z~biblioteki OpenCV, bez ręcznego oznaczania.
 
 \subsubsection*{Automatyczne wyznaczanie ramek ograniczających}
 
@@ -1161,7 +1148,7 @@ Oetykietowane zdjęcia wraz z~ramkami zaimportowano na platformę Roboflow~\cite
   \item zmianę rozmiaru do $512 \times 512$ pikseli metodą rozciągnięcia (ang. \emph{Stretch}), bez zachowania proporcji i~bez dodawania marginesów. Ponieważ współrzędne ramek w~formacie YOLO są znormalizowane względem wymiarów obrazu, operacja ta nie wymaga ich ręcznej korekty.
 \end{itemize}
 
-Zbiór podzielono na trzy rozłączne części: uczącą, walidacyjną i~testową. Zbiór walidacyjny służył do monitorowania przebiegu uczenia i~wyboru najlepszych wag modelu, a~zbiór testowy~-- wyłącznie do końcowej oceny detektora. Liczebność poszczególnych części przedstawiono w~tabeli~\ref{tab:yolo_podzial}.
+Zbiór podzielono na trzy rozłączne części: uczącą, walidacyjną i~testową. Podziału dokonano losowo na platformie Roboflow, na poziomie zdjęć, a~nie pacjentów. Zbiór G1020 obejmuje zdjęcia 432 pacjentów~\cite{bajwa2020g1020}, dlatego zdjęcia tego samego oka lub pacjenta mogły trafić jednocześnie do części uczącej i~testowej, co może zawyżać wynik na zbiorze testowym. Z~tego powodu detektor sprawdzono dodatkowo na zdjęciach z~pięciu innych zbiorów, niewykorzystanych do jego uczenia (podrozdział~\ref{section:wyniki_detekcja}). Zbiór walidacyjny służył do monitorowania przebiegu uczenia i~wyboru najlepszych wag modelu, a~zbiór testowy~-- wyłącznie do końcowej oceny detektora. Liczebność poszczególnych części przedstawiono w~tabeli~\ref{tab:yolo_podzial}.
 
 \begin{table}[H]
   \centering
@@ -1171,18 +1158,18 @@ Zbiór podzielono na trzy rozłączne części: uczącą, walidacyjną i~testow�
     \toprule
     Zbiór & Obrazy źródłowe & Udział & Obrazy po augmentacji \\
     \midrule
-    Uczący       & 611  & 60\% & 6110 \\
+    Uczący       & 612  & 60\% & 6120 \\
     Walidacyjny  & 102  & 10\% & 102  \\
     Testowy      & 306  & 30\% & 306  \\
     \midrule
-    Razem        & 1019 & 100\% & 6518 \\
+    Razem        & 1020 & 100\% & 6528 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsubsection*{Augmentacja danych}
 
-Ze względu na niewielką liczbę zdjęć w~zbiorze uczącym zastosowano augmentację danych, wykonaną na platformie Roboflow przed rozpoczęciem uczenia. Augmentację zastosowano wyłącznie do zbioru uczącego, a~zbiory walidacyjny i~testowy pozostawiono w~niezmienionej postaci, aby ocena modelu odbywała się na obrazach odpowiadających rzeczywistym danym wejściowym. Dla każdego obrazu uczącego wygenerowano 10 wariantów, uzyskanych przez losowe złożenie przekształceń wymienionych w~tabeli~\ref{tab:yolo_augmentacja}. W~ten sposób z~611 obrazów źródłowych powstało 6110 obrazów uczących. Przy przekształceniach geometrycznych współrzędne ramek ograniczających są przeliczane przez platformę automatycznie.
+Ze względu na niewielką liczbę zdjęć w~zbiorze uczącym zastosowano augmentację danych, wykonaną na platformie Roboflow przed rozpoczęciem uczenia. Augmentację zastosowano wyłącznie do zbioru uczącego, a~zbiory walidacyjny i~testowy pozostawiono w~niezmienionej postaci, aby ocena modelu odbywała się na obrazach odpowiadających rzeczywistym danym wejściowym. Dla każdego obrazu uczącego wygenerowano 10 wariantów, uzyskanych przez losowe złożenie przekształceń wymienionych w~tabeli~\ref{tab:yolo_augmentacja}. W~ten sposób z~612 obrazów źródłowych powstało 6120 obrazów uczących. Przy przekształceniach geometrycznych współrzędne ramek ograniczających są przeliczane przez platformę automatycznie.
 
 \begin{table}[H]
   \centering
@@ -1262,14 +1249,14 @@ Pozostałe hiperparametry przyjęły wartości domyślne biblioteki Ultralytics~
 
 \subsubsection*{Optymalizator i~harmonogram współczynnika uczenia}
 
-Domyślne ustawienie \texttt{optimizer=auto} oznacza, że biblioteka sama wybiera optymalizator na podstawie przewidywanej liczby kroków optymalizacji, obliczanej przy nominalnym rozmiarze partii równym 64 obrazy. Jeżeli przekracza ona 10\,000, stosowany jest algorytm SGD ze współczynnikiem uczenia 0,01. W~przeciwnym razie wybierany jest algorytm AdamW~\cite{loshchilov2019adamw} ze współczynnikiem uczenia dopasowanym do liczby klas $n_c$ według wzoru $\eta_0 = 0{,}002 \cdot 5 / (4 + n_c)$ oraz współczynnikiem $\beta_1 = 0{,}9$~\cite{ultralytics2024trainer}. W~przypadku opisywanego zbioru (6110 obrazów uczących, 50 epok) liczba ta wynosi $\lceil 6110 / 64 \rceil \cdot 50 = 4800$. Zgodnie z~tą regułą wybierany jest więc optymalizator AdamW, a~dla jednej klasy ($n_c = 1$) współczynnik uczenia wynosi $\eta_0 = 0{,}002$. Wartości \texttt{lr0} i~\texttt{momentum} podane w~tabeli~\ref{tab:yolo_hiperparametry} są w~tym trybie zastępowane wartościami dobranymi automatycznie.
+Domyślne ustawienie \texttt{optimizer=auto} oznacza, że biblioteka sama wybiera optymalizator na podstawie przewidywanej liczby kroków optymalizacji, obliczanej przy nominalnym rozmiarze partii równym 64 obrazy. Jeżeli przekracza ona 10\,000, stosowany jest algorytm SGD ze współczynnikiem uczenia 0,01. W~przeciwnym razie wybierany jest algorytm AdamW~\cite{loshchilov2019adamw} ze współczynnikiem uczenia dopasowanym do liczby klas $n_c$ według wzoru $\eta_0 = 0{,}002 \cdot 5 / (4 + n_c)$ oraz współczynnikiem $\beta_1 = 0{,}9$~\cite{ultralytics2024trainer}. W~przypadku opisywanego zbioru (6120 obrazów uczących, 50 epok) liczba ta wynosi $\lceil 6120 / 64 \rceil \cdot 50 = 4800$. Zgodnie z~tą regułą wybierany jest więc optymalizator AdamW, a~dla jednej klasy ($n_c = 1$) współczynnik uczenia wynosi $\eta_0 = 0{,}002$. Wartości \texttt{lr0} i~\texttt{momentum} podane w~tabeli~\ref{tab:yolo_hiperparametry} są w~tym trybie zastępowane wartościami dobranymi automatycznie.
 
 Przez pierwsze 3~epoki trwa rozgrzewka (ang. \emph{warm-up}), w~czasie której współczynnik uczenia rośnie liniowo od zera do wartości docelowej, a~współczynnik pędu~-- od 0,8 do wartości docelowej. Zapobiega to dużym, niestabilnym zmianom wag na początku dostrajania wstępnie wytrenowanej sieci. Następnie współczynnik uczenia maleje liniowo zgodnie z~zależnością:
 \begin{equation}
   \eta(e) = \eta_0 \left[ \left(1 - \frac{e}{E}\right)(1 - \mathit{lrf}) + \mathit{lrf} \right],
   \label{eq:yolo_lr}
 \end{equation}
-gdzie $e$ oznacza numer epoki, $E = 50$~-- łączną liczbę epok, a~$\mathit{lrf} = 0{,}01$. W~ostatniej epoce współczynnik uczenia spada więc do 1\% wartości początkowej. Przy rozmiarze partii 16 jedna epoka obejmuje $\lceil 6110 / 16 \rceil = 382$ iteracje, a~całe uczenie~-- 19\,100 iteracji.
+gdzie $e$ oznacza numer epoki, $E = 50$~-- łączną liczbę epok, a~$\mathit{lrf} = 0{,}01$. W~ostatniej epoce współczynnik uczenia spada więc do 1\% wartości początkowej. Przy rozmiarze partii 16 jedna epoka obejmuje $\lceil 6120 / 16 \rceil = 383$ iteracje, a~całe uczenie~-- 19\,150 iteracji.
 
 \subsubsection*{Augmentacja w~trakcie uczenia}
 
@@ -1281,7 +1268,7 @@ Po każdej epoce model był oceniany na zbiorze walidacyjnym. Biblioteka zapisuj
 
 \subsection{Wykorzystanie detektora w~potoku diagnostycznym - Amila Amarasekara}\label{subsection:yolo_potok}
 
-W~potoku diagnostycznym detektor przetwarza pełne, nieprzycięte zdjęcie dna oka i~zwraca ramkę ograniczającą tarczę nerwu wzrokowego o~współrzędnych $(x_1, y_1, x_2, y_2)$ w~układzie oryginalnego obrazu. Przyjęto próg pewności $\mathit{conf} = 0{,}20$. Ponieważ analiza jaskry wymaga także informacji z~otoczenia tarczy, wykrytą ramkę rozszerza się z~każdej strony o~margines równy 25\% jej szerokości $b_w$ i~wysokości $b_h$, z~ograniczeniem do granic obrazu o~szerokości $W$ i~wysokości $H$:
+W~potoku diagnostycznym detektor przetwarza pełne, nieprzycięte zdjęcie dna oka i~zwraca ramkę ograniczającą tarczę nerwu wzrokowego o~współrzędnych $(x_1, y_1, x_2, y_2)$ w~układzie oryginalnego obrazu. Przyjęto próg pewności $\mathit{conf} = 0{,}18$. Ponieważ analiza jaskry wymaga także informacji z~otoczenia tarczy, wykrytą ramkę rozszerza się z~każdej strony o~margines równy 25\% jej szerokości $b_w$ i~wysokości $b_h$, z~ograniczeniem do granic obrazu o~szerokości $W$ i~wysokości $H$:
 \begin{equation}
   \begin{aligned}
     c_{x1} &= \max(0,\; x_1 - 0{,}25\, b_w), & \quad c_{y1} &= \max(0,\; y_1 - 0{,}25\, b_h), \\
@@ -1694,30 +1681,37 @@ Miary jakości detekcji szybko osiągają wysokie wartości. Precyzja i~czułoś
 
 \subsection{Wyniki na zbiorze testowym - Amila Amarasekara}
 
-Końcową ocenę detektora przeprowadzono na zbiorze testowym liczącym 306 obrazów, które nie były wykorzystywane ani do uczenia, ani do wyboru wag modelu. Wartości miar odczytano z~platformy Roboflow~\cite{roboflow2024} i~przedstawiono w~tabeli~\ref{tab:yolo_wyniki}.
+Końcową ocenę detektora przeprowadzono na zbiorze testowym liczącym 306 obrazów, które nie były wykorzystywane ani do uczenia, ani do wyboru wag modelu. Oceniono te same wagi \texttt{best.pt}, których używa potok diagnostyczny i~aplikacja. Ewaluację wykonano samodzielnie w~notatniku \texttt{codes/ewaluacja\_detektora\_yolo.ipynb} (biblioteka Ultralytics 8.4), który zapisuje wszystkie miary, wyniki dla poszczególnych obrazów oraz wizualizacje błędów. Zastosowano dwa protokoły, a~ich wyniki zestawiono w~tabeli~\ref{tab:yolo_wyniki}:
+\begin{itemize}
+  \item \textbf{protokół standardowy} (funkcja \texttt{val} biblioteki Ultralytics): miary mAP wymagają pełnej krzywej precyzji i~czułości, dlatego wyznacza się je przy bardzo niskim progu pewności (0,001), a~precyzję i~czułość podaje się w~punkcie krzywej o~najwyższej wartości F1,
+  \item \textbf{protokół potoku}: detektor wywoływany jest tak jak w~potoku, z~progiem pewności 0,18, a~z~wykrytych ramek wybierana jest jedna, o~najwyższej pewności (podrozdział~\ref{subsection:yolo_potok}). Obraz uznaje się za poprawnie przetworzony, gdy IoU wybranej ramki z~ramką referencyjną wynosi co najmniej 0,5. Precyzja jest odsetkiem poprawnych ramek wśród obrazów, na których detektor zwrócił ramkę, a~czułość odsetkiem poprawnych ramek wśród wszystkich obrazów.
+\end{itemize}
 
 \begin{table}[H]
   \centering
-  \caption{Jakość detekcji obszaru tarczy nerwu wzrokowego przez model YOLO11s na zbiorze testowym}
+  \caption{Jakość detekcji obszaru tarczy nerwu wzrokowego przez model YOLO11s na zbiorze testowym (306 obrazów)}
   \label{tab:yolo_wyniki}
-  \begin{tabular}{@{}lc@{}}
+  \begin{tabular}{@{}lcc@{}}
     \toprule
-    Miara & Wartość \\
+    Miara & Protokół standardowy & Protokół potoku (próg 0,18) \\
     \midrule
-    mAP@50     & 98,1\% \\
-    Precyzja   & 97,6\% \\
-    Czułość    & 97,1\% \\
-    F1         & 97,3\% \\
+    mAP@50              & 98,4\% & -- \\
+    mAP@50-95           & 71,7\% & -- \\
+    Precyzja            & 99,1\% & 98,7\% \\
+    Czułość             & 97,1\% & 98,0\% \\
+    F1                  & 98,1\% & 98,4\% \\
+    Mediana IoU         & --     & 0,877 \\
+    Odsetek obrazów z~IoU $\geq 0{,}75$ & -- & 89,5\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Wartość mAP@50 równa 98,1\% oznacza, że model niemal bezbłędnie wskazuje obszar tarczy nerwu wzrokowego, jeżeli za poprawną uznać ramkę pokrywającą się z~ramką referencyjną w~co najmniej połowie (IoU $\geq 0{,}5$). Precyzja na poziomie 97,6\% świadczy o~tym, że model rzadko zwraca ramki fałszywe, np. wskazujące jasne zmiany chorobowe lub refleksy świetlne zamiast tarczy. Czułość 97,1\% oznacza, że tarcza nie zostaje wykryta tylko w~nielicznych przypadkach. Zbliżone wartości obu miar, a~w~konsekwencji miara F1 równa 97,3\%, pokazują, że model nie jest przesunięty ani w~stronę nadmiernej liczby detekcji, ani w~stronę ich pomijania.
+Wartość mAP@50 równa 98,4\% oznacza, że model niemal bezbłędnie wskazuje obszar tarczy nerwu wzrokowego, jeżeli za poprawną uznać ramkę pokrywającą się z~ramką referencyjną w~co najmniej połowie (IoU $\geq 0{,}5$). W~protokole potoku detektor zwrócił ramkę dla 304 z~306 obrazów, a~dla 300 z~nich ramka była poprawna. Na 4 obrazach ramka miała IoU mniejsze niż 0,5, a~na 2 obrazach żadna ramka nie przekroczyła progu pewności.
 
-W~kontekście potoku diagnostycznego najważniejszą miarą jest mAP@50. Detektor nie musi bowiem wyznaczać granic tarczy z~dokładnością co do piksela: wykryta ramka jest dodatkowo rozszerzana o~margines 25\% (równanie~\ref{eq:yolo_margin}), a~precyzyjne wyznaczenie konturu tarczy i~kielicha jest zadaniem kolejnego modelu, wykonującego segmentację. Wyraźnie niższa wartość mAP@50-95 obserwowana na zbiorze walidacyjnym (ok. 0,73) może wynikać częściowo ze sposobu przygotowania etykiet. Ramki referencyjne są kwadratami wyznaczonymi automatycznie metodą dopasowania wzorca (podrozdział~\ref{subsection:yolo_dane}), a~ich granice nie odpowiadają ściśle anatomicznym granicom tarczy. Przy wysokich progach IoU, np. 0,9 lub 0,95, nawet niewielkie różnice w~położeniu granic ramki są traktowane jako błąd, choć z~punktu widzenia dalszych etapów potoku nie mają one praktycznego znaczenia.
+W~kontekście potoku diagnostycznego najważniejsze jest, czy wybrana ramka obejmuje tarczę, a~więc miary przy progu IoU równym 0,5. Detektor nie musi wyznaczać granic tarczy z~dokładnością co do piksela: wykryta ramka jest dodatkowo rozszerzana o~margines 25\% (równanie~\ref{eq:yolo_margin}), a~precyzyjne wyznaczenie konturu tarczy i~kielicha jest zadaniem kolejnego modelu, wykonującego segmentację. Wyraźnie niższa wartość mAP@50-95 (71,7\%) wynika w~dużej mierze ze sposobu przygotowania etykiet. Ramki referencyjne są kwadratami wyznaczonymi automatycznie metodą dopasowania wzorca (podrozdział~\ref{subsection:yolo_dane}), a~ich granice nie odpowiadają ściśle anatomicznym granicom tarczy. Przy wysokich progach IoU, np. 0,9 lub 0,95, nawet niewielkie różnice w~położeniu granic ramki są traktowane jako błąd. IoU co najmniej 0,9 osiągnęło 32\% obrazów, choć z~punktu widzenia dalszych etapów potoku takie różnice nie mają praktycznego znaczenia.
 
 
-Uzyskane wyniki mają jednak pewne ograniczenia. Detektor uczono i~testowano wyłącznie na zdjęciach ze zbioru G1020, dlatego wyniki z~tabeli~\ref{tab:yolo_wyniki} opisują jego skuteczność na danych pochodzących z~tego samego źródła co dane uczące. Nie świadczą one bezpośrednio o~skuteczności detekcji na zdjęciach wykonanych innymi funduskamerami. Detektor sprawdzono dlatego dodatkowo na 653 zdjęciach testowych modelu segmentacji tarczy spoza zbioru G1020 (REFUGE, ORIGA, PAPILA, Chákṣu i~GAMMA). Za ramkę odniesienia przyjęto prostokąt opisany na wzorcowej masce tarczy. Tarcza została wykryta na wszystkich zdjęciach, a~na 642 z~nich (98,3\%) IoU wyniosło co najmniej 0,5. Ramki detektora są systematycznie większe od ramki wyznaczonej z~maski, ponieważ etykiety uczące były kwadratami wyznaczonymi automatycznie, a~nie obrysem tarczy (podrozdział~\ref{subsection:yolo_dane}), dlatego mediana IoU dla wszystkich 771 zdjęć testowych segmentacji wynosi 0,76. Nie ma to znaczenia dla dalszych etapów, ponieważ wycinek i~tak jest poszerzany o~margines. Jedynym przypadkiem, w~którym błąd detekcji wyraźnie pogorszył segmentację, było zdjęcie ze zbioru GAMMA z~IoU równym 0,29, dla którego współczynnik Dice tarczy spadł do 0,62.
+Uzyskane wyniki mają jednak pewne ograniczenia. Detektor uczono i~testowano wyłącznie na zdjęciach ze zbioru G1020, dlatego wyniki z~tabeli~\ref{tab:yolo_wyniki} opisują jego skuteczność na danych pochodzących z~tego samego źródła co dane uczące. Podział zbioru wykonano ponadto na poziomie zdjęć, a~nie pacjentów (podrozdział~\ref{subsection:yolo_dane}), co może te wyniki zawyżać. Nie świadczą one bezpośrednio o~skuteczności detekcji na zdjęciach wykonanych innymi funduskamerami. Detektor sprawdzono dlatego dodatkowo na 653 zdjęciach testowych modelu segmentacji tarczy spoza zbioru G1020 (REFUGE, ORIGA, PAPILA, Chákṣu i~GAMMA). Za ramkę odniesienia przyjęto prostokąt opisany na wzorcowej masce tarczy. Tarcza została wykryta na wszystkich zdjęciach, a~na 642 z~nich (98,3\%) IoU wyniosło co najmniej 0,5. Ramki detektora są systematycznie większe od ramki wyznaczonej z~maski, ponieważ etykiety uczące były kwadratami wyznaczonymi automatycznie, a~nie obrysem tarczy (podrozdział~\ref{subsection:yolo_dane}), dlatego mediana IoU dla wszystkich 771 zdjęć testowych segmentacji wynosi 0,76. Nie ma to znaczenia dla dalszych etapów, ponieważ wycinek i~tak jest poszerzany o~margines. Jedynym przypadkiem, w~którym błąd detekcji wyraźnie pogorszył segmentację, było zdjęcie ze zbioru GAMMA z~IoU równym 0,29, dla którego współczynnik Dice tarczy spadł do 0,62.
 
 \section{Ocena segmentacji naczyń krwionośnych - Mateusz Dobry}\label{section:wyniki_naczynia}
 Model segmentacji naczyń oceniono na zbiorze testowym liczącym 157 zdjęć z~ośmiu zbiorów (podrozdział~\ref{section:naczynia}). Zbioru testowego nie wykorzystywano przy uczeniu ani przy wyborze epoki i~progu binaryzacji, które ustalono wcześniej na zbiorze walidacyjnym. Wyniki liczono w~obrębie pola widzenia, w~rozdzielczości oryginalnych zdjęć. Współczynnik Dice wyznaczano z~sumy pikseli wszystkich zdjęć danego zbioru, dlatego zdjęcia o~większej rozdzielczości mają w~nim większy udział. Oprócz współczynnika Dice podano czułość, czyli odsetek pikseli naczyń wykrytych przez model, oraz precyzję, czyli odsetek pikseli oznaczonych przez model jako naczynie, które rzeczywiście nim są. Wyniki przedstawiono w~tabeli~\ref{tab:wyniki_naczynia}.
@@ -2397,7 +2391,7 @@ Przy implementacji interfejsu uwzględniono zalecenia dotyczące dostępności t
 %% ------------------------------------------------------------
 \section{Interfejs użytkownika - Amila Amarasekara}\label{section:interfejs}
 
-W~niniejszym podrozdziale przedstawiono najważniejsze widoki interfejsu i~decyzje projektowe, które za nimi stoją. Interfejs przygotowano w~języku angielskim. Przedstawione zrzuty ekranu wykonano w~aplikacji połączonej z~serwerem produkcyjnym na platformie Modal. Do ich wykonania użyto trzech rzeczywistych zdjęć dna oka, dla których aplikacja zwróciła wyniki odpowiadające wszystkim trzem możliwym werdyktom: zdjęcia o~wymiarach $2048 \times 1369$~px z~jaskrą zaawansowaną, zdjęcia $512 \times 512$~px z~jaskrą wczesną oraz zdjęcia $1200 \times 1200$~px oka zdrowego.
+W~niniejszym podrozdziale przedstawiono najważniejsze widoki interfejsu i~decyzje projektowe, które za nimi stoją. Interfejs przygotowano w~języku angielskim. Przedstawione zrzuty ekranu wykonano w~aplikacji połączonej z~serwerem produkcyjnym na platformie Modal. Do ich wykonania użyto trzech zdjęć testowych pochodzących z~publicznego zbioru w~serwisie Kaggle~\cite{kaggle_poveda} (podrozdział~\ref{subsection:testy_zdjecia}), dla których potok, a~tym samym aplikacja, zwrócił wyniki odpowiadające wszystkim trzem możliwym werdyktom. Werdykty te ilustrują działanie interfejsu i~nie stanowią potwierdzenia rzeczywistego stanu oczu. Wykorzystano zdjęcie o~wymiarach $2048 \times 1369$~px, dla którego potok wskazał jaskrę zaawansowaną, zdjęcie $512 \times 512$~px z~wynikiem jaskry wczesnej oraz zdjęcie $1200 \times 1200$~px z~wynikiem oka zdrowego.
 
 \subsection*{Ekran startowy i~wybór zdjęcia}
 
@@ -2612,11 +2606,15 @@ Zdjęcia dna oka mogą stanowić dane dotyczące zdrowia w~rozumieniu RODO~\cite
 %% ------------------------------------------------------------
 \section{Testy i~weryfikacja - Amila Amarasekara}\label{section:testy_app}
 
-Weryfikację aplikacji przeprowadzono na czterech poziomach. Sprawdzono zgodność wyników serwera z~oryginalnym kodem potoku, kontrakt API w~testach automatycznych, zachowanie wdrożonego serwera wobec różnorodnych plików wraz z~jego wydajnością oraz działanie interfejsu w~przeglądarce. Żaden z~tych testów nie ocenia poprawności medycznej wyników, którą omówiono w~rozdziale~\ref{chapter:wyniki}. Ich celem jest potwierdzenie, że aplikacja wiernie i~niezawodnie udostępnia działanie potoku.
+Weryfikację aplikacji przeprowadzono na czterech poziomach. Sprawdzono zgodność wyników serwera z~oryginalnym kodem potoku, kontrakt API w~testach automatycznych, zachowanie wdrożonego serwera wobec różnorodnych plików wraz z~jego wydajnością oraz działanie interfejsu w~przeglądarce. Żaden z~tych testów nie ocenia poprawności medycznej wyników ani skuteczności modeli, którą omówiono w~rozdziale~\ref{chapter:wyniki}. Ich celem jest potwierdzenie, że aplikacja wiernie i~niezawodnie udostępnia działanie potoku, tzn. dla tego samego zdjęcia zwraca te same wyniki co oryginalny kod potoku.
 
 \subsection{Zdjęcia testowe - Amila Amarasekara}\label{subsection:testy_zdjecia}
 
-Wszystkie testy przeprowadzono na rzeczywistych zdjęciach dna oka. Przygotowano dziewięć zdjęć, po trzy opisane jako oko zdrowe, jaskra wczesna i~jaskra zaawansowana. Siedem z~nich ma wymiary $512 \times 512$~px i~zapisano je w~formacie JPEG lub PNG. Dwa pozostałe pozwalają sprawdzić obsługę większych plików: zdjęcie JPEG o~wymiarach $2048 \times 1369$~px oraz zdjęcie PNG o~wymiarach $1200 \times 1200$~px z~kanałem przezroczystości. Wyniki zwrócone dla tych zdjęć przez wdrożony serwer w~trybie standardowym zestawiono w~tabeli~\ref{tab:zdjecia_testowe}.
+Wszystkie testy przeprowadzono na rzeczywistych zdjęciach dna oka. Dziewięć zdjęć testowych pobrano z~publicznie dostępnego zbioru \emph{Fundus images dataset for Glaucoma} w~serwisie Kaggle~\cite{kaggle_poveda}. Jest to kompilacja zdjęć z~kilkunastu publicznych baz, oznaczonych jedynie jako oko zdrowe albo jaskra, bez informacji o~stadium choroby. Siedem zdjęć ma wymiary $512 \times 512$~px i~zapisano je w~formacie JPEG lub PNG. Dwa pozostałe pozwalają sprawdzić obsługę większych plików: zdjęcie JPEG o~wymiarach $2048 \times 1369$~px oraz zdjęcie PNG o~wymiarach $1200 \times 1200$~px z~kanałem przezroczystości.
+
+Etykiety zdjęć testowych nie są etykietami wzorcowymi. Każde zdjęcie przetworzono oryginalnym kodem potoku diagnostycznego, a~zwrócony wynik przyjęto jako etykietę oczekiwaną. Zdjęcia dobrano tak, aby zestaw obejmował po trzy przypadki każdego z~trzech możliwych wyników potoku: oko zdrowe, jaskrę wczesną i~jaskrę zaawansowaną. Etykieta zdjęcia oznacza więc wyłącznie to, jaki wynik zwraca dla niego potok, a~nie rzeczywisty stan oka.
+
+Należy wyraźnie rozróżnić dwa rodzaje oceny. Testy opisane w~niniejszym podrozdziale sprawdzają wyłącznie zgodność aplikacji z~potokiem diagnostycznym, tzn. czy dla tego samego zdjęcia aplikacja zwraca dokładnie te same wyniki co oryginalny kod, oraz czy poprawnie obsługuje każdą ścieżkę analizy i~każdy rodzaj wyniku.mNie oceniają one skuteczności modeli ani potoku, którą zmierzono na wydzielonych zbiorach testowych i~przedstawiono w~rozdziale~\ref{chapter:wyniki}. Z~tego powodu do testów nie trzeba było wybierać zdjęć z~konkretnych zbiorów uczących lub testowych modeli. Nie ma też znaczenia, że część baz, z~których pochodzi wykorzystana kompilacja, była używana do uczenia modeli (podrozdział~\ref{section:zbiory}). Istotne jest jedynie to, że dane zdjęcie daje taki sam wynik w~potoku i~w~aplikacji. Wyniki zwrócone dla zdjęć testowych przez wdrożony serwer w~trybie standardowym zestawiono w~tabeli~\ref{tab:zdjecia_testowe}.
 
 \begin{table}[H]
   \centering
@@ -2625,7 +2623,7 @@ Wszystkie testy przeprowadzono na rzeczywistych zdjęciach dna oka. Przygotowano
   \label{tab:zdjecia_testowe}
   \begin{tabular}{@{}cllrrrl@{}}
     \toprule
-    Nr & Opis & Plik & P(jaskra) & P(zaaw.) & vCDR & Wynik (pewność) \\
+    Nr & Etykieta potoku & Plik & P(jaskra) & P(zaaw.) & vCDR & Wynik (pewność) \\
     \midrule
     1 & zdrowe & PNG $1200 \times 1200$ & 29,0\% & -- & 0,583 & oko zdrowe \\
     2 & zdrowe & PNG $512 \times 512$ & 1,8\% & -- & 0,476 & oko zdrowe \\
@@ -2642,7 +2640,7 @@ Wszystkie testy przeprowadzono na rzeczywistych zdjęciach dna oka. Przygotowano
   \end{tabular}
 \end{table}
 
-W~tabeli P(jaskra) oznacza wynik klasyfikatora przesiewowego (próg 35,8\%), a~P(zaaw.) prawdopodobieństwo stadium zaawansowanego zwrócone przez komitet (próg 50\% w~trybie standardowym i~41\% w~trybie przesiewowym). Wszystkie zdjęcia otrzymały wynik zgodny z~opisem, a~w~zestawie wystąpiły obie ścieżki analizy i~wszystkie trzy poziomy pewności. Trzy zdjęcia mają cechy szczególnie przydatne w~testach. Prawdopodobieństwo stadium zaawansowanego dla zdjęcia nr~6 (45,8\%) leży pomiędzy progami obu trybów, więc o~jego wyniku decyduje wybrany tryb. Wynik klasyfikatora przesiewowego dla zdjęcia nr~1 (29,0\%) leży bliżej niż 10 punktów procentowych od progu, dlatego aplikacja oznacza go jako graniczny. Zdjęcie nr~7 jest największe w~zestawie, a~jego prawdopodobieństwo stadium zaawansowanego jest bliskie progowi, co daje niski poziom pewności. Tak mały zbiór nie pozwala oceniać skuteczności klasyfikacji, ale wystarcza do sprawdzenia, czy aplikacja poprawnie obsługuje każdą ścieżkę analizy i~każdy rodzaj wyniku.
+W~tabeli P(jaskra) oznacza wynik klasyfikatora przesiewowego (próg 35,8\%), a~P(zaaw.) prawdopodobieństwo stadium zaawansowanego zwrócone przez komitet (próg 50\% w~trybie standardowym i~41\% w~trybie przesiewowym), a~kolumna \enquote{Etykieta potoku} wynik oryginalnego kodu potoku dla danego zdjęcia. Wdrożony serwer zwrócił dla każdego zdjęcia ten sam wynik co oryginalny potok, a~w~zestawie wystąpiły obie ścieżki analizy i~wszystkie trzy poziomy pewności. Trzy zdjęcia mają cechy szczególnie przydatne w~testach. Prawdopodobieństwo stadium zaawansowanego dla zdjęcia nr~6 (45,8\%) leży pomiędzy progami obu trybów, więc o~jego wyniku decyduje wybrany tryb. Wynik klasyfikatora przesiewowego dla zdjęcia nr~1 (29,0\%) leży bliżej niż 10 punktów procentowych od progu, dlatego aplikacja oznacza go jako graniczny. Zdjęcie nr~7 jest największe w~zestawie, a~jego prawdopodobieństwo stadium zaawansowanego jest bliskie progowi, co daje niski poziom pewności. Zestaw ten nie służy do oceny skuteczności klasyfikacji, ponieważ jego etykiety pochodzą z~samego potoku. Wystarcza natomiast do sprawdzenia, czy aplikacja poprawnie obsługuje każdą ścieżkę analizy i~każdy rodzaj wyniku.
 
 \subsection{Zgodność z~oryginalnym potokiem - Amila Amarasekara}\label{subsection:testy_zgodnosc}
 
@@ -2670,7 +2668,7 @@ Porównanie przeprowadzono na wszystkich dziewięciu zdjęciach testowych, każd
 
 \subsection{Testy automatyczne API - Amila Amarasekara}\label{subsection:testy_api}
 
-Kontrakt API sprawdzają testy automatyczne napisane z~użyciem biblioteki pytest~\cite{pytest} i~klienta testowego FastAPI, który wysyła żądania bezpośrednio do aplikacji, bez uruchamiania serwera sieciowego. Testy korzystają z~prawdziwych modeli i~pięciu zdjęć testowych zapisanych w~katalogu \texttt{backend/tests/images}: po jednym zdjęciu każdej klasy (nr~2, 5 i~9), zdjęcia nr~6 o~wyniku pomiędzy progami obu trybów oraz największego zdjęcia nr~7. Pliki niepoprawne, takie jak obraz GIF, obraz zbyt mały czy plik o~mylącym rozszerzeniu, tworzone są w~kodzie testów z~tych samych zdjęć. Zestaw obejmuje 14 funkcji testowych, z~których jedna uruchamiana jest osobno dla trzech zdjęć, co daje 16 przypadków. Przedstawiono je w~tabeli~\ref{tab:testy_api}.
+Kontrakt API sprawdzają testy automatyczne napisane z~użyciem biblioteki pytest~\cite{pytest} i~klienta testowego FastAPI, który wysyła żądania bezpośrednio do aplikacji, bez uruchamiania serwera sieciowego. Testy korzystają z~prawdziwych modeli i~pięciu zdjęć testowych zapisanych w~katalogu \texttt{backend/tests/images}: po jednym zdjęciu dla każdego z~trzech wyników potoku (nr~2, 5 i~9), zdjęcia nr~6 o~wyniku pomiędzy progami obu trybów oraz największego zdjęcia nr~7. Pliki niepoprawne, takie jak obraz GIF, obraz zbyt mały czy plik o~mylącym rozszerzeniu, tworzone są w~kodzie testów z~tych samych zdjęć. Zestaw obejmuje 14 funkcji testowych, z~których jedna uruchamiana jest osobno dla trzech zdjęć, co daje 16 przypadków. Przedstawiono je w~tabeli~\ref{tab:testy_api}.
 
 \begin{table}[H]
   \centering
@@ -2696,7 +2694,7 @@ Kontrakt API sprawdzają testy automatyczne napisane z~użyciem biblioteki pytes
   \end{tabularx}
 \end{table}
 
-Testy zwracające wynik analizy sprawdzają nie tylko obecność pól, ale także zależności między nimi, opisane w~funkcji pomocniczej \texttt{check\_contract}. Weryfikowane jest m.in., czy prawdopodobieństwo jaskry jest średnią wyników obu modeli klasyfikatora przesiewowego, czy flaga przypadku granicznego odpowiada odległości od progu, czy etap stadium i~poziom pewności występują wtedy i~tylko wtedy, gdy wykryto jaskrę, czy każdy członek komitetu ma pięć wyników sieci, a~jego prawdopodobieństwo jest ich średnią, czy etykieta jest zgodna z~progiem i~trybem, czy klucze map aktywacji odpowiadają ścieżce analizy, czy vCDR mieści się w~przedziale $[0, 1]$, czy udziały obszarów sumują się do jedności oraz czy każdy obraz wynikowy po zdekodowaniu zaczyna się od sygnatury formatu JPEG lub PNG zgodnej z~deklarowanym typem MIME. Dzięki użyciu rzeczywistych zdjęć testy sprawdzają ponadto etykietę oczekiwaną dla każdego zdjęcia, a~ścieżka oka zdrowego i~działanie trybu przesiewowego testowane są na zdjęciach, które naturalnie do nich prowadzą, bez sztucznej zmiany progów. Wszystkie 16 przypadków zakończyło się powodzeniem, co potwierdza również, że obliczenia na procesorze CPU prowadzą do tych samych etykiet co serwer produkcyjny z~procesorem graficznym, także dla zdjęcia nr~6 położonego blisko progów. Wykonanie całego zestawu na procesorze CPU trwało około 5~minut: wczytanie modeli zajęło 19~s, a~każda z~siedmiu pełnych analiz od 31 do 43~s.
+Testy zwracające wynik analizy sprawdzają nie tylko obecność pól, ale także zależności między nimi, opisane w~funkcji pomocniczej \texttt{check\_contract}. Weryfikowane jest m.in., czy prawdopodobieństwo jaskry jest średnią wyników obu modeli klasyfikatora przesiewowego, czy flaga przypadku granicznego odpowiada odległości od progu, czy etap stadium i~poziom pewności występują wtedy i~tylko wtedy, gdy wykryto jaskrę, czy każdy członek komitetu ma pięć wyników sieci, a~jego prawdopodobieństwo jest ich średnią, czy etykieta jest zgodna z~progiem i~trybem, czy klucze map aktywacji odpowiadają ścieżce analizy, czy vCDR mieści się w~przedziale $[0, 1]$, czy udziały obszarów sumują się do jedności oraz czy każdy obraz wynikowy po zdekodowaniu zaczyna się od sygnatury formatu JPEG lub PNG zgodnej z~deklarowanym typem MIME. Dzięki użyciu rzeczywistych zdjęć testy sprawdzają ponadto etykietę oczekiwaną dla każdego zdjęcia, czyli wynik zwrócony dla niego przez oryginalny potok (podrozdział~\ref{subsection:testy_zdjecia}). Nie jest to więc sprawdzenie trafności diagnozy, lecz test regresyjny, który wykrywa każdą zmianę zachowania aplikacji względem potoku. Ścieżka oka zdrowego i~działanie trybu przesiewowego testowane są na zdjęciach, które naturalnie do nich prowadzą, bez sztucznej zmiany progów. Wszystkie 16 przypadków zakończyło się powodzeniem, co potwierdza również, że obliczenia na procesorze CPU prowadzą do tych samych etykiet co serwer produkcyjny z~procesorem graficznym, także dla zdjęcia nr~6 położonego blisko progów. Wykonanie całego zestawu na procesorze CPU trwało około 5~minut: wczytanie modeli zajęło 19~s, a~każda z~siedmiu pełnych analiz od 31 do 43~s.
 
 \subsection{Testy wdrożonego serwera - Amila Amarasekara}\label{subsection:testy_wdrozenie}
 
@@ -2846,7 +2844,7 @@ Przegląd architektur przedstawiono w~rozdziale~\ref{chapter:teoria}. W~stosunku
 
 Zebrano i~ujednolicono publiczne zbiory danych (rozdział~\ref{chapter:dane}): 3668 par zdjęcie--maska do segmentacji tarczy i~kielicha, 1042 zdjęcia z~ośmiu zbiorów do segmentacji naczyń oraz sześć zbiorów głównych i~trzy pomocnicze do uczenia klasyfikatora przesiewowego. Etykiety stadium z~różnych źródeł sprowadzono do wspólnego schematu z~progiem MD równym $-6$~dB.
 
-Wszystkie moduły potoku zaimplementowano i~oceniono na zbiorach testowych rozłącznych z~danymi uczącymi. Detektor tarczy osiągnął mAP@50 równe 98,1\% (podrozdział~\ref{section:wyniki_detekcja}), segmentacja naczyń współczynnik Dice 0,902 (podrozdział~\ref{section:wyniki_naczynia}), a~segmentacja tarczy i~kielicha współczynniki Dice 0,961 i~0,872 przy średnim błędzie vCDR równym 0,044 (podrozdział~\ref{section:wyniki_tarcza}). Wyznaczany vCDR wskazywał oczy z~dużym kielichem z~polem pod krzywą ROC równym 0,932. Cały potok poprawnie sklasyfikował 84\% zdjęć zbioru GAMMA w~trzech klasach, przy kappie kwadratowej 0,864 (podrozdział~\ref{section:wyniki_potok}). W~odniesieniu do kryteriów z~tabeli~\ref{tab:kryteria} spełniono kryteria C1 (98,1\% wobec wymaganych 95\%), C2 (0,902 wobec 0,80), C3 (0,961, 0,872 i~0,044 wobec 0,95, 0,85 i~0,05) oraz C5 (kappa 0,864 i~trafność 84\% wobec 0,80 i~80\%), przy czym wynik C5 obarczony jest zastrzeżeniem opisanym w~podrozdziale~\ref{section:wyniki_potok}: 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha. \textcolor{red}{\textit{Do uzupełnienia: ocena kryteriów C4 (wynik klasyfikatora przesiewowego na zbiorze testowym, podrozdział~\ref{section:wyniki_screening}) i~C6 (testy map aktywacji, podrozdział~\ref{section:gradcam_wyniki}).}} \textcolor{red}{\textit{Do uzupełnienia o wynik klasyfikatora przesiewowego na zbiorze testowym (podrozdział 6.4) i wynik klasyfikatora stadium (podrozdział 6.5).}}
+Wszystkie moduły potoku zaimplementowano i~oceniono na zbiorach testowych rozłącznych z~danymi uczącymi. Detektor tarczy osiągnął mAP@50 równe 98,4\% (podrozdział~\ref{section:wyniki_detekcja}), segmentacja naczyń współczynnik Dice 0,902 (podrozdział~\ref{section:wyniki_naczynia}), a~segmentacja tarczy i~kielicha współczynniki Dice 0,961 i~0,872 przy średnim błędzie vCDR równym 0,044 (podrozdział~\ref{section:wyniki_tarcza}). Wyznaczany vCDR wskazywał oczy z~dużym kielichem z~polem pod krzywą ROC równym 0,932. Cały potok poprawnie sklasyfikował 84\% zdjęć zbioru GAMMA w~trzech klasach, przy kappie kwadratowej 0,864 (podrozdział~\ref{section:wyniki_potok}). W~odniesieniu do kryteriów z~tabeli~\ref{tab:kryteria} spełniono kryteria C1 (98,4\% wobec wymaganych 95\%), C2 (0,902 wobec 0,80), C3 (0,961, 0,872 i~0,044 wobec 0,95, 0,85 i~0,05) oraz C5 (kappa 0,864 i~trafność 84\% wobec 0,80 i~80\%), przy czym wynik C5 obarczony jest zastrzeżeniem opisanym w~podrozdziale~\ref{section:wyniki_potok}: 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha. \textcolor{red}{\textit{Do uzupełnienia: ocena kryteriów C4 (wynik klasyfikatora przesiewowego na zbiorze testowym, podrozdział~\ref{section:wyniki_screening}) i~C6 (testy map aktywacji, podrozdział~\ref{section:gradcam_wyniki}).}} \textcolor{red}{\textit{Do uzupełnienia o wynik klasyfikatora przesiewowego na zbiorze testowym (podrozdział 6.4) i wynik klasyfikatora stadium (podrozdział 6.5).}}
 
 Ocenę uzupełniono o~mapy aktywacji Grad-CAM i~LayerCAM oraz o~miary ilościowe, które pokazują, jaka część mapy przypada na kielich, rąbek i~obszar poza tarczą (podrozdział~\ref{section:gradcam_impl}). Wraz z~maskami segmentacji i~wartością vCDR pozwalają one użytkownikowi ocenić, na czym opiera się decyzja systemu.
 
@@ -3366,7 +3364,7 @@ IEEE Transactions on Medical Imaging, 2000, vol.~19, nr~3, s.~203--210.
 \bibitem{zhang2010origa}
 Zhang Z., Yin F.\,S., Liu J., Wong W.\,K., Tan N.\,M., Lee B.\,H., Cheng J., Wong T.\,Y.,
 \emph{ORIGA-light: An Online Retinal Fundus Image Database for Glaucoma Analysis and Research},
-Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2010, s.~3065--3068.
+Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2010, s.~3065-3068.
 Dostępny online: \url{https://doi.org/10.1109/IEMBS.2010.5626137}.
 
 \bibitem{kumar2023chaksu}
@@ -3402,7 +3400,7 @@ Dostępny online: \url{https://arxiv.org/abs/2202.08994}.
 \bibitem{zuiderveld1994clahe}
 Zuiderveld K.,
 \emph{Contrast limited adaptive histogram equalization},
-w:~P.~S.~Heckbert (red.), Graphics Gems IV, Academic Press, 1994, s.~474--485.
+w:~P.~S.~Heckbert (red.), Graphics Gems IV, Academic Press, 1994, s.~474-485.
 
 \bibitem{canny1986edge}
 Canny J.,
@@ -3436,13 +3434,13 @@ International Conference on Learning Representations (ICLR), 2017.
 \bibitem{polyak1992}
 Polyak B.\,T., Juditsky A.\,B.,
 \emph{Acceleration of Stochastic Approximation by Averaging},
-SIAM Journal on Control and Optimization, 1992, vol.~30, nr~4, s.~838--855.
+SIAM Journal on Control and Optimization, 1992, vol.~30, nr~4, s.~838-855.
 Dostępny online: \url{https://doi.org/10.1137/0330046}.
 
 \bibitem{tan2021efficientnetv2}
 Tan M., Le Q.\,V.,
 \emph{EfficientNetV2: Smaller Models and Faster Training},
-International Conference on Machine Learning (ICML), Proceedings of Machine Learning Research, vol.~139, 2021, s.~10096--10106.
+International Conference on Machine Learning (ICML), Proceedings of Machine Learning Research, vol.~139, 2021, s.~10096-10106.
 
 \bibitem{cao2020coral}
 Cao W., Mirjalili V., Raschka S.,
@@ -3459,7 +3457,7 @@ Dostępny online: \url{https://huggingface.co/YukunZhou/RETFound_dinov2_meh} [do
 \bibitem{hu2018senet}
 Hu J., Shen L., Sun G.,
 \emph{Squeeze-and-Excitation Networks},
-IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018, s.~7132--7141.
+IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018, s.~7132-7141.
 
 \bibitem{darcet2024registers}
 Darcet T., Oquab M., Mairal J., Bojanowski P.,
@@ -3469,7 +3467,7 @@ International Conference on Learning Representations (ICLR), 2024.
 \bibitem{hanley1982}
 Hanley J.\,A., McNeil B.\,J.,
 \emph{The Meaning and Use of the Area under a Receiver Operating Characteristic (ROC) Curve},
-Radiology, 1982, vol.~143, nr~1, s.~29--36.
+Radiology, 1982, vol.~143, nr~1, s.~29-36.
 Dostępny online: \url{https://doi.org/10.1148/radiology.143.1.7063747}.
 
 %% ---- Rozdział 7: aplikacja webowa ----
@@ -3477,7 +3475,7 @@ Dostępny online: \url{https://doi.org/10.1148/radiology.143.1.7063747}.
 \bibitem{mcnemar1947}
 McNemar Q.,
 \emph{Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
-Psychometrika, 1947, vol.~12, nr~2, s.~153--157.
+Psychometrika, 1947, vol.~12, nr~2, s.~153-157.
 Dostępny online: \url{https://doi.org/10.1007/BF02295996}.
 
 \bibitem{vercel_docs}
@@ -3485,6 +3483,9 @@ Vercel Inc., \emph{Vercel Documentation}, dokumentacja platformy, \url{https://v
 
 \bibitem{modal_docs}
 Modal Labs, \emph{Modal Documentation}, dokumentacja platformy, \url{https://modal.com/docs} [dostęp: 25.11.2026].
+
+\bibitem{kaggle_poveda}
+Poveda J., \emph{Fundus images dataset for Glaucoma}, zbiór danych w~serwisie Kaggle, wersja~5, 2024, licencja Apache~2.0, \url{https://www.kaggle.com/datasets/jeremypoveda/fondo-del-ojo-normal-glaucoma-retinopatia} [dostęp: 01.12.2026].
 
 \bibitem{fielding2000rest}
 Fielding R.~T.,
@@ -3505,7 +3506,7 @@ Pydantic Services Inc., \emph{Pydantic Documentation}, dokumentacja biblioteki, 
 \bibitem{paszke2019pytorch}
 Paszke A., Gross S., Massa F., Lerer A., Bradbury J., Chanan G. i~in.,
 \emph{PyTorch: An Imperative Style, High-Performance Deep Learning Library},
-Advances in Neural Information Processing Systems 32 (NeurIPS 2019), 2019, s.~8024--8035.
+Advances in Neural Information Processing Systems 32 (NeurIPS 2019), 2019, s.~8024-8035.
 
 \bibitem{react}
 Meta Platforms Inc., \emph{React}, dokumentacja biblioteki, \url{https://react.dev/} [dostęp: 25.11.2026].
@@ -3514,7 +3515,7 @@ Meta Platforms Inc., \emph{React}, dokumentacja biblioteki, \url{https://react.d
 Microsoft, \emph{TypeScript Documentation}, dokumentacja języka, \url{https://www.typescriptlang.org/docs/} [dostęp: 25.11.2026].
 
 \bibitem{vite}
-Vite, \emph{Vite -- Next Generation Frontend Tooling}, dokumentacja narzędzia, \url{https://vite.dev/guide/} [dostęp: 25.11.2026].
+Vite, \emph{Vite - Next Generation Frontend Tooling}, dokumentacja narzędzia, \url{https://vite.dev/guide/} [dostęp: 25.11.2026].
 
 \bibitem{tailwind}
 Tailwind Labs, \emph{Tailwind CSS Documentation}, dokumentacja biblioteki, \url{https://tailwindcss.com/docs} [dostęp: 25.11.2026].
@@ -3523,7 +3524,7 @@ Tailwind Labs, \emph{Tailwind CSS Documentation}, dokumentacja biblioteki, \url{
 shadcn, \emph{shadcn/ui}, dokumentacja kolekcji komponentów, \url{https://ui.shadcn.com/docs} [dostęp: 25.11.2026].
 
 \bibitem{baseui}
-Base UI, \emph{Base UI -- unstyled UI components for building accessible web apps}, dokumentacja biblioteki, \url{https://base-ui.com/} [dostęp: 25.11.2026].
+Base UI, \emph{Base UI - unstyled UI components for building accessible web apps}, dokumentacja biblioteki, \url{https://base-ui.com/} [dostęp: 25.11.2026].
 
 \bibitem{jspdf}
 Hall J. i~in., \emph{jsPDF}, oprogramowanie, \url{https://github.com/parallax/jsPDF} [dostęp: 25.11.2026].
@@ -3559,7 +3560,7 @@ W3C, \emph{Web Content Accessibility Guidelines (WCAG) 2.2}, rekomendacja W3C, 2
 \bibitem{nielsen1994heuristics}
 Nielsen J.,
 \emph{Enhancing the Explanatory Power of Usability Heuristics},
-Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '94), ACM, 1994, s.~152--158.
+Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '94), ACM, 1994, s.~152-158.
 
 \bibitem{mdn_cors}
 MDN Web Docs, \emph{Cross-Origin Resource Sharing (CORS)}, Mozilla, \url{https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS} [dostęp: 25.11.2026].
@@ -3568,10 +3569,10 @@ MDN Web Docs, \emph{Cross-Origin Resource Sharing (CORS)}, Mozilla, \url{https:/
 Modal Labs, \emph{Plan pricing}, cennik platformy, \url{https://modal.com/pricing} [dostęp: 25.11.2026].
 
 \bibitem{rodo}
-Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2016/679 z~dnia 27 kwietnia 2016~r. w~sprawie ochrony osób fizycznych w~związku z~przetwarzaniem danych osobowych i~w~sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o~ochronie danych), Dz.~Urz. UE L~119 z~4.05.2016, s.~1--88.
+Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2016/679 z~dnia 27 kwietnia 2016~r. w~sprawie ochrony osób fizycznych w~związku z~przetwarzaniem danych osobowych i~w~sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o~ochronie danych), Dz.~Urz. UE L~119 z~4.05.2016, s.~1-88.
 
 \bibitem{mdr2017}
-Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2017/745 z~dnia 5 kwietnia 2017~r. w~sprawie wyrobów medycznych, zmiany dyrektywy 2001/83/WE, rozporządzenia (WE) nr~178/2002 i~rozporządzenia (WE) nr~1223/2009 oraz uchylenia dyrektyw Rady 90/385/EWG i~93/42/EWG, Dz.~Urz. UE L~117 z~5.05.2017, s.~1--175.
+Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2017/745 z~dnia 5 kwietnia 2017~r. w~sprawie wyrobów medycznych, zmiany dyrektywy 2001/83/WE, rozporządzenia (WE) nr~178/2002 i~rozporządzenia (WE) nr~1223/2009 oraz uchylenia dyrektyw Rady 90/385/EWG i~93/42/EWG, Dz.~Urz. UE L~117 z~5.05.2017, s.~1-175.
 
 \bibitem{pytest}
 Krekel H. i~in., \emph{pytest Documentation}, dokumentacja biblioteki, \url{https://docs.pytest.org/} [dostęp: 25.11.2026].
@@ -3583,10 +3584,10 @@ Isztl D., Spitznagel T., Somfai G.\,M., Santos R., \emph{When Do Domain-Specific
 Kapoor S., Narayanan A., \emph{Leakage and the Reproducibility Crisis in Machine-Learning-Based Science}, Patterns, 2023, vol.~4, nr~9, 100804. Dostępny online: \url{https://doi.org/10.1016/j.patter.2023.100804}
 
 \bibitem{guo2017calibration}
-Guo C., Pleiss G., Sun Y., Weinberger K.\,Q., \emph{On Calibration of Modern Neural Networks}, Proceedings of the 34th International Conference on Machine Learning (ICML), PMLR, 2017, vol.~70, s.~1321--1330.
+Guo C., Pleiss G., Sun Y., Weinberger K.\,Q., \emph{On Calibration of Modern Neural Networks}, Proceedings of the 34th International Conference on Machine Learning (ICML), PMLR, 2017, vol.~70, s.~1321-1330.
 
 \bibitem{dwork2015holdout}
-Dwork C., Feldman V., Hardt M., Pitassi T., Reingold O., Roth A., \emph{The Reusable Holdout: Preserving Validity in Adaptive Data Analysis}, Science, 2015, vol.~349, nr~6248, s.~636--638. Dostępny online: \url{https://doi.org/10.1126/science.aaa9375}
+Dwork C., Feldman V., Hardt M., Pitassi T., Reingold O., Roth A., \emph{The Reusable Holdout: Preserving Validity in Adaptive Data Analysis}, Science, 2015, vol.~349, nr~6248, s.~636-638. Dostępny online: \url{https://doi.org/10.1126/science.aaa9375}
 
 \bibitem{northcutt2021labelerrors}
 Northcutt C.\,G., Athalye A., Mueller J., \emph{Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks}, Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks, 2021.
@@ -3595,7 +3596,7 @@ Northcutt C.\,G., Athalye A., Mueller J., \emph{Pervasive Label Errors in Test S
 Yagis E., Atnafu S.\,W., García Seco de Herrera A. i~in., \emph{Effect of Data Leakage in Brain MRI Classification Using 2D Convolutional Neural Networks}, Scientific Reports, 2021, vol.~11, 22544. Dostępny online: \url{https://doi.org/10.1038/s41598-021-01681-w}
 
 \bibitem{bouthillier2021variance}
-Bouthillier X., Delaunay P., Bronzi M. i~in., \emph{Accounting for Variance in Machine Learning Benchmarks}, Proceedings of Machine Learning and Systems (MLSys), 2021, vol.~3, s.~747--769.
+Bouthillier X., Delaunay P., Bronzi M. i~in., \emph{Accounting for Variance in Machine Learning Benchmarks}, Proceedings of Machine Learning and Systems (MLSys), 2021, vol.~3, s.~747-769.
 \end{thebibliography}
 
 %% ============================================================
@@ -3623,5 +3624,141 @@ Bouthillier X., Delaunay P., Bronzi M. i~in., \emph{Accounting for Variance in M
   {Dodatek \thechapter:}{0.6em}{\MakeUppercase}
 
 \chapter{Instrukcja użytkownika aplikacji}\label{appendix:instrukcja}
+
+Aplikacja jest dostępna pod adresem \url{https://glaucoma-detector-rust.vercel.app}. Do korzystania z~niej wystarczy aktualna przeglądarka internetowa (Chrome, Firefox, Edge lub Safari) na komputerze albo telefonie. Nie trzeba instalować oprogramowania ani zakładać konta, a~przesłane zdjęcia nie są zapisywane. Interfejs aplikacji jest w~języku angielskim, dlatego nazwy przycisków podano poniżej w~oryginalnym brzmieniu.
+
+\textbf{Uwaga:} aplikacja jest demonstratorem badawczym. Jej wynik nie stanowi diagnozy medycznej i~nie zastępuje badania okulistycznego.
+
+\section*{Wymagania wobec zdjęcia}
+
+\begin{itemize}
+  \item barwne zdjęcie dna oka w~formacie JPG lub PNG, o~rozmiarze do 10~MB,
+  \item krótszy bok co najmniej 64~px; najlepsze wyniki daje całe zdjęcie dna oka z~dobrze widoczną tarczą nerwu wzrokowego,
+  \item zdjęcia o~dłuższym boku nie większym niż 350~px są traktowane jako gotowy wycinek tarczy nerwu wzrokowego.
+\end{itemize}
+
+\section*{Krok 1. Otwarcie aplikacji}
+
+Po otwarciu strony wyświetlany jest ekran startowy (rysunek~\ref{fig:instr_start}). Wskaźnik w~prawym górnym rogu pokazuje stan serwera. Jeżeli aplikacja nie była przez pewien czas używana, serwer jest uruchamiany (\emph{Waking up server\ldots}), co trwa zwykle kilkanaście sekund. Analizę można rozpocząć, gdy pojawi się napis \emph{Server ready}. Ikona obok wskaźnika przełącza motyw jasny, ciemny i~systemowy.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/instr_start.png}
+  \caption{Ekran startowy aplikacji}
+  \label{fig:instr_start}
+\end{figure}
+
+\section*{Krok 2. Wybór zdjęcia i~progu}
+
+Zdjęcie można przeciągnąć na pole wyboru albo kliknąć je i~wskazać plik na dysku. Po wybraniu pliku wyświetlany jest jego podgląd, rozmiar i~wymiary (rysunek~\ref{fig:instr_wybor}). Przełącznik \emph{Staging threshold} określa próg klasyfikatora stadium:
+\begin{itemize}
+  \item \emph{Standard} (domyślny, 50\%)~- próg ustalony przed testami modeli,
+  \item \emph{Screening} (41\%)~- częściej wskazuje stadium zaawansowane, kosztem większej liczby fałszywych alarmów.
+\end{itemize}
+Przycisk \emph{Analyze image} uruchamia analizę, \emph{Choose another} pozwala wybrać inne zdjęcie, a~\emph{Remove} usuwa wybrane.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/instr_wybor.png}
+  \caption{Podgląd wybranego zdjęcia i~wybór progu klasyfikatora stadium}
+  \label{fig:instr_wybor}
+\end{figure}
+
+\section*{Krok 3. Analiza}
+
+W~trakcie analizy aplikacja pokazuje kolejne kroki potoku i~czas, który upłynął (rysunek~\ref{fig:instr_analiza}). Analiza trwa zwykle kilka sekund, a~pierwsza analiza po dłuższej przerwie do około minuty. Przycisk \emph{Cancel} przerywa analizę.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/instr_analiza.png}
+  \caption{Widok trwającej analizy}
+  \label{fig:instr_analiza}
+\end{figure}
+
+\section*{Krok 4. Odczytanie wyniku}
+
+Na górze widoku wyników znajduje się karta werdyktu (rysunek~\ref{fig:instr_wynik}). Jej kolor oznacza wynik: zielony~- oko zdrowe (\emph{No glaucoma detected}), bursztynowy~- jaskra wczesna (\emph{Early glaucoma}), czerwony~- jaskra zaawansowana (\emph{Advanced glaucoma}). Karta podaje również:
+\begin{itemize}
+  \item \emph{Screening}~- prawdopodobieństwo jaskry wraz z~progiem decyzyjnym,
+  \item \emph{Staging}~- prawdopodobieństwo stadium zaawansowanego wraz z~progiem (tylko gdy wykryto jaskrę),
+  \item \emph{vCDR}~- pionowy stosunek kielicha do tarczy nerwu wzrokowego,
+  \item plakietkę pewności wyniku (\emph{High}, \emph{Medium} lub \emph{Low confidence}).
+\end{itemize}
+Jeżeli zdjęcie nie przeszło automatycznej kontroli jakości, np. nie wykryto tarczy nerwu wzrokowego, pod kartą pojawia się ostrzeżenie. Wynik takiej analizy należy traktować z~dużą ostrożnością.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/instr_wynik.png}
+  \caption{Karta werdyktu i~pierwszy krok prezentacji wyników}
+  \label{fig:instr_wynik}
+\end{figure}
+
+\section*{Krok 5. Przegląd kroków potoku}
+
+Poniżej karty werdyktu znajduje się opis sześciu kroków potoku: wykrycia tarczy nerwu wzrokowego (\emph{Optic disc region}), segmentacji naczyń (\emph{Vessels}), segmentacji tarczy i~kielicha (\emph{Disc and cup}), klasyfikacji przesiewowej (\emph{Screening}), klasyfikacji stadium (\emph{Staging}) oraz map aktywacji (\emph{Explanations}). Przełącznik nad nimi udostępnia dwa widoki:
+\begin{itemize}
+  \item \emph{Walkthrough}~- jeden krok naraz (rysunek~\ref{fig:instr_slajd}). Między krokami przechodzi się przyciskami \emph{Back} i~\emph{Next}, klawiszami strzałek albo klikając nazwę kroku na pasku u~góry,
+  \item \emph{Full report}~- wszystkie kroki jeden pod drugim (rysunek~\ref{fig:instr_raport}).
+\end{itemize}
+Kliknięcie dowolnego obrazu otwiera jego powiększenie, w~którym strzałki przełączają kolejne obrazy, a~klawisz Esc zamyka okno. Dla oka zdrowego krok \emph{Staging} jest wyszarzony, ponieważ klasyfikacja stadium nie jest wtedy wykonywana.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{img/instr_slajd.png}
+  \caption{Krok klasyfikacji stadium w~widoku \emph{Walkthrough}}
+  \label{fig:instr_slajd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/instr_raport.png}
+  \caption{Krok map aktywacji w~widoku \emph{Full report}}
+  \label{fig:instr_raport}
+\end{figure}
+
+\section*{Krok 6. Objaśnienia parametrów}
+
+Przy każdym parametrze znajduje się ikona \emph{i}. Jej kliknięcie otwiera dymek z~objaśnieniem: czym jest dana wartość, jak ją odczytywać i~jakie ma ograniczenia (rysunek~\ref{fig:instr_objasnienie}). Wszystkie objaśnienia zebrano również w~zwijanej sekcji \emph{What the numbers mean} pod wynikami.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/instr_objasnienie.png}
+  \caption{Dymek z~objaśnieniem współczynnika vCDR}
+  \label{fig:instr_objasnienie}
+\end{figure}
+
+\section*{Krok 7. Zapisanie raportu i~kolejna analiza}
+
+Przycisk \emph{Download PDF} (rysunek~\ref{fig:instr_wynik}) zapisuje raport z~analizy w~formacie PDF. Raport zawiera werdykt, opis wszystkich kroków potoku z~obrazami oraz objaśnienia parametrów. Aplikacja nie przechowuje wyników, dlatego raport należy pobrać przed opuszczeniem strony. Przycisk \emph{New analysis} w~karcie werdyktu wraca do ekranu startowego.
+
+\section*{Rozwiązywanie problemów}
+
+W~razie problemu aplikacja wyświetla komunikat z~opisem przyczyny (rysunek~\ref{fig:instr_blad}). Najczęstsze sytuacje zestawiono w~tabeli~\ref{tab:instr_bledy}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/instr_blad.png}
+  \caption{Komunikat o~błędzie po wybraniu pliku w~nieobsługiwanym formacie}
+  \label{fig:instr_blad}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Najczęstsze komunikaty aplikacji i~sposób postępowania}
+  \label{tab:instr_bledy}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth} X@{}}
+    \toprule
+    Komunikat & Postępowanie \\
+    \midrule
+    \emph{Unsupported file type} & wybrać plik JPG lub PNG \\
+    \emph{The file is empty or corrupted} & wybrać inny, nieuszkodzony plik \\
+    \emph{The file is larger than 10 MB} & zmniejszyć zdjęcie lub zapisać je z~większą kompresją \\
+    \emph{Can't reach the analysis server} & sprawdzić połączenie z~internetem i~kliknąć \emph{Try again} \\
+    \emph{The analysis took too long} & odczekać chwilę, aż serwer się uruchomi, i~kliknąć \emph{Try again} \\
+    ostrzeżenie kontroli jakości & użyć wyraźniejszego zdjęcia, na którym widoczna jest tarcza nerwu wzrokowego \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \end{document}
