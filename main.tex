@@ -840,26 +840,28 @@ Do uczenia segmentacji tarczy i~kielicha wykorzystano 3668 par zdjęcie-maska z~
 \subsubsection*{Dane klasyfikatora przesiewowego}
 Klasyfikator przesiewowy uczono na sześciu zbiorach głównych: REFUGE~\cite{orlando2020refuge}, ORIGA~\cite{zhang2010origa}, Chákṣu~\cite{kumar2023chaksu}, PAPILA~\cite{kovalyk2022papila}, FIVES~\cite{jin2022fives} i~HRF~\cite{budai2013hrf}. Zbiory te powstały w~placówkach na całym świecie, a~zdjęcia wykonano różnymi funduskamerami, dzięki czemu dane wejściowe modelu są zróżnicowane. Etykiety \enquote{oko zdrowe} i~\enquote{jaskra} nadali autorzy zbiorów na podstawie diagnozy klinicznej. Ze zbioru REFUGE wykorzystano wyłącznie część uczącą i~testową, ponieważ w~części walidacyjnej stwierdzono niezgodność etykiet z~opisem zbioru. W~zbiorach FIVES i~HRF klasę negatywną stanowią także oczy z~innymi chorobami siatkówki, co uczy model odróżniać jaskrę od innych zmian. Zdjęcia oczu z~podejrzeniem jaskry ze zbioru PAPILA nie miały etykiety w~zadaniu głównym. Pomocniczo, z~wagą 0,5 w~funkcji straty, wykorzystano zbiory KIM~\cite{ahn2018} i~GLEAM (jaskra tak/nie oraz stadium) oraz GRAPE~\cite{huang2023grape} (grubość warstwy włókien nerwowych z~OCT). Zbioru G1020 nie wykorzystano, ponieważ jego etykiety nie wynikają z~wyglądu tarczy. Współczynnik vCDR wyznaczony z~masek wzorcowych ekspertów rozróżniał w~nim oczy zdrowe i~oczy z~jaskrą z~polem pod krzywą ROC równym zaledwie 0,538, a~klasyfikator osiągał na nim wynik bliski losowemu (około 0,54) niezależnie od tego, czy zbiór był w~danych uczących. Zbioru REFUGE2~\cite{fang2022refuge2} nie wykorzystano.
 
-W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdrowych. W~zbiorach REFUGE, ORIGA i~Chákṣu klasy zrównano przez losowy wybór zdjęć oczu zdrowych, natomiast w~pozostałych zbiorach zachowano wszystkie zdjęcia, a~mniejszą liczebność klasy pozytywnej skompensowano wagą $w_{+} = 2$ w~binarnej entropii krzyżowej. Liczbę zdjęć w~poszczególnych zbiorach z~podziałem na klasy przedstawiono w~tabeli~\ref{tab:zbiory_przesiew}.
+W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdrowych. W~zbiorach ORIGA i~Chákṣu klasy zrównano przez losowy wybór zdjęć oczu zdrowych, w~zbiorze REFUGE w~ten sam sposób ograniczono liczbę oczu zdrowych do 114, natomiast w~pozostałych zbiorach zachowano wszystkie zdjęcia, a~mniejszą liczebność klasy pozytywnej skompensowano wagą $w_{+} = 2$ w~binarnej entropii krzyżowej. Liczbę zdjęć w~poszczególnych zbiorach z~podziałem na klasy przedstawiono w~tabeli~\ref{tab:zbiory_przesiew}.
 
 \begin{table}[H]
   \centering
-  \begin{tabular}{@{}lrrr@{}}
+  \begin{tabular}{@{}lrrrrrr@{}}
     \toprule
-    Zbiór źródłowy & Oko zdrowe & Jaskra & Razem \\
+    Zbiór źródłowy & Oko zdrowe & Jaskra & Razem & Uczący & Walid. & Testowy \\
     \midrule
-    KIM     & 756 & 756 & 1512 \\
-    G1020   & 296 & 296 & 592 \\
-    ORIGA   & 168 & 168 & 336 \\
-    REFUGE  & 120 & 120 & 280 \\
-    REFUGE2 & 156 & 156 & 312 \\
-    PAPILA  & 155 & 155 & 310 \\
-    Chákṣu  & 76  & 76  & 152 \\
+    FIVES   & 600 & 200 & 800 & 560 & 120 & 120 \\
+    ORIGA   & 168 & 168 & 336 & 231 & 48  & 57  \\
+    PAPILA  & 333 & 87  & 420 & 292 & 64  & 64  \\
+    REFUGE  & 114 & 80  & 194 & 100 & --  & 94  \\
+    Chákṣu  & 77  & 77  & 154 & 101 & 28  & 25  \\
+    HRF     & 30  & 15  & 45  & 31  & 7   & 7   \\
     \midrule
-    Razem   & 1722 & 1722 & 3444 \\
+    Razem   & 1322 & 627 & 1949 & 1315 & 267 & 367 \\
     \bottomrule
   \end{tabular}
-  \caption{Liczba zdjęć wykorzystanych do uczenia klasyfikatora przesiewowego}
+
+  \vspace{1mm}
+  {\footnotesize Pominięto 68 zdjęć oczu z~podejrzeniem jaskry ze zbioru PAPILA (bez etykiety w~zadaniu głównym). Zbiory pomocnicze, użyte z~wagą 0,5: KIM (opisany niżej), GLEAM (600 zdjęć oczu zdrowych i~600 z~jaskrą) oraz GRAPE (263 zdjęcia z~pomiarem grubości RNFL).}
+  \caption{Liczba zdjęć zbiorów głównych klasyfikatora przesiewowego z~podziałem na klasy oraz na zbiory uczący, walidacyjny i~testowy}
   \label{tab:zbiory_przesiew}
 \end{table}
 
@@ -1552,7 +1554,7 @@ Hiperparametrów klasyfikatora przesiewowego nie dobierano przez systematyczne p
 Hiperparametrów klasyfikatora stadium również nie dobierano systematycznie, ponieważ zbiór do wyboru epoki liczy w~każdym podziale tylko od 63 do 85 zdjęć. Obie sieci uczono optymalizatorem AdamW przez co najwyżej 30 epok, z~dwiema epokami rozgrzewki i~kosinusowym spadkiem współczynnika uczenia, przy partii 16 zdjęć dla DINOv2 i~8 dla ConvNeXt V2. Współczynnik uczenia sieci bazowej wynosił $5 \cdot 10^{-5}$ dla DINOv2 i~$10^{-4}$ dla ConvNeXt V2, a~głowicy $10^{-3}$. Dodatkowo zmniejszano go w~kolejnych warstwach w~stronę wejścia (mnożnik 0,75 dla DINOv2 i~0,85 dla ConvNeXt V2), aby najmniej zmieniać warstwy niosące najbardziej ogólną wiedzę z~uczenia wstępnego. Osobno sprawdzono jedynie współczynnik uczenia sieci DINOv2: wartość dwukrotnie większa, wybrana na zbiorze walidacyjnym, nie poprawiła istotnie AUC komitetu ($+0{,}25$ punktu procentowego) i~obniżyła czułość na zbiorach zewnętrznych, dlatego pozostawiono wartość pierwotną.
 
 \subsection{Równoważenie klas - Mateusz Dobry, Antoni Naczke}\label{subsection:rownowazenie}
-W~danych klasyfikatora przesiewowego zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdrowych. Nierównowagę ograniczono na dwa sposoby. W~zbiorach REFUGE, ORIGA i~Chákṣu klasy zrównano przez losowy wybór zdjęć oczu zdrowych (podrozdział~\ref{section:zbiory}), a~w~funkcji straty klasie dodatniej nadano wagę $w_{+} = 2$. Przykłady ze zbiorów pomocniczych miały wagę 0,5, aby wycinki KIM i~zdjęcia SLO ze zbioru GLEAM nie zdominowały uczenia zadania głównego. Próg decyzyjny wyznaczono na zbiorze walidacyjnym według czułości (podrozdział~\ref{section:screening}), zamiast przyjąć domyślną wartość 0,5. Ze względu na wyrównanie klas i~wagę $w_{+}$ prawdopodobieństwa zwracane przez model nie odpowiadają częstości jaskry w~populacji i~nie należy ich interpretować jako bezwzględnego ryzyka choroby.
+W~danych klasyfikatora przesiewowego zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdrowych. Nierównowagę ograniczono na dwa sposoby. W~zbiorach ORIGA i~Chákṣu klasy zrównano, a~w~zbiorze REFUGE ograniczono liczbę oczu zdrowych przez ich losowy wybór (podrozdział~\ref{section:zbiory}), a~w~funkcji straty klasie dodatniej nadano wagę $w_{+} = 2$. Przykłady ze zbiorów pomocniczych miały wagę 0,5, aby wycinki KIM i~zdjęcia SLO ze zbioru GLEAM nie zdominowały uczenia zadania głównego. Próg decyzyjny wyznaczono na zbiorze walidacyjnym według czułości (podrozdział~\ref{section:screening}), zamiast przyjąć domyślną wartość 0,5. Ze względu na wyrównanie klas i~wagę $w_{+}$ prawdopodobieństwa zwracane przez model nie odpowiadają częstości jaskry w~populacji i~nie należy ich interpretować jako bezwzględnego ryzyka choroby.
 
 W~danych klasyfikatora stadium nierównowaga klas jest niewielka: spośród 887 zdjęć 431 przedstawia jaskrę wczesną, a~456 zaawansowaną, przy czym obie klasy występują w~obu zbiorach źródłowych (KIM: 289 i~336, GRAPE: 142 i~120). Dzięki temu klasa nie jest powiązana ze źródłem zdjęcia, a~sieć nie może rozpoznawać stadium po cechach charakterystycznych dla jednego zbioru. Proporcje klas zachowano w~każdej części walidacji krzyżowej (podrozdział~\ref{section:podzial}), a~w~funkcji straty zastosowano wagi klas odwrotnie proporcjonalne do ich liczności w~części uczącej danego podziału:
 \begin{equation}
@@ -2021,7 +2023,7 @@ Porównanie obu macierzy pokazuje, że różnica między wariantami powstaje prz
 
 Oba warianty porównano na tych samych zdjęciach dokładnym testem McNemara~\cite{mcnemar1947}, który uwzględnia wyłącznie zdjęcia ocenione przez warianty różnie. Według predykcji obu wariantów dla poszczególnych zdjęć system końcowy poprawnie sklasyfikował 11 zdjęć błędnie sklasyfikowanych przez wariant z~modelem bazowym, a~wariant z~modelem bazowym 6 zdjęć błędnie sklasyfikowanych przez system końcowy ($p = 0{,}33$). Różnica trafności nie jest więc statystycznie istotna. Na 15 zdjęciach GAMMA należących do zbioru testowego segmentacji, a~więc niewykorzystanych w~jej uczeniu, system końcowy poprawnie sklasyfikował 11 zdjęć, a~wariant z~modelem bazowym 10 ($p = 1{,}0$); tak mała próba nie pozwala na wnioski. Test McNemara nie uwzględnia odległości pomyłki od klasy prawdziwej, dlatego większa różnica kappy kwadratowej świadczy jedynie o~tym, że pomyłki systemu końcowego częściej dotyczą sąsiednich klas.
 
-Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha. Maski i~cechy geometryczne są wejściem oceny stadium tylko w~wariancie wielokanałowym, dlatego to porównanie może sprzyjać systemowi końcowemu. Po drugie, zbiór jest mały i~pochodzi z~jednego ośrodka. \textcolor{red}{\textit{Do uzupełnienia po obliczeniach: wynik na 30 zdjęciach GAMMA spoza zbioru uczącego segmentacji (15 walidacyjnych i~15 testowych).}}
+Porównanie ma dwa ograniczenia. Po pierwsze, 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha. Maski i~cechy geometryczne są wejściem oceny stadium tylko w~wariancie wielokanałowym, dlatego to porównanie może sprzyjać systemowi końcowemu. Po drugie, zbiór jest mały i~pochodzi z~jednego ośrodka. Aby ocenić wpływ pierwszego ograniczenia, oba warianty oceniono osobno na 30 zdjęciach GAMMA spoza zbioru uczącego segmentacji (15 walidacyjnych i~15 testowych; 12 oczu zdrowych, 8 z~jaskrą wczesną i~10 z~zaawansowaną). System końcowy poprawnie sklasyfikował na nich 24 zdjęcia (80\%, kappa kwadratowa 0,840), a~wariant z~modelem bazowym 22 (73\%, kappa 0,672). Różnica nie jest istotna (5 do 3 zdjęć ocenionych różnie, $p = 0{,}73$). Na pozostałych 70 zdjęciach, użytych w~uczeniu segmentacji, trafność wyniosła odpowiednio 86\% i~81\%. Oba warianty wypadły więc na zdjęciach spoza uczenia segmentacji o~około 6 punktów procentowych gorzej, a~ich kolejność się nie zmieniła. Przy 30 zdjęciach różnica ta mieści się w~granicach niepewności, nie można jednak wykluczyć, że wynik na pełnym zbiorze GAMMA jest nieco zawyżony.
 
 Na tej podstawie jako system końcowy wybrano wariant wielokanałowy. Wybór nie wynika z~istotnej przewagi trafności, lecz z~wyższej zgodności stadium (kappa) przy porównywalnej trafności oraz z~tego, że jawne maski i~cechy geometryczne pozwalają wyjaśnić decyzję w~raporcie.
 
@@ -3561,12 +3563,6 @@ Chuter B., Huynh J., Hallaj S. i~in.:
 \emph{Evaluating a Foundation Artificial Intelligence Model for Glaucoma Detection Using Color Fundus Photographs},
 Ophthalmology Science, 2025, vol.~5, nr~1, art.~100623.
 DOI: \url{https://doi.org/10.1016/j.xops.2024.100623}.
-
-\bibitem{chuter2025}
-Chuter B., Huynh J., Hallaj S. i~in.,
-\emph{Evaluating a Foundation Artificial Intelligence Model for Glaucoma Detection Using Color Fundus Photographs},
-Ophthalmology Science, 2025, vol.~5, nr~1, 100623.
-Dostępny online: \url{https://doi.org/10.1016/j.xops.2024.100623}.
 
 \bibitem{rogers2019pegasus}
 Rogers T.\,W., Jaccard N., Carbonaro F. i~in.:
