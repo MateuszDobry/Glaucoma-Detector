@@ -929,7 +929,7 @@ W~zbiorze KIM~\cite{ahn2018} stadium zostało określone na podstawie zgodnej oc
 W~zbiorze GAMMA~\cite{wu2023} stadium zostało określone przez autorów na podstawie wartości MD z~tym samym progiem $-6$~dB, dlatego jego etykiety wykorzystano bez zmian.
 
 \subsubsection*{Etykiety wyznaczone na podstawie pola widzenia}
-W~zbiorze PAPILA~\cite{kovalyk2022papila} autorzy podają wartość MD dla każdego oka, dlatego stadium wyznaczono bezpośrednio z~niej: oczy z~MD poniżej $-6$~dB zaliczono do jaskry zaawansowanej, a~pozostałe do wczesnej. Zbiór GRAPE~\cite{huang2023grape} nie zawiera oznaczenia stadium ani wskaźnika MD, udostępnia natomiast czułość siatkówki w~poszczególnych punktach pola widzenia. Wartość MD oszacowano więc samodzielnie na podstawie badania wykonanego podczas tej samej wizyty co zdjęcie. Obliczono średnią czułość w~59 punktach pola widzenia z~pominięciem dwóch punktów plamki ślepej, przy czym punkty bez percepcji bodźca przyjęto jako 0~dB. Od średniej czułości odjęto wartość prawidłową dla wieku pacjenta, malejącą o~0,064~dB na rok. Poziom wartości prawidłowej dobrano tak, aby średnie MD całej kohorty było równe wartości $-7{,}11$~dB podanej przez autorów zbioru. Oczy z~oszacowanym MD poniżej $-6$~dB zaliczono do jaskry zaawansowanej, a~pozostałe do wczesnej. Perymetr Octopus podaje wskaźnik MD (ang. \emph{mean defect}) jako średni ubytek czułości, w~którym wartości dodatnie oznaczają ubytek, natomiast w~perymetrze Humphreya, dla którego zdefiniowano próg $-6$~dB, wskaźnik MD (ang. \emph{mean deviation}) przyjmuje dla ubytku wartości ujemne i~jest odnoszony do innej normy. Oszacowana w~pracy wartość ma konwencję znaku perymetru Humphreya, lecz nadal jest przybliżeniem. Oszacowanie MD obarczone jest błędem, którego nie można ocenić bez wyników perymetru stosującego normy Humphreya. Szczególnie niepewne są etykiety oczu o~MD bliskim progu: mediana oszacowanego MD wynosi $-5{,}2$~dB, a~34 z~262 oczu (13\%) ma MD różniące się od progu o~nie więcej niż 1~dB, a~81 (31\%) o~nie więcej niż 2~dB. Przesunięcie przyjętej normy wiekowej o~1,5~dB w~jedną lub drugą stronę zmieniłoby klasę od 25 do 34 oczu (10-13\% zbioru GRAPE). Wpływ tej niepewności na ocenę klasyfikatora przedstawiono w~podrozdziale~\ref{section:bledy}.
+W~zbiorze PAPILA~\cite{kovalyk2022papila} autorzy podają wartość MD dla każdego oka, dlatego stadium wyznaczono bezpośrednio z~niej: oczy z~MD poniżej $-6$~dB zaliczono do jaskry zaawansowanej, a~pozostałe do wczesnej. Zbiór GRAPE~\cite{huang2023grape} nie zawiera oznaczenia stadium ani wskaźnika MD, udostępnia natomiast czułość siatkówki w~poszczególnych punktach pola widzenia. Wartość MD oszacowano więc samodzielnie na podstawie badania wykonanego podczas tej samej wizyty co zdjęcie. Obliczono średnią czułość w~59 punktach pola widzenia z~pominięciem dwóch punktów plamki ślepej, przy czym punkty bez percepcji bodźca przyjęto jako 0~dB. Od średniej czułości odjęto wartość prawidłową dla wieku pacjenta, malejącą o~0,064~dB na rok. Poziom wartości prawidłowej dobrano tak, aby średnie MD całej kohorty było równe wartości $-7{,}11$~dB podanej przez autorów zbioru. Oczy z~oszacowanym MD poniżej $-6$~dB zaliczono do jaskry zaawansowanej, a~pozostałe do wczesnej. Perymetr Octopus podaje wskaźnik MD (ang. \emph{mean defect}) jako średni ubytek czułości, w~którym wartości dodatnie oznaczają ubytek, natomiast w~perymetrze Humphreya, dla którego zdefiniowano próg $-6$~dB, wskaźnik MD (ang. \emph{mean deviation}) przyjmuje dla ubytku wartości ujemne i~jest odnoszony do innej normy. Oszacowana w~pracy wartość ma konwencję znaku perymetru Humphreya, lecz nadal jest przybliżeniem. Oszacowanie MD obarczone jest błędem, którego nie można ocenić bez wyników perymetru stosującego normy Humphreya. Szczególnie niepewne są etykiety oczu o~MD bliskim progu: mediana oszacowanego MD wynosi $-5{,}2$~dB, a~34 z~262 oczu (13\%) ma MD różniące się od progu o~nie więcej niż 1~dB, a~81 (31\%) o~nie więcej niż 2~dB. Przesunięcie przyjętej normy wiekowej o~1,5~dB w~jedną lub drugą stronę zmieniłoby klasę od 25 do 34 oczu (10--13\% zbioru GRAPE). Wpływ tej niepewności na ocenę klasyfikatora przedstawiono w~podrozdziale~\ref{section:bledy}.
 
 \subsubsection*{Konsekwencje różnych definicji stadium}
 Ujednolicenie progu nie usuwa wszystkich różnic pomiędzy zbiorami. Największym problemem jest to, że w~zbiorze GRAPE granica między klasami wynika z~badania czynnościowego, a~w~zbiorze KIM głównie z~oceny struktury dna oka, obejmującej przypadki skrajne. W~efekcie jaskra wczesna ze zbioru GRAPE może obejmować oczy z~niewielkimi ubytkami w~polu widzenia, a~jaskra zaawansowana także stadium umiarkowane, w~którym tarcza nie jest jeszcze całkowicie wydrążona. Z~tego powodu w~rozdziale~\ref{chapter:wyniki} wyniki klasyfikatora stadium przedstawiono również osobno dla każdego źródła danych.
@@ -968,7 +968,7 @@ gdzie $x$ to wartość piksela, a~$\mu$ i~$\sigma$ to średnia i~odchylenie stan
 Głównym celem augmentacji jest sztuczne zwiększenie różnorodności danych uczących. Polega ona na stosowaniu podczas uczenia losowych przekształceń zdjęć, zarówno geometrycznych, jak i~barwnych. Pozwala to ograniczać przeuczenie, które jest szczególnie groźne przy niewielkich zbiorach danych. Augmentację stosowano wyłącznie do zbiorów uczących.
 
 \subsubsection*{Dane klasyfikatora przesiewowego}
-Przy uczeniu klasyfikatora przesiewowego stosowano odbicie poziome (z~prawdopodobieństwem 0,5), przekształcenie afiniczne z~obrotem o~kąt z~przedziału $\pm 12^\circ$, zmianą skali o~$\pm 10\%$ i~przesunięciem o~co najwyżej 4\% (0,7), losową korekcję gamma albo zmianę jasności i~kontrastu o~$\pm 20\%$ (0,7), niewielkie zmiany odcienia i~nasycenia (0,3) oraz kompresję JPEG o~jakości 60-95 (0,2), symulującą zdjęcia przesyłane z~innych ośrodków. Podobnie jak w~klasyfikatorze stadium nie stosowano odbicia pionowego.
+Przy uczeniu klasyfikatora przesiewowego stosowano odbicie poziome (z~prawdopodobieństwem 0,5), przekształcenie afiniczne z~obrotem o~kąt z~przedziału $\pm 12^\circ$, zmianą skali o~$\pm 10\%$ i~przesunięciem o~co najwyżej 4\% (0,7), losową korekcję gamma albo zmianę jasności i~kontrastu o~$\pm 20\%$ (0,7), niewielkie zmiany odcienia i~nasycenia (0,3) oraz kompresję JPEG o~jakości 60--95 (0,2), symulującą zdjęcia przesyłane z~innych ośrodków. Podobnie jak w~klasyfikatorze stadium nie stosowano odbicia pionowego.
 
 \subsubsection*{Dane klasyfikatora stadium}
 Ze względu na niewielką liczbę zdjęć z~oznaczonym stadium jaskry zastosowano kilka technik augmentacji danych. Każde zdjęcie trafiało w~kolejnych epokach do sieci w~nieco innej postaci, dzięki czemu ograniczano przeuczenie. Augmentację stosowano wyłącznie do zbioru uczącego.
@@ -1340,7 +1340,7 @@ Oba warianty potoku korzystają z~tego samego modelu segmentacji naczyń. Wyznac
 Model uczono na 1042 zdjęciach z~ośmiu zbiorów z~ręcznie oznaczonymi naczyniami: FIVES (800 zdjęć)~\cite{jin2022fives}, TREND (72)~\cite{popovic2021trend}, HRF (45)~\cite{budai2013hrf}, RETA (35)~\cite{lyu2022reta}, CHASE\_DB1 (28)~\cite{fraz2012chase}, LES-AV (22)~\cite{orlando2018lesav}, DRIVE (20)~\cite{staal2004drive} i~STARE (20)~\cite{hoover2000stare}. Zdjęcia podzielono według pacjentów na zbiory uczący, walidacyjny i~testowy w~proporcjach 70\%, 15\% i~15\%, warstwowo względem zbioru źródłowego. W~zbiorach CHASE\_DB1 i~STARE dostępne są oznaczenia drugiego eksperta, które wykorzystano do oszacowania zgodności między ekspertami (podrozdział~\ref{section:wyniki_naczynia}).
 
 \subsection*{Przygotowanie zdjęć}
-Szerokość zdjęć w~wykorzystanych zbiorach wynosi od 565 do około 3500 pikseli, a~grubość naczyń w~pikselach zmienia się proporcjonalnie. Dlatego każde zdjęcie przycinano do pola widzenia, czyli oświetlonego przez funduskamerę obszaru siatkówki, i~skalowano tak, aby jego średnica wynosiła 1536 pikseli. Jeżeli zbiór nie zawierał maski pola widzenia, wyznaczano ją na podstawie kanału czerwonego. Za pole widzenia uznawano największy spójny obszar jaśniejszy od tła o~co najmniej 20 poziomów jasności (w~skali 0-255), przy czym jasność tła przyjmowano jako medianę pikseli z~narożników zdjęcia. Próg zależny od tła zastosowano, ponieważ w~części zbiorów tło jest szare, a~nie czarne, i~próg stały obejmował całe zdjęcie.
+Szerokość zdjęć w~wykorzystanych zbiorach wynosi od 565 do około 3500 pikseli, a~grubość naczyń w~pikselach zmienia się proporcjonalnie. Dlatego każde zdjęcie przycinano do pola widzenia, czyli oświetlonego przez funduskamerę obszaru siatkówki, i~skalowano tak, aby jego średnica wynosiła 1536 pikseli. Jeżeli zbiór nie zawierał maski pola widzenia, wyznaczano ją na podstawie kanału czerwonego. Za pole widzenia uznawano największy spójny obszar jaśniejszy od tła o~co najmniej 20 poziomów jasności (w~skali 0--255), przy czym jasność tła przyjmowano jako medianę pikseli z~narożników zdjęcia. Próg zależny od tła zastosowano, ponieważ w~części zbiorów tło jest szare, a~nie czarne, i~próg stały obejmował całe zdjęcie.
 
 \subsection*{Architektura sieci}
 Naczynia segmentuje sieć U-Net~\cite{ronneberger2015} z~enkoderem EfficientNet-B4~\cite{tan2019efficientnet}, którego wagi zainicjowano wagami uczonymi na zbiorze ImageNet~\cite{deng2009}. Sieć ma jedno wyjście, które po przekształceniu funkcją sigmoidalną daje prawdopodobieństwo, że dany piksel należy do naczynia.
@@ -1355,12 +1355,12 @@ gdzie $L_{BCE}$ to binarna entropia krzyżowa liczona dla każdego piksela, a~$L
 Aby strata była różniczkowalna, szkielet wyznaczano w~wersji ciągłej, przez dziesięciokrotne powtórzenie miękkiej erozji i~dylatacji, realizowanych operacjami minimum i~maksimum w~oknie $3 \times 3$ piksele~\cite{shit2021cldice}. Składniki $L_{Dice}$ i~$L_{clDice}$ liczono wyłącznie w~obrębie pola widzenia.
 
 \subsection*{Uczenie}
-W~każdej epoce z~każdego zdjęcia uczącego losowano osiem fragmentów o~rozmiarze $768 \times 768$ pikseli. Środek 90\% fragmentów wybierano spośród pikseli pola widzenia, a~pozostałych 10\% z~całego zdjęcia, tak aby model uczył się również obszaru poza okiem. Do fragmentów stosowano augmentację: odbicia poziome i~pionowe oraz obrót o~$90^\circ$ (każde z~prawdopodobieństwem 0,5), przekształcenie afiniczne z~obrotem o~kąt z~przedziału $\pm 30^\circ$ i~zmianą skali w~zakresie 0,8-1,25 (0,7), jedno z~przekształceń jasności: wyrównanie histogramu metodą CLAHE~\cite{zuiderveld1994clahe}, korekcję gamma albo zmianę jasności i~kontrastu o~$\pm 25\%$ (0,8), zmianę odcienia i~nasycenia (0,4), rozmycie gaussowskie albo szum (0,3) oraz kompresję JPEG o~jakości 60-95 (0,3). W~przeciwieństwie do klasyfikatorów stosowano tu również odbicie pionowe, ponieważ segmentacja naczyń nie zależy od układu sektorów tarczy.
+W~każdej epoce z~każdego zdjęcia uczącego losowano osiem fragmentów o~rozmiarze $768 \times 768$ pikseli. Środek 90\% fragmentów wybierano spośród pikseli pola widzenia, a~pozostałych 10\% z~całego zdjęcia, tak aby model uczył się również obszaru poza okiem. Do fragmentów stosowano augmentację: odbicia poziome i~pionowe oraz obrót o~$90^\circ$ (każde z~prawdopodobieństwem 0,5), przekształcenie afiniczne z~obrotem o~kąt z~przedziału $\pm 30^\circ$ i~zmianą skali w~zakresie 0,8--1,25 (0,7), jedno z~przekształceń jasności: wyrównanie histogramu metodą CLAHE~\cite{zuiderveld1994clahe}, korekcję gamma albo zmianę jasności i~kontrastu o~$\pm 25\%$ (0,8), zmianę odcienia i~nasycenia (0,4), rozmycie gaussowskie albo szum (0,3) oraz kompresję JPEG o~jakości 60--95 (0,3). W~przeciwieństwie do klasyfikatorów stosowano tu również odbicie pionowe, ponieważ segmentacja naczyń nie zależy od układu sektorów tarczy.
 
 Sieć uczono przez 60 epok algorytmem AdamW~\cite{loshchilov2019adamw} ze współczynnikiem uczenia $3 \cdot 10^{-4}$, rozkładem wag $10^{-4}$ i~paczkami po osiem fragmentów. Współczynnik uczenia rósł liniowo przez pierwsze dwie epoki, a~następnie malał do $10^{-6}$ zgodnie z~funkcją kosinus~\cite{loshchilov2017sgdr}. Obliczenia wykonywano w~mieszanej precyzji (bfloat16). Do oceny i~zapisu modelu wykorzystywano wykładniczo uśrednione wagi sieci ze współczynnikiem 0,999~\cite{polyak1992}, które zmieniają się płynniej niż wagi z~bieżącego kroku. Model oceniano na zbiorze walidacyjnym co trzy epoki i~zachowano wersję o~najwyższej średniej współczynników Dice i~clDice, uzyskaną w~42.~epoce. Uczenie trwało około 4,3 godziny.
 
 \subsection*{Wnioskowanie}
-Zdjęcie przetwarzane jest oknem przesuwnym o~rozmiarze $768 \times 768$ pikseli z~krokiem 384 pikseli. Przewidywania z~nakładających się okien uśredniano z~wagami gaussowskimi, przypisując większą wagę środkowi okna, gdzie sieć ma pełny kontekst. Dodatkowo uśredniano przewidywania dla zdjęcia oryginalnego oraz jego odbić poziomego i~pionowego (ang. \emph{test-time augmentation}, TTA). Próg binaryzacji wybrano na zbiorze walidacyjnym spośród wartości 0,30-0,70 co 0,05, maksymalizując współczynnik Dice; najlepsza okazała się wartość 0,5. Maskę przeskalowuje się następnie do rozdzielczości oryginalnego zdjęcia.
+Zdjęcie przetwarzane jest oknem przesuwnym o~rozmiarze $768 \times 768$ pikseli z~krokiem 384 pikseli. Przewidywania z~nakładających się okien uśredniano z~wagami gaussowskimi, przypisując większą wagę środkowi okna, gdzie sieć ma pełny kontekst. Dodatkowo uśredniano przewidywania dla zdjęcia oryginalnego oraz jego odbić poziomego i~pionowego (ang. \emph{test-time augmentation}, TTA). Próg binaryzacji wybrano na zbiorze walidacyjnym spośród wartości 0,30--0,70 co 0,05, maksymalizując współczynnik Dice; najlepsza okazała się wartość 0,5. Maskę przeskalowuje się następnie do rozdzielczości oryginalnego zdjęcia.
 
 Sprawdzono również wariant ze zdjęciami skalowanymi do 2048 pikseli i~fragmentami $1024 \times 1024$ pikseli. Podniósł on współczynnik Dice na zbiorze walidacyjnym z~0,893 do 0,896, ale dwukrotnie wydłużał wnioskowanie, dlatego go nie wdrożono.
 
@@ -1513,14 +1513,14 @@ Ostateczną postać klasyfikatora przesiewowego wybrano, porównując kolejne wa
   {\footnotesize AUC liczone na zbiorach głównych bez G1020. Warianty z~transformerem DINOv2 zawierają kanał bezczerwienny i~głowice pomocnicze, bez cech klinicznych.}
 \end{table}
 
-Największy zysk dała zamiana enkodera wycinka na transformer DINOv2 (wzrost AUC z~0,922 do 0,932-0,934). Pozostałe różnice są mniejsze niż 0,01 i~mieszczą się w~zmienności losowej: zbiór walidacyjny zawiera 85 zdjęć z~jaskrą, więc błąd standardowy AUC wynosi około 0,02~\cite{hanley1982}. Dodanie cech klinicznych do sieci nie poprawiło wyniku, ponieważ sieć widzi to samo zdjęcie, z~którego cechy wyznaczono; cechy te wykorzystano wyłącznie do uzasadnienia wyniku w~raporcie. Wyłączenie G1020 nie zmieniło AUC na pozostałych zbiorach, ale zwiększyło odsetek wykrytej jaskry wczesnej z~80\% do 86\%. Model DINOv2 ViT-L/14 wybrano ze względu na najwyższy odsetek wykrytej jaskry wczesnej. Wartości tego odsetka mogą być zawyżone, ponieważ zbiór KIM nie zawiera identyfikatorów pacjentów i~zawiera zdjęcia niemal identyczne (podrozdział~\ref{section:podzial}). Wybór wariantu na podstawie zbioru walidacyjnego sprawia też, że wyniki z~tabeli są optymistyczne; niezależną ocenę przedstawiono w~podrozdziale~\ref{section:wyniki_screening}.
+Największy zysk dała zamiana enkodera wycinka na transformer DINOv2 (wzrost AUC z~0,922 do 0,932--0,934). Pozostałe różnice są mniejsze niż 0,01 i~mieszczą się w~zmienności losowej: zbiór walidacyjny zawiera 85 zdjęć z~jaskrą, więc błąd standardowy AUC wynosi około 0,02~\cite{hanley1982}. Dodanie cech klinicznych do sieci nie poprawiło wyniku, ponieważ sieć widzi to samo zdjęcie, z~którego cechy wyznaczono; cechy te wykorzystano wyłącznie do uzasadnienia wyniku w~raporcie. Wyłączenie G1020 nie zmieniło AUC na pozostałych zbiorach, ale zwiększyło odsetek wykrytej jaskry wczesnej z~80\% do 86\%. Model DINOv2 ViT-L/14 wybrano ze względu na najwyższy odsetek wykrytej jaskry wczesnej. Wartości tego odsetka mogą być zawyżone, ponieważ zbiór KIM nie zawiera identyfikatorów pacjentów i~zawiera zdjęcia niemal identyczne (podrozdział~\ref{section:podzial}). Wybór wariantu na podstawie zbioru walidacyjnego sprawia też, że wyniki z~tabeli są optymistyczne; niezależną ocenę przedstawiono w~podrozdziale~\ref{section:wyniki_screening}.
 
 \subsubsection*{Klasyfikator stadium}
 Architekturę klasyfikatora stadium wybierano w~walidacji krzyżowej opisanej w~podrozdziale~\ref{section:podzial}. Główną miarą było średnie AUC z~pięciu podziałów, a~kolejne zmiany porównywano parami z~wariantem odniesienia na tych samych zdjęciach i~podziałach. Punktem odniesienia była regresja logistyczna wykorzystująca wyłącznie cechy geometryczne (podrozdział~\ref{subsection:grading_geometria}), która osiągnęła AUC równe 0,725.
 
 W~pierwszym etapie porównano siedem sieci: SE-ResNeXt-50, EfficientNet-B0, ConvNeXt V2 Tiny, CAFormer-S18, MaxViT Tiny, EVA-02 Tiny oraz DINOv2 ViT-S/14 z~rejestrami, wszystkie na wejściu sześciokanałowym (tabela~\ref{tab:kanaly}). Najlepsze wyniki uzyskały sieci DINOv2, ConvNeXt V2 i~CAFormer.
 
-Następnie sprawdzono, czy wszystkie kanały są potrzebne. Bramka kanałowa (podrozdział~\ref{subsection:grading_budowa}) najczęściej osłabiała kanał czerwony i~maskę naczyń, dlatego porównano wariant czterokanałowy bez tych kanałów (G, B, NRR, CUP). Hipoteza ta nie potwierdziła się: usunięcie obu kanałów obniżyło AUC sieci ConvNeXt V2 o~4,4 punktu procentowego, a~komitetu DINOv2 i~ConvNeXt V2 o~1,4 punktu procentowego. Wagi bramki odchylały się od wartości neutralnej tylko o~1-7\%, dlatego nie nadają się do oceny ważności kanałów; ich rzeczywisty wkład w~decyzję mierzy dopiero ablacja (podrozdział~\ref{section:gradcam_wyniki}).
+Następnie sprawdzono, czy wszystkie kanały są potrzebne. Bramka kanałowa (podrozdział~\ref{subsection:grading_budowa}) najczęściej osłabiała kanał czerwony i~maskę naczyń, dlatego porównano wariant czterokanałowy bez tych kanałów (G, B, NRR, CUP). Hipoteza ta nie potwierdziła się: usunięcie obu kanałów obniżyło AUC sieci ConvNeXt V2 o~4,4 punktu procentowego, a~komitetu DINOv2 i~ConvNeXt V2 o~1,4 punktu procentowego. Wagi bramki odchylały się od wartości neutralnej tylko o~1--7\%, dlatego nie nadają się do oceny ważności kanałów; ich rzeczywisty wkład w~decyzję mierzy dopiero ablacja (podrozdział~\ref{section:gradcam_wyniki}).
 
 Dla wybranych sieci sprawdzono również wpływ rozdzielczości wycinka. Zwiększenie jej z~$224 \times 224$ do $384 \times 384$ pikseli poprawiło wyniki sieci splotowych (ConvNeXt V2 o~1,8, a~EfficientNet-B0 o~1,7 punktu procentowego), ale pogorszyło wynik transformera DINOv2 o~2,2 punktu procentowego. Dlatego każda z~sieci komitetu przetwarza wycinek w~innej rozdzielczości. Wyniki ostatecznych kandydatów, uczonych na etykietach według skali Hodappa, zestawiono w~tabeli~\ref{tab:kandydaci_stadium}.
 
@@ -1592,7 +1592,7 @@ Ponieważ klasy są zrównoważone, przyjęto domyślny próg decyzyjny 0,5 (pod
 
 
 \subsection{Redukcja przeuczenia - Mateusz Dobry, Antoni Naczke}\label{subsection:przeuczenie}
-Sieci splotowe EfficientNet szybko dopasowywały się do danych uczących: najwyższy wynik na zbiorze walidacyjnym osiągały w~4.-6. epoce, po czym wynik spadał. Transformery DINOv2 osiągały najlepszy wynik później, w~wersji ViT-L/14 w~6.-9. epoce, a~w~wersji ViT-B/14 w~12.-19. epoce. Przeuczenie ograniczano kilkoma metodami jednocześnie:
+Sieci splotowe EfficientNet szybko dopasowywały się do danych uczących: najwyższy wynik na zbiorze walidacyjnym osiągały w~4.--6. epoce, po czym wynik spadał. Transformery DINOv2 osiągały najlepszy wynik później, w~wersji ViT-L/14 w~6.--9. epoce, a~w~wersji ViT-B/14 w~12.--19. epoce. Przeuczenie ograniczano kilkoma metodami jednocześnie:
 \begin{itemize}
   \item augmentacją danych (podrozdział~\ref{section:augmentacja}),
   \item mniejszym współczynnikiem uczenia enkoderów niż głowic,
@@ -1611,7 +1611,7 @@ Z~powodu małego zbioru uczącego ryzyko przeuczenia w~klasyfikatorze stadium by
   \item ograniczenie bramki kanałowej do zmiany wagi kanału o~co najwyżej 35\%,
   \item wybór epoki o~najwyższym AUC na zbiorze walidacyjnym i~wczesne zatrzymanie po 8 epokach bez poprawy.
 \end{itemize}
-Komitet uśredniający dziesięć modeli (podrozdział~\ref{subsection:grading_komitet}) dodatkowo zmniejsza zależność wyniku od losowych błędów pojedynczego modelu. Wczesne zatrzymanie okazało się nieodpowiednie dla modeli bazowych ViT-L porównywanych w~podrozdziale~\ref{subsection:porownanie_architektur}: przez pierwsze 10-20 epok AUC walidacji utrzymywało się na stałym poziomie, a~następnie gwałtownie rosło, dlatego modele te uczono przez pełne 100 epok, wybierając najlepszą epokę na zbiorze walidacyjnym.
+Komitet uśredniający dziesięć modeli (podrozdział~\ref{subsection:grading_komitet}) dodatkowo zmniejsza zależność wyniku od losowych błędów pojedynczego modelu. Wczesne zatrzymanie okazało się nieodpowiednie dla modeli bazowych ViT-L porównywanych w~podrozdziale~\ref{subsection:porownanie_architektur}: przez pierwsze 10--20 epok AUC walidacji utrzymywało się na stałym poziomie, a~następnie gwałtownie rosło, dlatego modele te uczono przez pełne 100 epok, wybierając najlepszą epokę na zbiorze walidacyjnym.
 
 \section{Implementacja map aktywacji}\label{section:gradcam_impl}
 W~niniejszym podrozdziale opisano sposób wyznaczania map aktywacji wykorzystywanych w~module wyjaśnialności, którego rolę w~potoku przedstawiono w~podrozdziale~\ref{section:architektura}.
@@ -1730,7 +1730,7 @@ Wszystkie trzy składniki straty na zbiorze uczącym maleją przez cały czas uc
 
 Straty na zbiorze walidacyjnym maleją gwałtownie w~pierwszych kilku epokach, a~następnie stabilizują się na poziomie ok. 1,0 dla straty lokalizacji, ok. 0,4 dla straty klasyfikacji i~ok. 1,0 dla straty DFL. Utrzymują się na tym poziomie, z~niewielkimi wahaniami, aż do końca uczenia. Nie obserwuje się wzrostu straty walidacyjnej przy dalszym spadku straty uczącej, który byłby typowym objawem przeuczenia. Rosnąca różnica między stratą uczącą a~walidacyjną w~drugiej połowie uczenia wskazuje jednak, że dalsze wydłużanie uczenia nie przyniosłoby już istotnej poprawy jakości na nowych danych.
 
-Miary jakości detekcji szybko osiągają wysokie wartości. Precyzja i~czułość przekraczają 0,9 już po kilku pierwszych epokach, a~od ok. 10.~epoki utrzymują się w~okolicach 0,97-0,98. Podobnie zachowuje się miara mAP@50, która od ok. 10.~epoki pozostaje na stałym poziomie ok. 0,98. Wolniej rośnie miara mAP@50-95, która stabilizuje się w~okolicach 0,72-0,74. Oznacza to, że model bardzo szybko nauczył się wskazywać położenie tarczy nerwu wzrokowego, a~dalsze epoki poprawiały głównie dokładność dopasowania granic ramki.
+Miary jakości detekcji szybko osiągają wysokie wartości. Precyzja i~czułość przekraczają 0,9 już po kilku pierwszych epokach, a~od ok. 10.~epoki utrzymują się w~okolicach 0,97--0,98. Podobnie zachowuje się miara mAP@50, która od ok. 10.~epoki pozostaje na stałym poziomie ok. 0,98. Wolniej rośnie miara mAP@50-95, która stabilizuje się w~okolicach 0,72--0,74. Oznacza to, że model bardzo szybko nauczył się wskazywać położenie tarczy nerwu wzrokowego, a~dalsze epoki poprawiały głównie dokładność dopasowania granic ramki.
 
 \subsection{Wyniki na zbiorze testowym - Amila Amarasekara}
 
@@ -1880,7 +1880,7 @@ Wyniki przedstawione poniżej uzyskano na zbiorze walidacyjnym, który posłuży
     Chákṣu (28 zdjęć) & główny & 1,000 \\
     HRF & główny & 1,000 \\
     KIM (wycinki tarczy) & pomocniczy & 0,968 \\
-    GLEAM (zdjęcia SLO) & pomocniczy & 0,81-0,83 \\
+    GLEAM (zdjęcia SLO) & pomocniczy & 0,81--0,83 \\
     G1020 (cały zbiór, poza uczeniem) & - & 0,54 \\
     \bottomrule
   \end{tabular}
@@ -1889,7 +1889,7 @@ Wyniki przedstawione poniżej uzyskano na zbiorze walidacyjnym, który posłuży
   {\footnotesize Dla HRF oba modele składowe rozdzieliły klasy bezbłędnie, przy bardzo małej liczbie zdjęć walidacyjnych. Dla GLEAM i~G1020 podano zakres wyników obu modeli składowych.}
 \end{table}
 
-Najsłabszy wynik spośród zbiorów głównych klasyfikator uzyskał na zbiorze ORIGA (0,844). Ten sam zbiór odpowiadał za większość przeoczeń wariantu z~modelem bazowym (podrozdział~\ref{section:bledy}), co sugeruje, że trudność wynika z~samych danych, a~nie z~wyboru enkodera. Na wycinkach KIM klasyfikator rozpoznał jako jaskrę 88-93\% oczu z~jaskrą wczesną i~wszystkie oczy z~jaskrą zaawansowaną, ale jednocześnie 24-29\% oczu zdrowych. Próg dobrano na zbiorach głównych, a~wycinki KIM różnią się od pełnych zdjęć, dlatego może być dla nich zbyt niski. Na zdjęciach SLO ze zbioru GLEAM wynik (AUC 0,81-0,83) jest wyraźnie niższy niż na zdjęciach barwnych, co jest zgodne z~ograniczeniem systemu do zdjęć barwnych. Wynik na zbiorze G1020 omówiono w~podrozdziale~\ref{section:zbiory}.
+Najsłabszy wynik spośród zbiorów głównych klasyfikator uzyskał na zbiorze ORIGA (0,844). Ten sam zbiór odpowiadał za większość przeoczeń wariantu z~modelem bazowym (podrozdział~\ref{section:bledy}), co sugeruje, że trudność wynika z~samych danych, a~nie z~wyboru enkodera. Na wycinkach KIM klasyfikator rozpoznał jako jaskrę 88--93\% oczu z~jaskrą wczesną i~wszystkie oczy z~jaskrą zaawansowaną, ale jednocześnie 24--29\% oczu zdrowych. Próg dobrano na zbiorach głównych, a~wycinki KIM różnią się od pełnych zdjęć, dlatego może być dla nich zbyt niski. Na zdjęciach SLO ze zbioru GLEAM wynik (AUC 0,81--0,83) jest wyraźnie niższy niż na zdjęciach barwnych, co jest zgodne z~ograniczeniem systemu do zdjęć barwnych. Wynik na zbiorze G1020 omówiono w~podrozdziale~\ref{section:zbiory}.
 
 \textcolor{red}{\textit{Do uzupełnienia po obliczeniach: wynik klasyfikatora na zbiorze testowym (AUC, czułość i~swoistość przy progu 0,358, wyniki dla poszczególnych zbiorów).}}
 
@@ -1904,12 +1904,12 @@ Klasyfikator stadium został oceniony w walidacji krzyżowej na 887 zdjęciach z
     \toprule
     Zbiór & N (wcz./zaaw.) & AUC & Czułość zaaw. & Swoistość \\
     \midrule
-    Walidacja krzyżowa & 431/456 & 0,927 (0,909-0,945) & 87,9\% & 84,7\% \\
-    \quad KIM & 289/336 & 0,946 (0,925-0,966) & 94,0\% & 85,8\% \\
-    \quad GRAPE & 142/120 & 0,833 (0,770-0,886) & 70,8\% & 82,4\% \\
-    PAPILA & 50/36 & 0,839 (0,730-0,933) & 47,2\% & 90,0\% \\
-    GAMMA & 26/24 & 0,843 (0,712-0,941) & 54,2\% & 100\% \\
-    PAPILA i~GAMMA & 76/60 & 0,827 (0,747-0,899) & 50,0\% & 93,4\% \\
+    Walidacja krzyżowa & 431/456 & 0,927 (0,909--0,945) & 87,9\% & 84,7\% \\
+    \quad KIM & 289/336 & 0,946 (0,925--0,966) & 94,0\% & 85,8\% \\
+    \quad GRAPE & 142/120 & 0,833 (0,770--0,886) & 70,8\% & 82,4\% \\
+    PAPILA & 50/36 & 0,839 (0,730--0,933) & 47,2\% & 90,0\% \\
+    GAMMA & 26/24 & 0,843 (0,712--0,941) & 54,2\% & 100\% \\
+    PAPILA i~GAMMA & 76/60 & 0,827 (0,747--0,899) & 50,0\% & 93,4\% \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1918,7 +1918,7 @@ Klasyfikator stadium został oceniony w walidacji krzyżowej na 887 zdjęciach z
 W~walidacji krzyżowej komitet osiągnął AUC równe 0,927, przy czym wyraźnie wyższe dla zbioru KIM (0,946) niż dla zbioru GRAPE (0,833). Różnica ta wynika przede wszystkim z~oczu o~MD bliskim progu $-6$~dB, których etykiety są niepewne: dla oczu o~MD odległym od progu o~co najmniej 3~dB AUC wynosi 0,935, czyli tyle samo co dla zbioru KIM (podrozdział~\ref{section:bledy}). Średnie AUC komitetu z~pięciu podziałów walidacji krzyżowej wyniosło 0,927~$\pm$~0,020 (od 0,896 do 0,949), a~trafność zrównoważona 86,4~$\pm$~3,5\% (od 82,2\% do 90,0\%). Dla pojedynczych sieci AUC wyniosło 0,917~$\pm$~0,023 (DINOv2) i~0,926~$\pm$~0,018 (ConvNeXt V2). Różnice między komitetem a~pojedynczymi sieciami są więc mniejsze niż zmienność między podziałami, a~w~dwóch z~pięciu podziałów sieć ConvNeXt V2 miała nieznacznie wyższe AUC niż komitet. Przewaga komitetu polega głównie na wyższej trafności zrównoważonej i~swoistości.
 
 \subsection{Zbiory zewnętrzne}
-Na zbiorach zewnętrznych AUC osiągnęło poziom 0,83-0,84. Wynik ten nie pokazuje jednak rozbieżności w~skuteczności klasyfikowania poszczególnych stadiów: czułość dla zaawansowanej jaskry wynosi około 50\% przy swoistości wynoszącej 90-100\%. Klasyfikator stadium na zdjęciach ze zbiorów zewnętrznych zwraca niższe prawdopodobieństwo stadium zaawansowanego, przez co zaniża stadium, klasyfikując część oczu z~jaskrą zaawansowaną jako wczesną. Obie sieci komitetu zachowują się przy tym odmiennie: DINOv2 rozpoznał stadium zaawansowane u~83\% oczu zbioru PAPILA i~u~33\% oczu zbioru GAMMA, a~ConvNeXt V2 odpowiednio u~36\% i~63\%. Komitet łagodzi te różnice.
+Na zbiorach zewnętrznych AUC osiągnęło poziom 0,83--0,84. Wynik ten nie pokazuje jednak rozbieżności w~skuteczności klasyfikowania poszczególnych stadiów: czułość dla zaawansowanej jaskry wynosi około 50\% przy swoistości wynoszącej 90--100\%. Klasyfikator stadium na zdjęciach ze zbiorów zewnętrznych zwraca niższe prawdopodobieństwo stadium zaawansowanego, przez co zaniża stadium, klasyfikując część oczu z~jaskrą zaawansowaną jako wczesną. Obie sieci komitetu zachowują się przy tym odmiennie: DINOv2 rozpoznał stadium zaawansowane u~83\% oczu zbioru PAPILA i~u~33\% oczu zbioru GAMMA, a~ConvNeXt V2 odpowiednio u~36\% i~63\%. Komitet łagodzi te różnice.
 
 \subsection{Badanie ablacyjne}\label{subsection:wyniki_ablacja}
 W~celu oceny wkładu poszczególnych elementów wejścia porównano model końcowy z~jego wariantami bez poszczególnych informacji. W~badaniach zachowano te same zdjęcia, ich podział oraz etykiety. Wyniki zestawiono w~tabelach~\ref{tab:ablacja} i~\ref{tab:ablacja_decyzje}.
@@ -1960,7 +1960,7 @@ Badanie to wykazało porównywalne wyniki modelu korzystającego wyłącznie z~o
 
 Test cech geometrycznych wykazał ciekawą zależność. Pomimo tego, że cechy te same niosą informację o~stadium (AUC 0,725), w~modelu końcowym są one nadmiarowe względem masek tarczy i~kielicha. Model wyuczony bez tych cech osiągnął w~walidacji krzyżowej AUC wyższe o~1,0~punktu procentowego, zarazem tracąc 2,8~punktu procentowego na danych zewnętrznych (0,799 wobec 0,827). Różnice są więc niewielkie i~mają przeciwny kierunek na danych wewnętrznych i~zewnętrznych. Cechy pozostawiono w~modelu końcowym, ponieważ raport przedstawia je lekarzowi jako interpretowalne biomarkery, a~ich usunięcie nie poprawiało wyników na zbiorach zewnętrznych.
 
-Wyuczone wagi bramki kanałowej (podrozdział~\ref{subsection:grading_budowa}) zestawiono w~tabeli~\ref{tab:se_wagi}. Średnie wagi mieszczą się w~przedziale 0,95-1,07, a~więc bramka nie wykorzystuje w~pełni możliwego zakresu. Jedyną zależnością powtarzającą się we wszystkich podziałach i~w~obu sieciach jest lekkie wzmocnienie kanału niebieskiego (o~6-7\%) i~osłabienie zielonego (o~5\%).
+Wyuczone wagi bramki kanałowej (podrozdział~\ref{subsection:grading_budowa}) zestawiono w~tabeli~\ref{tab:se_wagi}. Średnie wagi mieszczą się w~przedziale 0,95--1,07, a~więc bramka nie wykorzystuje w~pełni możliwego zakresu. Jedyną zależnością powtarzającą się we wszystkich podziałach i~w~obu sieciach jest lekkie wzmocnienie kanału niebieskiego (o~6--7\%) i~osłabienie zielonego (o~5\%).
 
 \begin{table}[H]
   \centering
@@ -2087,23 +2087,7 @@ Błędy oceny stadium mają różny kierunek w~zależności od zbioru (tabela~\r
 \end{table}
 
 \subsubsection*{Ocena stadium w~systemie końcowym}
-W~systemie końcowym kierunek błędów oceny stadium również zależy od zbioru. W~walidacji krzyżowej na zbiorze KIM klasyfikator częściej zawyżał stadium (41 z~289 oczu z~jaskrą wczesną zaliczył do zaawansowanej, a~20 z~336 oczu z~jaskrą zaawansowaną do wczesnej), na zbiorze GRAPE częściej je zaniżał (odpowiednio 25 z~142 i~35 z~120), a~na zbiorze GAMMA wyłącznie zaniżał: 11 z~24 oczu z~jaskrą zaawansowaną otrzymało stadium wczesne, a~żadne oko z~jaskrą wczesną nie zostało uznane za zaawansowane (tabela~\ref{tab:bledy_system}). Podobnie jak w~wariancie z~modelem bazowym, granica stadiów jest więc różnie położona w~różnych ośrodkach (podrozdział~\ref{section:wyniki_grading}, rysunek~\ref{fig:prog}). W~odróżnieniu od niego system końcowy nie uznał żadnego oka z~jaskrą zaawansowaną za zdrowe, a~wszystkie jego błędy na zbiorze GAMMA dotyczyły klas sąsiednich.
-
-\begin{table}[H]
-  \centering
-  \caption{Macierz pomyłek systemu końcowego na zbiorze GAMMA (wiersze: klasa rzeczywista, kolumny: klasa przewidziana)}
-  \label{tab:bledy_system}
-  \begin{tabular}{@{}lccc@{}}
-    \toprule
-    Klasa rzeczywista & Zdrowe & Wczesna & Zaaw. \\
-    \midrule
-    Zdrowe       & 47 & 3  & 0  \\
-    Wczesna      & 2  & 24 & 0  \\
-    Zaawansowana & 0  & 11 & 13 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
+W~systemie końcowym kierunek błędów oceny stadium również zależy od zbioru. W~walidacji krzyżowej na zbiorze KIM klasyfikator częściej zawyżał stadium (41 z~289 oczu z~jaskrą wczesną zaliczył do zaawansowanej, a~20 z~336 oczu z~jaskrą zaawansowaną do wczesnej), na zbiorze GRAPE częściej je zaniżał (odpowiednio 25 z~142 i~35 z~120), a~na zbiorze GAMMA wyłącznie zaniżał: 11 z~24 oczu z~jaskrą zaawansowaną otrzymało stadium wczesne, a~żadne oko z~jaskrą wczesną nie zostało uznane za zaawansowane (rysunek~\ref{fig:macierz_system_gamma}). Podobnie jak w~wariancie z~modelem bazowym, granica stadiów jest więc różnie położona w~różnych ośrodkach (podrozdział~\ref{section:wyniki_grading}, rysunek~\ref{fig:prog}). W~odróżnieniu od niego system końcowy nie uznał żadnego oka z~jaskrą zaawansowaną za zdrowe, a~wszystkie jego błędy na zbiorze GAMMA dotyczyły klas sąsiednich.
 Pozostałe błędy systemu końcowego na zbiorze GAMMA dotyczyły granicy między okiem zdrowym a~jaskrą wczesną: trzy oczy zdrowe zakwalifikowano jako jaskrę wczesną, przy prawdopodobieństwie jaskry od 0,48 do 0,62, a~dwa oczy z~jaskrą wczesną uznano za zdrowe (prawdopodobieństwo jaskry 0,08 i~0,26).
 
 Błędów oceny stadium nie da się usunąć zmianą progu etapu drugiego. Oczy z~jaskrą zaawansowaną zaliczone do stadium wczesnego otrzymały prawdopodobieństwo stadium zaawansowanego od 0,03 do 0,48, czyli w~tym samym zakresie co poprawnie rozpoznane oczy z~jaskrą wczesną (od 0,02 do 0,45). Na przykład obniżenie progu do 0,30 przeniosłoby do klasy zaawansowanej cztery z~tych oczu, ale jednocześnie cztery oczy z~jaskrą wczesną. Dla klasyfikatora przypadki te wyglądają więc jak jaskra wczesna, co jest zgodne z~tym, że granica stadiów wynika z~badania pola widzenia, a~nie z~wyglądu tarczy (podrozdział~\ref{subsection:stadia}).
@@ -2214,7 +2198,7 @@ Testy poprawności map systemu końcowego wykonano na zbiorze GAMMA: dla klasyfi
   \end{tabular}
 \end{table}
 
-Po wylosowaniu wag mapy klasyfikatora stadium tracą podobieństwo do map sieci wyuczonych (mediana korelacji od $-0{,}07$ do 0,05 wobec 0,53-0,59 dla dwóch wyuczonych modeli), co oznacza, że odzwierciedlają wiedzę modelu, a~nie wyłącznie strukturę obrazu. W~4 z~50 przypadków mapa po wylosowaniu wag była zerowa, przez co korelacji nie można było wyznaczyć; mediany dla sieci DINOv2 i~mapy wspólnej obliczono więc z~46 zdjęć. Mapa gałęzi klasyfikatora przesiewowego analizującej całe zdjęcie zachowuje słabe podobieństwo także przy losowych wagach (0,22), co jest znaną właściwością sieci splotowych reagujących na krawędzie i~jasne obszary obrazu~\cite{adebayo2018}, jednak jest ono znacznie mniejsze niż między dwoma wyuczonymi modelami (0,74).
+Po wylosowaniu wag mapy klasyfikatora stadium tracą podobieństwo do map sieci wyuczonych (mediana korelacji od $-0{,}07$ do 0,05 wobec 0,53--0,59 dla dwóch wyuczonych modeli), co oznacza, że odzwierciedlają wiedzę modelu, a~nie wyłącznie strukturę obrazu. W~4 z~50 przypadków mapa po wylosowaniu wag była zerowa, przez co korelacji nie można było wyznaczyć; mediany dla sieci DINOv2 i~mapy wspólnej obliczono więc z~46 zdjęć. Mapa gałęzi klasyfikatora przesiewowego analizującej całe zdjęcie zachowuje słabe podobieństwo także przy losowych wagach (0,22), co jest znaną właściwością sieci splotowych reagujących na krawędzie i~jasne obszary obrazu~\cite{adebayo2018}, jednak jest ono znacznie mniejsze niż między dwoma wyuczonymi modelami (0,74).
 
 Przykłady przedstawiono na rysunku~\ref{fig:losowe_wagi}. Mapy sieci wyuczonych wskazują ograniczone obszary, natomiast po wylosowaniu wag mapa obejmuje niemal równomiernie całe otoczenie tarczy, a~najniższe wartości przypadają na samą tarczę. Pokazane przykłady obejmują zakres korelacji od $-0{,}03$ do 0,36, czyli także przypadki o~podobieństwie wyższym niż typowe (mediana 0,05).
 
@@ -3024,23 +3008,23 @@ Wydajność serwera zmierzono dwoma sposobami. Pierwszym były wywołania wdroż
     Miara & Wartość \\
     \midrule
     \multicolumn{2}{@{}l}{\textit{Zimny start}} \\
-    pierwsze żądanie \texttt{GET /health} do wyłączonego serwera (dwa pomiary) & 26,8-28,3~s \\
+    pierwsze żądanie \texttt{GET /health} do wyłączonego serwera (dwa pomiary) & 26,8--28,3~s \\
     wczytanie wag 15 sieci na GPU (pomiar w~kontenerze) & 21,4~s \\
     pierwsza analiza po wczytaniu modeli (w~kontenerze / przez API) & 4,9 / 5,2~s \\
     \midrule
     \multicolumn{2}{@{}l}{\textit{Działający serwer, pomiar przez API (9 zdjęć, po 3 próby)}} \\
-    \texttt{GET /health} & 0,21-0,23~s \\
-    oko zdrowe (zdjęcia nr~1-3): czas analizy & 1,96-2,16~s (śr. 2,03~s) \\
-    \quad czas całkowity & 2,27-2,76~s (śr. 2,40~s) \\
-    jaskra wczesna (zdjęcia nr~4-6): czas analizy & 2,73-2,77~s (śr. 2,74~s) \\
-    \quad czas całkowity & 3,03-3,06~s (śr. 3,05~s) \\
-    jaskra zaawansowana (zdjęcia nr~7-9): czas analizy & 2,74-2,81~s (śr. 2,76~s) \\
-    \quad czas całkowity & 3,04-3,12~s (śr. 3,07~s) \\
-    rozmiar odpowiedzi z~obrazami (zdrowe / wczesna / zaawansowana) & 165-419 / 167-228 / 164-250~KB \\
-    rozmiar odpowiedzi bez obrazów (zdrowe / jaskra) & 2,4 / 4,0-4,4~KB \\
+    \texttt{GET /health} & 0,21--0,23~s \\
+    oko zdrowe (zdjęcia nr~1--3): czas analizy & 1,96--2,16~s (śr. 2,03~s) \\
+    \quad czas całkowity & 2,27--2,76~s (śr. 2,40~s) \\
+    jaskra wczesna (zdjęcia nr~4--6): czas analizy & 2,73--2,77~s (śr. 2,74~s) \\
+    \quad czas całkowity & 3,03--3,06~s (śr. 3,05~s) \\
+    jaskra zaawansowana (zdjęcia nr~7--9): czas analizy & 2,74--2,81~s (śr. 2,76~s) \\
+    \quad czas całkowity & 3,04--3,12~s (śr. 3,07~s) \\
+    rozmiar odpowiedzi z~obrazami (zdrowe / wczesna / zaawansowana) & 165--419 / 167--228 / 164--250~KB \\
+    rozmiar odpowiedzi bez obrazów (zdrowe / jaskra) & 2,4 / 4,0--4,4~KB \\
     \midrule
     \multicolumn{2}{@{}l}{\textit{Pomiar w~kontenerze (5 analiz zdjęcia nr~7)}} \\
-    średni czas analizy (min.-maks.) & 2,88~s (2,79-2,94~s) \\
+    średni czas analizy (min.-maks.) & 2,88~s (2,79--2,94~s) \\
     pamięć GPU po wczytaniu modeli & 3,5~GB \\
     szczytowe zużycie pamięci GPU podczas analizy & 4,9~GB (33,7\%) \\
     pamięć operacyjna po wczytaniu modeli / szczytowo & 5,2 / 6,4~GB \\
@@ -3048,9 +3032,9 @@ Wydajność serwera zmierzono dwoma sposobami. Pierwszym były wywołania wdroż
   \end{tabularx}
 \end{table}
 
-Na działającym serwerze analiza zdjęcia z~jaskrą trwa około 2,75~s niezależnie od stadium, a~zdjęcia oka zdrowego około 2,0~s, ponieważ dla oka zdrowego potok nie wykonuje klasyfikacji stadium ani jej map aktywacji. Spośród zdjęć oka zdrowego najdłużej (2,15~s) analizowane było zdjęcie nr~1, większe od pozostałych. Czasy analizy w~seriach trzech prób tego samego zdjęcia różniły się najwyżej o~0,03~s, a~pomiar w~kontenerze dał wartości zbliżone do odczytanych z~odpowiedzi API. Czas widziany przez użytkownika jest dłuższy o~około 0,3~s potrzebne na przesłanie zdjęcia i~odpowiedzi, a~dla zdjęcia nr~1, którego plik i~odpowiedź są największe, o~około 0,45~s. Pominięcie obrazów wynikowych (\texttt{include\_images=false}) zmniejsza odpowiedź do 2,4-4,4~KB i~skraca czas całkowity o~0,01-0,2~s, najbardziej dla zdjęcia nr~1. Czas analizy rzędu 2-3~s spełnia wymaganie WN2. Pierwsza analiza po wczytaniu modeli trwa dłużej (4,9-5,2~s) ze względu na jednorazową inicjalizację bibliotek obliczeniowych na GPU.
+Na działającym serwerze analiza zdjęcia z~jaskrą trwa około 2,75~s niezależnie od stadium, a~zdjęcia oka zdrowego około 2,0~s, ponieważ dla oka zdrowego potok nie wykonuje klasyfikacji stadium ani jej map aktywacji. Spośród zdjęć oka zdrowego najdłużej (2,15~s) analizowane było zdjęcie nr~1, większe od pozostałych. Czasy analizy w~seriach trzech prób tego samego zdjęcia różniły się najwyżej o~0,03~s, a~pomiar w~kontenerze dał wartości zbliżone do odczytanych z~odpowiedzi API. Czas widziany przez użytkownika jest dłuższy o~około 0,3~s potrzebne na przesłanie zdjęcia i~odpowiedzi, a~dla zdjęcia nr~1, którego plik i~odpowiedź są największe, o~około 0,45~s. Pominięcie obrazów wynikowych (\texttt{include\_images=false}) zmniejsza odpowiedź do 2,4--4,4~KB i~skraca czas całkowity o~0,01--0,2~s, najbardziej dla zdjęcia nr~1. Czas analizy rzędu 2--3~s spełnia wymaganie WN2. Pierwsza analiza po wczytaniu modeli trwa dłużej (4,9--5,2~s) ze względu na jednorazową inicjalizację bibliotek obliczeniowych na GPU.
 
-Zimny start, czyli uruchomienie kontenera i~wczytanie modeli, trwał około 27-28~s, z~czego 21,4~s przypadało na wczytanie wag. Dzięki wysyłaniu żądania \texttt{GET /health} już przy otwarciu strony (podrozdział~\ref{subsection:frontend_api}) czas ten w~dużej mierze pokrywa się z~czasem, w~którym użytkownik wybiera zdjęcie. W~najgorszym przypadku, gdy użytkownik od razu uruchomi analizę, pierwsza odpowiedź nadchodzi po około 35~s, czyli w~granicach założonej minuty i~z~dużym zapasem względem limitu czasu żądania (240~s). Szczytowe zużycie pamięci GPU wynosi 4,9~GB, co stanowi około jednej trzeciej pamięci procesora T4. Wybrany procesor graficzny ma więc wystarczający zapas, a~użycie droższego nie skróciłoby istotnie czasu analizy, który przy obecnym poziomie około 3~s nie jest czynnikiem ograniczającym użyteczność aplikacji.
+Zimny start, czyli uruchomienie kontenera i~wczytanie modeli, trwał około 27--28~s, z~czego 21,4~s przypadało na wczytanie wag. Dzięki wysyłaniu żądania \texttt{GET /health} już przy otwarciu strony (podrozdział~\ref{subsection:frontend_api}) czas ten w~dużej mierze pokrywa się z~czasem, w~którym użytkownik wybiera zdjęcie. W~najgorszym przypadku, gdy użytkownik od razu uruchomi analizę, pierwsza odpowiedź nadchodzi po około 35~s, czyli w~granicach założonej minuty i~z~dużym zapasem względem limitu czasu żądania (240~s). Szczytowe zużycie pamięci GPU wynosi 4,9~GB, co stanowi około jednej trzeciej pamięci procesora T4. Wybrany procesor graficzny ma więc wystarczający zapas, a~użycie droższego nie skróciłoby istotnie czasu analizy, który przy obecnym poziomie około 3~s nie jest czynnikiem ograniczającym użyteczność aplikacji.
 
 Dla porównania na procesorze CPU stanowiska deweloperskiego pełna analiza zdjęcia w~testach automatycznych trwała od 31 do 43~s, czyli około 15 razy dłużej niż na procesorze graficznym. Potwierdza to zasadność wykorzystania GPU w~środowisku produkcyjnym.
 
@@ -3090,11 +3074,11 @@ We wszystkich przypadkach interfejs wyświetlił werdykt i~poziom pewności zgod
 \section{Ocena realizacji celów pracy - Mateusz Dobry, Antoni Naczke}\label{section:ocena_celow}
 Celem pracy było opracowanie systemu, który na podstawie zdjęcia dna oka rozpoznaje jaskrę i~określa jej stadium, oraz udostępnienie go w~postaci aplikacji webowej (podrozdział~\ref{section:cel}). Cel ten zrealizowano: opracowano modułowy potok diagnostyczny złożony z~detekcji obszaru tarczy, segmentacji naczyń, segmentacji tarczy i~kielicha oraz dwuetapowej klasyfikacji, a~następnie wdrożono go jako publicznie dostępną aplikację. Poniżej odniesiono się do kolejnych punktów zakresu pracy.
 
-Przegląd architektur przedstawiono w~rozdziale~\ref{chapter:teoria}. W~stosunku do pierwotnego zakresu, który obejmował splotowe sieci neuronowe, analizę rozszerzono o~transformery wizyjne i~modele bazowe. Okazało się to uzasadnione: zamiana enkodera wycinka tarczy z~sieci splotowej na transformer DINOv2 dała największy zysk spośród sprawdzonych zmian klasyfikatora przesiewowego, podnosząc AUC na zbiorze walidacyjnym z~0,922 do 0,932-0,934 (tabela~\ref{tab:ablacja_przesiew}). Opracowano i~porównano dwa warianty oceny stadium (podrozdział~\ref{section:warianty}).
+Przegląd architektur przedstawiono w~rozdziale~\ref{chapter:teoria}. W~stosunku do pierwotnego zakresu, który obejmował splotowe sieci neuronowe, analizę rozszerzono o~transformery wizyjne i~modele bazowe. Okazało się to uzasadnione: zamiana enkodera wycinka tarczy z~sieci splotowej na transformer DINOv2 dała największy zysk spośród sprawdzonych zmian klasyfikatora przesiewowego, podnosząc AUC na zbiorze walidacyjnym z~0,922 do 0,932--0,934 (tabela~\ref{tab:ablacja_przesiew}). Opracowano i~porównano dwa warianty oceny stadium (podrozdział~\ref{section:warianty}).
 
 Zebrano i~ujednolicono publiczne zbiory danych (rozdział~\ref{chapter:dane}): 3668 par zdjęcie-maska do segmentacji tarczy i~kielicha, 1042 zdjęcia z~ośmiu zbiorów do segmentacji naczyń oraz sześć zbiorów głównych i~trzy pomocnicze do uczenia klasyfikatora przesiewowego. Etykiety stadium z~różnych źródeł sprowadzono do wspólnego schematu z~progiem MD równym $-6$~dB.
 
-Wszystkie moduły potoku zaimplementowano i~oceniono na zbiorach testowych rozłącznych z~danymi uczącymi. Detektor tarczy osiągnął mAP@50 równe 98,4\% (podrozdział~\ref{section:wyniki_detekcja}), segmentacja naczyń współczynnik Dice 0,902 (podrozdział~\ref{section:wyniki_naczynia}), a~segmentacja tarczy i~kielicha współczynniki Dice 0,961 i~0,872 przy średnim błędzie vCDR równym 0,044 (podrozdział~\ref{section:wyniki_tarcza}). Wyznaczany vCDR wskazywał oczy z~dużym kielichem z~polem pod krzywą ROC równym 0,932. Klasyfikator stadium osiągnął w~walidacji krzyżowej AUC równe 0,927, a~na zbiorach zewnętrznych PAPILA i~GAMMA 0,839 i~0,843 (podrozdział~\ref{section:wyniki_grading}). Cały potok poprawnie sklasyfikował 84\% zdjęć zbioru GAMMA w~trzech klasach, przy kappie kwadratowej 0,864 (podrozdział~\ref{section:wyniki_potok}). W~odniesieniu do kryteriów z~tabeli~\ref{tab:kryteria} spełniono kryteria C1 (98,4\% wobec wymaganych 95\%), C2 (0,902 wobec 0,80), C3 (0,961, 0,872 i~0,044 wobec 0,95, 0,85 i~0,05) oraz C5 (kappa 0,864 i~trafność 84\% wobec 0,80 i~80\%), przy czym wynik C5 obarczony jest zastrzeżeniami opisanymi w~podrozdziale~\ref{section:wyniki_potok}: 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha, a~zbiór ten uwzględniano przy wyborze wariantu klasyfikatora stadium. Wariant korzystający wyłącznie z~obrazu barwnego, niezależny od masek, również przekroczył próg trafności (81\%). Spełniono także kryterium C6: mapy aktywacji obu klasyfikatorów systemu końcowego przeszły test z~losowymi wagami (mediana korelacji z~mapą sieci wyuczonej od $-0{,}15$ do 0,05 dla map klasyfikatora stadium i~gałęzi wycinka klasyfikatora przesiewowego, wobec 0,45-0,59 między dwoma wyuczonymi modelami) oraz test zasłaniania, w~którym zasłonięcie obszaru wskazanego przez mapę obniżało pewność modelu wielokrotnie bardziej niż zasłonięcie obszaru kontrolnego (podrozdział~\ref{section:gradcam_wyniki}). Jedynie mapa gałęzi klasyfikatora przesiewowego analizującej całe zdjęcie zachowywała przy losowych wagach słabe podobieństwo do mapy wyuczonej (0,22 wobec 0,74). \textcolor{red}{\textit{Do uzupełnienia (Mateusz): ocena kryterium C4 (wynik klasyfikatora przesiewowego na zbiorze testowym, podrozdział~\ref{section:wyniki_screening}).}}
+Wszystkie moduły potoku zaimplementowano i~oceniono na zbiorach testowych rozłącznych z~danymi uczącymi. Detektor tarczy osiągnął mAP@50 równe 98,4\% (podrozdział~\ref{section:wyniki_detekcja}), segmentacja naczyń współczynnik Dice 0,902 (podrozdział~\ref{section:wyniki_naczynia}), a~segmentacja tarczy i~kielicha współczynniki Dice 0,961 i~0,872 przy średnim błędzie vCDR równym 0,044 (podrozdział~\ref{section:wyniki_tarcza}). Wyznaczany vCDR wskazywał oczy z~dużym kielichem z~polem pod krzywą ROC równym 0,932. Klasyfikator stadium osiągnął w~walidacji krzyżowej AUC równe 0,927, a~na zbiorach zewnętrznych PAPILA i~GAMMA 0,839 i~0,843 (podrozdział~\ref{section:wyniki_grading}). Cały potok poprawnie sklasyfikował 84\% zdjęć zbioru GAMMA w~trzech klasach, przy kappie kwadratowej 0,864 (podrozdział~\ref{section:wyniki_potok}). W~odniesieniu do kryteriów z~tabeli~\ref{tab:kryteria} spełniono kryteria C1 (98,4\% wobec wymaganych 95\%), C2 (0,902 wobec 0,80), C3 (0,961, 0,872 i~0,044 wobec 0,95, 0,85 i~0,05) oraz C5 (kappa 0,864 i~trafność 84\% wobec 0,80 i~80\%), przy czym wynik C5 obarczony jest zastrzeżeniami opisanymi w~podrozdziale~\ref{section:wyniki_potok}: 70 ze 100 zdjęć GAMMA należało do zbioru uczącego segmentacji tarczy i~kielicha, a~zbiór ten uwzględniano przy wyborze wariantu klasyfikatora stadium. Wariant korzystający wyłącznie z~obrazu barwnego, niezależny od masek, również przekroczył próg trafności (81\%). Spełniono także kryterium C6: mapy aktywacji obu klasyfikatorów systemu końcowego przeszły test z~losowymi wagami (mediana korelacji z~mapą sieci wyuczonej od $-0{,}15$ do 0,05 dla map klasyfikatora stadium i~gałęzi wycinka klasyfikatora przesiewowego, wobec 0,45--0,59 między dwoma wyuczonymi modelami) oraz test zasłaniania, w~którym zasłonięcie obszaru wskazanego przez mapę obniżało pewność modelu wielokrotnie bardziej niż zasłonięcie obszaru kontrolnego (podrozdział~\ref{section:gradcam_wyniki}). Jedynie mapa gałęzi klasyfikatora przesiewowego analizującej całe zdjęcie zachowywała przy losowych wagach słabe podobieństwo do mapy wyuczonej (0,22 wobec 0,74). \textcolor{red}{\textit{Do uzupełnienia (Mateusz): ocena kryterium C4 (wynik klasyfikatora przesiewowego na zbiorze testowym, podrozdział~\ref{section:wyniki_screening}).}}
 
 Ocenę uzupełniono o~mapy aktywacji Grad-CAM i~LayerCAM oraz o~miary ilościowe, które pokazują, jaka część mapy przypada na kielich, rąbek i~obszar poza tarczą (podrozdział~\ref{section:gradcam_impl}). Wraz z~maskami segmentacji i~wartością vCDR pozwalają one użytkownikowi ocenić, na czym opiera się decyzja systemu.
 
@@ -3127,10 +3111,10 @@ Każdy wariant klasyfikatora przesiewowego uczono z~jednym albo dwoma ziarnami l
 Komitet sześciu sieci segmentacji tarczy i~kielicha poprawia współczynnik Dice kielicha na zbiorze testowym segmentacji tylko z~0,868 do 0,872 w~porównaniu z~pojedynczą siecią, a~jest około sześciokrotnie wolniejszy. Nie zbadano, czy ta różnica przenosi się na wynik klasyfikatorów. Komitety modeli poprawiają również oszacowanie niepewności~\cite{lakshminarayanan2017}, więc ewentualną rezygnację z~komitetu należałoby ocenić także pod tym kątem.
 
 \subsubsection*{Definicja stadium i~oszacowanie MD w~zbiorze GRAPE}
-Klasyfikator stadium uczono na zbiorach o~różnej definicji stadium. W~zbiorze KIM etykiety wynikają z~oceny struktury dna oka i~obejmują skrajne postacie choroby, natomiast w~zbiorze GRAPE wyznaczono je z~badania pola widzenia, dzięki czemu granica między klasami przebiega w~środku stadium umiarkowanego (podrozdział~\ref{section:etykiety}). Zbiór GRAPE nie zawiera przy tym wskaźnika MD, dlatego oszacowano go samodzielnie z~czułości w~punktach pola widzenia perymetru Octopus, choć próg $-6$~dB skali Hodappa odnosi się do perymetru Humphreya. Błąd tego oszacowania nie jest znany. Przesunięcie przyjętej normy wiekowej o~1,5~dB zmieniłoby klasę 25-34 oczu, a~31\% oczu zbioru GRAPE ma oszacowane MD w~odległości do 2~dB od progu. Na tych oczach skupia się większość błędów klasyfikatora (podrozdział~\ref{section:bledy}), dlatego wyniki walidacji krzyżowej dla zbioru GRAPE zależą w~dużej mierze od dokładności etykiet. Weryfikacja wymaga wartości MD z~raportu perymetru albo konsultacji etykiet granicznych z~lekarzem okulistą.
+Klasyfikator stadium uczono na zbiorach o~różnej definicji stadium. W~zbiorze KIM etykiety wynikają z~oceny struktury dna oka i~obejmują skrajne postacie choroby, natomiast w~zbiorze GRAPE wyznaczono je z~badania pola widzenia, dzięki czemu granica między klasami przebiega w~środku stadium umiarkowanego (podrozdział~\ref{section:etykiety}). Zbiór GRAPE nie zawiera przy tym wskaźnika MD, dlatego oszacowano go samodzielnie z~czułości w~punktach pola widzenia perymetru Octopus, choć próg $-6$~dB skali Hodappa odnosi się do perymetru Humphreya. Błąd tego oszacowania nie jest znany. Przesunięcie przyjętej normy wiekowej o~1,5~dB zmieniłoby klasę 25--34 oczu, a~31\% oczu zbioru GRAPE ma oszacowane MD w~odległości do 2~dB od progu. Na tych oczach skupia się większość błędów klasyfikatora (podrozdział~\ref{section:bledy}), dlatego wyniki walidacji krzyżowej dla zbioru GRAPE zależą w~dużej mierze od dokładności etykiet. Weryfikacja wymaga wartości MD z~raportu perymetru albo konsultacji etykiet granicznych z~lekarzem okulistą.
 
 \subsubsection*{Przenoszenie klasyfikatora stadium na nowe ośrodki}
-Na zbiorach PAPILA i~GAMMA klasyfikator stadium zachowuje kolejność przypadków (AUC 0,83-0,84), ale zaniża stadium: przy progu 0,5 rozpoznał stadium zaawansowane u~30 z~60 oczu (50\%, 95\% CI w~przybliżeniu od 38\% do 62\%), a~w~pełnym potoku na zbiorze GAMMA u~13 z~24 (od 35\% do 72\%). Przedziały te są szerokie, ponieważ oba zbiory zawierają łącznie tylko 60 oczu z~jaskrą zaawansowaną, dlatego różnice między wariantami rzędu kilku oczu (podrozdział~\ref{section:wyniki_grading}) nie są rozstrzygające. Niższy próg poprawiał czułość na danych zewnętrznych, jednak nie był wybierany na tych danych, aby nie dopasować go do zbioru testowego. W~zastosowaniu klinicznym próg należałoby skalibrować na danych z~docelowego ośrodka, a~skuteczność potwierdzić na większym, niezależnym zbiorze z~wynikami badania pola widzenia.
+Na zbiorach PAPILA i~GAMMA klasyfikator stadium zachowuje kolejność przypadków (AUC 0,83--0,84), ale zaniża stadium: przy progu 0,5 rozpoznał stadium zaawansowane u~30 z~60 oczu (50\%, 95\% CI w~przybliżeniu od 38\% do 62\%), a~w~pełnym potoku na zbiorze GAMMA u~13 z~24 (od 35\% do 72\%). Przedziały te są szerokie, ponieważ oba zbiory zawierają łącznie tylko 60 oczu z~jaskrą zaawansowaną, dlatego różnice między wariantami rzędu kilku oczu (podrozdział~\ref{section:wyniki_grading}) nie są rozstrzygające. Niższy próg poprawiał czułość na danych zewnętrznych, jednak nie był wybierany na tych danych, aby nie dopasować go do zbioru testowego. W~zastosowaniu klinicznym próg należałoby skalibrować na danych z~docelowego ośrodka, a~skuteczność potwierdzić na większym, niezależnym zbiorze z~wynikami badania pola widzenia.
 
 \subsubsection*{Niezależność danych przy wyborze klasyfikatora stadium}
 Wybór wariantu klasyfikatora stadium opierał się głównie na walidacji krzyżowej, ale przy niewielkich różnicach między kandydatami uwzględniano również wynik pełnego potoku na zbiorze GAMMA (podrozdział~\ref{subsection:porownanie_architektur}). Zbioru GAMMA nie można więc traktować jako w~pełni niezależnego dla tego wyboru, a~jego wyniki są w~tym zakresie optymistyczne~\cite{dwork2015holdout}. Wybór progu, epoki uczenia i~składu komitetu wykonywano natomiast wyłącznie na zbiorach walidacyjnych wydzielonych z~części uczącej każdego podziału. Część parametrów, w~tym skalę inicjalizacji kanałów masek (0,25) i~zakres wag bramki kanałowej (od 0,65 do 1,35), przyjęto heurystycznie, bez osobnego przeszukiwania, dlatego ich wpływ na wyniki nie jest znany. Weryfikacja wymagałaby oceny wybranego modelu na nowym zbiorze zewnętrznym, nieużywanym na żadnym etapie pracy.
@@ -3175,13 +3159,13 @@ Dostępny w Internecie: \url{https://www.who.int/publications/i/item/97892415165
 \bibitem{tham2014}
 Tham Y.\,C., Li X., Wong T.\,Y. i~in.:
 \emph{Global Prevalence of Glaucoma and Projections of Glaucoma Burden through 2040: A Systematic Review and Meta-Analysis},
-Ophthalmology, 2014, vol.~121, nr~11, s.~2081-2090.
+Ophthalmology, 2014, vol.~121, nr~11, s.~2081--2090.
 DOI: \url{https://doi.org/10.1016/j.ophtha.2014.05.013}.
 
 \bibitem{soh2021}
 Soh Z., Yu M., Betzler B.\,K. i~in.:
 \emph{The Global Extent of Undetected Glaucoma in Adults: A Systematic Review and Meta-Analysis},
-Ophthalmology, 2021, vol.~128, nr~10, s.~1393-1404.
+Ophthalmology, 2021, vol.~128, nr~10, s.~1393--1404.
 DOI: \url{https://doi.org/10.1016/j.ophtha.2021.04.009}.
 
 \bibitem{orlando2020refuge}
@@ -3207,13 +3191,13 @@ Zbiór danych: \url{https://gamma.grand-challenge.org/}, brak licencji [dostęp:
 \bibitem{weinreb2014}
 Weinreb R.\,N., Aung T., Medeiros F.\,A.:
 \emph{The Pathophysiology and Treatment of Glaucoma: A Review},
-JAMA, 2014, vol.~311, nr~18, s.~1901-1911.
+JAMA, 2014, vol.~311, nr~18, s.~1901--1911.
 DOI: \url{https://doi.org/10.1001/jama.2014.3192}.
 
 \bibitem{quigley2006}
 Quigley H.\,A., Broman A.\,T.:
 \emph{The Number of People with Glaucoma Worldwide in 2010 and 2020},
-British Journal of Ophthalmology, 2006, vol.~90, nr~3, s.~262-267.
+British Journal of Ophthalmology, 2006, vol.~90, nr~3, s.~262--267.
 DOI: \url{https://doi.org/10.1136/bjo.2005.081224}.
 
 \bibitem{burr2007}
@@ -3225,25 +3209,25 @@ DOI: \url{https://doi.org/10.3310/hta11410}.
 \bibitem{boverhof2025}
 Boverhof B.\,J., Corro Ramos I., Vermeer K.\,A. i~in.:
 \emph{The Cost-Effectiveness of an Artificial Intelligence-Based Population-Wide Screening Program for Primary Open-Angle Glaucoma in The Netherlands},
-Value in Health, 2025, vol.~28, nr~9, s.~1317-1326.
+Value in Health, 2025, vol.~28, nr~9, s.~1317--1326.
 DOI: \url{https://doi.org/10.1016/j.jval.2025.06.006}.
 
 \bibitem{jonas1999}
 Jonas J.\,B., Budde W.\,M., Panda-Jonas S.:
 \emph{Ophthalmoscopic Evaluation of the Optic Nerve Head},
-Survey of Ophthalmology, 1999, vol.~43, nr~4, s.~293-320.
+Survey of Ophthalmology, 1999, vol.~43, nr~4, s.~293--320.
 DOI: \url{https://doi.org/10.1016/S0039-6257(98)00049-6}.
 
 \bibitem{egs2021}
 European Glaucoma Society:
 \emph{Terminology and Guidelines for Glaucoma},
-5th Edition, British Journal of Ophthalmology, 2021, vol.~105, Suppl.~1, s.~1-169.
+5th Edition, British Journal of Ophthalmology, 2021, vol.~105, Suppl.~1, s.~1--169.
 DOI: \url{https://doi.org/10.1136/bjophthalmol-2021-egsguidelines}.
 
 \bibitem{harizman2006}
 Harizman N., Oliveira C., Chiang A. i~in.:
 \emph{The ISNT Rule: How Often Is It Preserved in Normal and Glaucomatous Eyes?},
-Journal of Glaucoma, 2006, vol.~15, nr~6, s.~480-483.
+Journal of Glaucoma, 2006, vol.~15, nr~6, s.~480--483.
 DOI: \url{https://doi.org/10.1097/01.ijg.0000212268.42606.97}.
 
 \bibitem{almazroa2015}
@@ -3260,24 +3244,24 @@ Mosby, St. Louis, 1993.
 \bibitem{mills2006}
 Mills R.\,P., Budenz D.\,L., Lee P.\,P. i~in.:
 \emph{Categorizing the Stage of Glaucoma from Pre-Diagnosis to End-Stage Disease},
-American Journal of Ophthalmology, 2006, vol.~141, nr~1, s.~24-30.
+American Journal of Ophthalmology, 2006, vol.~141, nr~1, s.~24--30.
 DOI: \url{https://doi.org/10.1016/j.ajo.2005.07.044}.
 
 \bibitem{spaeth2002}
 Spaeth G.\,L., Henderer J., Liu C. i~in.:
 \emph{The Disc Damage Likelihood Scale: Reproducibility of a New Method of Estimating the Amount of Optic Nerve Damage Caused by Glaucoma},
-Transactions of the American Ophthalmological Society, 2002, vol.~100, s.~181-186.
+Transactions of the American Ophthalmological Society, 2002, vol.~100, s.~181--186.
 Dostępny w Internecie: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC1358962/} [dostęp: 01.12.2026].
 
 \bibitem{kerrigan2000}
 Kerrigan-Baumrind L.\,A., Quigley H.\,A., Pease M.\,E. i~in.:
 \emph{Number of Ganglion Cells in Glaucoma Eyes Compared with Threshold Visual Field Tests in the Same Persons},
-Investigative Ophthalmology \& Visual Science, 2000, vol.~41, nr~3, s.~741-748.
+Investigative Ophthalmology \& Visual Science, 2000, vol.~41, nr~3, s.~741--748.
 
 \bibitem{lecun1998}
 LeCun Y., Bottou L., Bengio Y. i~in.:
 \emph{Gradient-Based Learning Applied to Document Recognition},
-Proceedings of the IEEE, 1998, vol.~86, nr~11, s.~2278-2324.
+Proceedings of the IEEE, 1998, vol.~86, nr~11, s.~2278--2324.
 DOI: \url{https://doi.org/10.1109/5.726791}.
 
 \bibitem{goodfellow2016}
@@ -3288,7 +3272,7 @@ MIT Press, Cambridge, 2016.
 \bibitem{ioffe2015}
 Ioffe S., Szegedy C.:
 \emph{Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift},
-Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2015, vol.~37, s.~448-456.
+Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2015, vol.~37, s.~448--456.
 
 \bibitem{loshchilov2019adamw}
 Loshchilov I., Hutter F.:
@@ -3298,7 +3282,7 @@ Proceedings of the International Conference on Learning Representations (ICLR), 
 \bibitem{deng2009}
 Deng J., Dong W., Socher R. i~in.:
 \emph{ImageNet: A Large-Scale Hierarchical Image Database},
-Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2009, s.~248-255.
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2009, s.~248--255.
 DOI: \url{https://doi.org/10.1109/CVPR.2009.5206848}.
 
 \bibitem{yosinski2014}
@@ -3309,7 +3293,7 @@ Advances in Neural Information Processing Systems (NeurIPS), 2014, vol.~27.
 \bibitem{he2022mae}
 He K., Chen X., Xie S. i~in.:
 \emph{Masked Autoencoders Are Scalable Vision Learners},
-Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022, s.~16000-16009.
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022, s.~16000--16009.
 DOI: \url{https://doi.org/10.1109/CVPR52688.2022.01553}.
 
 \bibitem{oquab2024dinov2}
@@ -3320,19 +3304,19 @@ Transactions on Machine Learning Research, 2024.
 \bibitem{zhou2023retfound}
 Zhou Y., Chia M.\,A., Wagner S.\,K. i~in.:
 \emph{A Foundation Model for Generalizable Disease Detection from Retinal Images},
-Nature, 2023, vol.~622, s.~156-163.
+Nature, 2023, vol.~622, s.~156--163.
 DOI: \url{https://doi.org/10.1038/s41586-023-06555-x}.
 
 \bibitem{he2016resnet}
 He K., Zhang X., Ren S. i~in.:
 \emph{Deep Residual Learning for Image Recognition},
-Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, s.~770-778.
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, s.~770--778.
 DOI: \url{https://doi.org/10.1109/CVPR.2016.90}.
 
 \bibitem{tan2019efficientnet}
 Tan M., Le Q.\,V.:
 \emph{EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks},
-Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2019, vol.~97, s.~6105-6114.
+Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2019, vol.~97, s.~6105--6114.
 
 \bibitem{dosovitskiy2021vit}
 Dosovitskiy A., Beyer L., Kolesnikov A. i~in.:
@@ -3347,13 +3331,13 @@ Advances in Neural Information Processing Systems (NeurIPS), 2017, vol.~30.
 \bibitem{liu2022convnext}
 Liu Z., Mao H., Wu C.-Y. i~in.:
 \emph{A ConvNet for the 2020s},
-Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022, s.~11976-11986.
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022, s.~11976--11986.
 DOI: \url{https://doi.org/10.1109/CVPR52688.2022.01167}.
 
 \bibitem{woo2023convnextv2}
 Woo S., Debnath S., Hu R. i~in.:
 \emph{ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders},
-Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023, s.~16133-16142.
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023, s.~16133--16142.
 DOI: \url{https://doi.org/10.1109/CVPR52729.2023.01548}.
 
 \bibitem{lakshminarayanan2017}
@@ -3364,49 +3348,49 @@ Advances in Neural Information Processing Systems (NeurIPS), 2017, vol.~30.
 \bibitem{kohavi1995}
 Kohavi R.:
 \emph{A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection},
-Proceedings of the 14th International Joint Conference on Artificial Intelligence (IJCAI), 1995, s.~1137-1144.
+Proceedings of the 14th International Joint Conference on Artificial Intelligence (IJCAI), 1995, s.~1137--1144.
 Dostępny w Internecie: \url{https://ijcai.org/proceedings/1995/147} [dostęp: 01.12.2026].
 
 \bibitem{caruana1997}
 Caruana R.:
 \emph{Multitask Learning},
-Machine Learning, 1997, vol.~28, nr~1, s.~41-75.
+Machine Learning, 1997, vol.~28, nr~1, s.~41--75.
 DOI: \url{https://doi.org/10.1023/A:1007379606734}.
 
 \bibitem{long2015fcn}
 Long J., Shelhamer E., Darrell T.:
 \emph{Fully Convolutional Networks for Semantic Segmentation},
-Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2015, s.~3431-3440.
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2015, s.~3431--3440.
 DOI: \url{https://doi.org/10.1109/CVPR.2015.7298965}.
 
 \bibitem{ronneberger2015}
 Ronneberger O., Fischer P., Brox T.:
 \emph{U-Net: Convolutional Networks for Biomedical Image Segmentation},
-Medical Image Computing and Computer-Assisted Intervention (MICCAI), Lecture Notes in Computer Science, Springer, 2015, vol.~9351, s.~234-241.
+Medical Image Computing and Computer-Assisted Intervention (MICCAI), Lecture Notes in Computer Science, Springer, 2015, vol.~9351, s.~234--241.
 DOI: \url{https://doi.org/10.1007/978-3-319-24574-4_28}.
 
 \bibitem{zhou2018unetpp}
 Zhou Z., Rahman Siddiquee M.\,M., Tajbakhsh N. i~in.:
 \emph{UNet++: A Nested U-Net Architecture for Medical Image Segmentation},
-Deep Learning in Medical Image Analysis (DLMIA), Lecture Notes in Computer Science, Springer, 2018, vol.~11045, s.~3-11.
+Deep Learning in Medical Image Analysis (DLMIA), Lecture Notes in Computer Science, Springer, 2018, vol.~11045, s.~3--11.
 DOI: \url{https://doi.org/10.1007/978-3-030-00889-5_1}.
 
 \bibitem{milletari2016vnet}
 Milletari F., Navab N., Ahmadi S.-A.:
 \emph{V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation},
-Proceedings of the International Conference on 3D Vision (3DV), 2016, s.~565-571.
+Proceedings of the International Conference on 3D Vision (3DV), 2016, s.~565--571.
 DOI: \url{https://doi.org/10.1109/3DV.2016.79}.
 
 \bibitem{redmon2016yolo}
 Redmon J., Divvala S., Girshick R. i~in.:
 \emph{You Only Look Once: Unified, Real-Time Object Detection},
-Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, s.~779-788.
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, s.~779--788.
 DOI: \url{https://doi.org/10.1109/CVPR.2016.91}.
 
 \bibitem{girshick2014rcnn}
 Girshick R., Donahue J., Darrell T. i~in.:
 \emph{Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation},
-Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2014, s.~580-587.
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2014, s.~580--587.
 DOI: \url{https://doi.org/10.1109/CVPR.2014.81}.
 
 \bibitem{ren2015fasterrcnn}
@@ -3429,48 +3413,48 @@ Dostępny w Internecie: \url{https://arxiv.org/abs/2410.17725} [dostęp: 01.12.2
 \bibitem{wang2020cspnet}
 Wang C.-Y., Liao H.-Y.\,M., Wu Y.-H. i~in.:
 \emph{CSPNet: A New Backbone That Can Enhance Learning Capability of CNN},
-Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), 2020, s.~390-391.
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), 2020, s.~390--391.
 DOI: \url{https://doi.org/10.1109/CVPRW50498.2020.00203}.
 
 \bibitem{he2015spp}
 He K., Zhang X., Ren S. i~in.:
 \emph{Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition},
-IEEE Transactions on Pattern Analysis and Machine Intelligence, 2015, vol.~37, nr~9, s.~1904-1916.
+IEEE Transactions on Pattern Analysis and Machine Intelligence, 2015, vol.~37, nr~9, s.~1904--1916.
 DOI: \url{https://doi.org/10.1109/TPAMI.2015.2389824}.
 
 \bibitem{lin2017fpn}
 Lin T.-Y., Dollár P., Girshick R. i~in.:
 \emph{Feature Pyramid Networks for Object Detection},
-Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017, s.~2117-2125.
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017, s.~2117--2125.
 DOI: \url{https://doi.org/10.1109/CVPR.2017.106}.
 
 \bibitem{liu2018panet}
 Liu S., Qi L., Qin H. i~in.:
 \emph{Path Aggregation Network for Instance Segmentation},
-Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018, s.~8759-8768.
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018, s.~8759--8768.
 DOI: \url{https://doi.org/10.1109/CVPR.2018.00913}.
 
 \bibitem{feng2021tood}
 Feng C., Zhong Y., Gao Y. i~in.:
 \emph{TOOD: Task-Aligned One-Stage Object Detection},
-Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2021, s.~3490-3499.
+Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2021, s.~3490--3499.
 DOI: \url{https://doi.org/10.1109/ICCV48922.2021.00349}.
 
 \bibitem{zheng2020diou}
 Zheng Z., Wang P., Liu W. i~in.:
 \emph{Distance-IoU Loss: Faster and Better Learning for Bounding Box Regression},
-Proceedings of the AAAI Conference on Artificial Intelligence, 2020, vol.~34, nr~7, s.~12993-13000.
+Proceedings of the AAAI Conference on Artificial Intelligence, 2020, vol.~34, nr~7, s.~12993--13000.
 DOI: \url{https://doi.org/10.1609/aaai.v34i07.6999}.
 
 \bibitem{li2020gfl}
 Li X., Wang W., Wu L. i~in.:
 \emph{Generalized Focal Loss: Learning Qualified and Distributed Bounding Boxes for Dense Object Detection},
-Advances in Neural Information Processing Systems (NeurIPS), 2020, vol.~33, s.~21002-21012.
+Advances in Neural Information Processing Systems (NeurIPS), 2020, vol.~33, s.~21002--21012.
 
 \bibitem{selvaraju2017}
 Selvaraju R.\,R., Cogswell M., Das A. i~in.:
 \emph{Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization},
-Proceedings of the IEEE International Conference on Computer Vision (ICCV), 2017, s.~618-626.
+Proceedings of the IEEE International Conference on Computer Vision (ICCV), 2017, s.~618--626.
 DOI: \url{https://doi.org/10.1109/ICCV.2017.74}.
 
 \bibitem{smilkov2017}
@@ -3482,13 +3466,13 @@ Dostępny w Internecie: \url{https://arxiv.org/abs/1706.03825} [dostęp: 01.12.2
 \bibitem{chattopadhay2018}
 Chattopadhay A., Sarkar A., Howlader P. i~in.:
 \emph{Grad-CAM++: Generalized Gradient-Based Visual Explanations for Deep Convolutional Networks},
-Proceedings of the IEEE Winter Conference on Applications of Computer Vision (WACV), 2018, s.~839-847.
+Proceedings of the IEEE Winter Conference on Applications of Computer Vision (WACV), 2018, s.~839--847.
 DOI: \url{https://doi.org/10.1109/WACV.2018.00097}.
 
 \bibitem{jiang2021layercam}
 Jiang P.-T., Zhang C.-B., Hou Q. i~in.:
 \emph{LayerCAM: Exploring Hierarchical Class Activation Maps for Localization},
-IEEE Transactions on Image Processing, 2021, vol.~30, s.~5875-5888.
+IEEE Transactions on Image Processing, 2021, vol.~30, s.~5875--5888.
 DOI: \url{https://doi.org/10.1109/TIP.2021.3089943}.
 
 \bibitem{muhammad2020eigencam}
@@ -3500,7 +3484,7 @@ DOI: \url{https://doi.org/10.1109/IJCNN48605.2020.9206626}.
 \bibitem{shrikumar2017}
 Shrikumar A., Greenside P., Kundaje A.:
 \emph{Learning Important Features Through Propagating Activation Differences},
-Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2017, vol.~70, s.~3145-3153.
+Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2017, vol.~70, s.~3145--3153.
 
 \bibitem{adebayo2018}
 Adebayo J., Gilmer J., Muelly M. i~in.:
@@ -3510,13 +3494,13 @@ Advances in Neural Information Processing Systems (NeurIPS), 2018, vol.~31.
 \bibitem{zeiler2014}
 Zeiler M.\,D., Fergus R.:
 \emph{Visualizing and Understanding Convolutional Networks},
-European Conference on Computer Vision (ECCV), Lecture Notes in Computer Science, Springer, 2014, vol.~8689, s.~818-833.
+European Conference on Computer Vision (ECCV), Lecture Notes in Computer Science, Springer, 2014, vol.~8689, s.~818--833.
 DOI: \url{https://doi.org/10.1007/978-3-319-10590-1_53}.
 
 \bibitem{fawcett2006}
 Fawcett T.:
 \emph{An Introduction to ROC Analysis},
-Pattern Recognition Letters, 2006, vol.~27, nr~8, s.~861-874.
+Pattern Recognition Letters, 2006, vol.~27, nr~8, s.~861--874.
 DOI: \url{https://doi.org/10.1016/j.patrec.2005.10.010}.
 
 \bibitem{altman1994}
@@ -3528,25 +3512,25 @@ DOI: \url{https://doi.org/10.1136/bmj.308.6943.1552}.
 \bibitem{sokolova2009}
 Sokolova M., Lapalme G.:
 \emph{A Systematic Analysis of Performance Measures for Classification Tasks},
-Information Processing \& Management, 2009, vol.~45, nr~4, s.~427-437.
+Information Processing \& Management, 2009, vol.~45, nr~4, s.~427--437.
 DOI: \url{https://doi.org/10.1016/j.ipm.2009.03.002}.
 
 \bibitem{cohen1968}
 Cohen J.:
 \emph{Weighted Kappa: Nominal Scale Agreement Provision for Scaled Disagreement or Partial Credit},
-Psychological Bulletin, 1968, vol.~70, nr~4, s.~213-220.
+Psychological Bulletin, 1968, vol.~70, nr~4, s.~213--220.
 DOI: \url{https://doi.org/10.1037/h0026256}.
 
 \bibitem{delong1988}
 DeLong E.\,R., DeLong D.\,M., Clarke-Pearson D.\,L.:
 \emph{Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach},
-Biometrics, 1988, vol.~44, nr~3, s.~837-845.
+Biometrics, 1988, vol.~44, nr~3, s.~837--845.
 DOI: \url{https://doi.org/10.2307/2531595}.
 
 \bibitem{youden1950}
 Youden W.\,J.:
 \emph{Index for Rating Diagnostic Tests},
-Cancer, 1950, vol.~3, nr~1, s.~32-35.
+Cancer, 1950, vol.~3, nr~1, s.~32--35.
 DOI: \url{https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3}.
 
 \bibitem{taha2015}
@@ -3558,25 +3542,25 @@ DOI: \url{https://doi.org/10.1186/s12880-015-0068-x}.
 \bibitem{shit2021cldice}
 Shit S., Paetzold J.\,C., Sekuboyina A. i~in.:
 \emph{clDice - a Novel Topology-Preserving Loss Function for Tubular Structure Segmentation},
-Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2021, s.~16560-16569.
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2021, s.~16560--16569.
 DOI: \url{https://doi.org/10.1109/CVPR46437.2021.01629}.
 
 \bibitem{lin2014coco}
 Lin T.-Y., Maire M., Belongie S. i~in.:
 \emph{Microsoft COCO: Common Objects in Context},
-European Conference on Computer Vision (ECCV), Lecture Notes in Computer Science, Springer, 2014, vol.~8693, s.~740-755.
+European Conference on Computer Vision (ECCV), Lecture Notes in Computer Science, Springer, 2014, vol.~8693, s.~740--755.
 DOI: \url{https://doi.org/10.1007/978-3-319-10602-1_48}.
 
 \bibitem{everingham2010pascal}
 Everingham M., Van Gool L., Williams C.\,K.\,I. i~in.:
 \emph{The PASCAL Visual Object Classes (VOC) Challenge},
-International Journal of Computer Vision, 2010, vol.~88, nr~2, s.~303-338.
+International Journal of Computer Vision, 2010, vol.~88, nr~2, s.~303--338.
 DOI: \url{https://doi.org/10.1007/s11263-009-0275-4}.
 
 \bibitem{fu2018mnet}
 Fu H., Cheng J., Xu Y. i~in.:
 \emph{Joint Optic Disc and Cup Segmentation Based on Multi-Label Deep Network and Polar Transformation},
-IEEE Transactions on Medical Imaging, 2018, vol.~37, nr~7, s.~1597-1605.
+IEEE Transactions on Medical Imaging, 2018, vol.~37, nr~7, s.~1597--1605.
 DOI: \url{https://doi.org/10.1109/TMI.2018.2791488}.
 
 \bibitem{hou2025dinov2retfound}
@@ -3594,19 +3578,19 @@ DOI: \url{https://doi.org/10.1016/j.xops.2024.100623}.
 \bibitem{rogers2019pegasus}
 Rogers T.\,W., Jaccard N., Carbonaro F. i~in.:
 \emph{Evaluation of an AI System for the Automated Detection of Glaucoma from Stereoscopic Optic Disc Photographs: The European Optic Disc Assessment Study},
-Eye, 2019, vol.~33, nr~11, s.~1791-1797.
+Eye, 2019, vol.~33, nr~11, s.~1791--1797.
 DOI: \url{https://doi.org/10.1038/s41433-019-0510-3}.
 
 \bibitem{rao2024medios}
 Rao D.\,P., Shroff S., Savoy F.\,M. i~in.:
 \emph{Evaluation of an Offline, Artificial Intelligence System for Referable Glaucoma Screening Using a Smartphone-Based Fundus Camera: A Prospective Study},
-Eye, 2024, vol.~38, s.~1104-1111.
+Eye, 2024, vol.~38, s.~1104--1111.
 DOI: \url{https://doi.org/10.1038/s41433-023-02826-z}.
 
 \bibitem{cho2021}
 Cho H., Hwang Y.\,H., Chung J.\,K. i~in.:
 \emph{Deep Learning Ensemble Method for Classifying Glaucoma Stages Using Fundus Photographs and Convolutional Neural Networks},
-Current Eye Research, 2021, vol.~46, nr~10, s.~1516-1524.
+Current Eye Research, 2021, vol.~46, nr~10, s.~1516--1524.
 DOI: \url{https://doi.org/10.1080/02713683.2021.1900268}.
 
 \bibitem{velpula2023}
@@ -3624,9 +3608,9 @@ DOI: \url{https://doi.org/10.1038/s41598-025-11697-1}.
 \bibitem{bajwa2020g1020}
 Bajwa M.\,N., Singh G.\,A.\,P., Neumeier W. i~in.:
 \emph{G1020: A Benchmark Retinal Fundus Image Dataset for Computer-Aided Glaucoma Detection},
-Proceedings of the International Joint Conference on Neural Networks (IJCNN), 2020, s.~1-7.
+Proceedings of the International Joint Conference on Neural Networks (IJCNN), 2020, s.~1--7.
 DOI: \url{https://doi.org/10.1109/IJCNN48605.2020.9207664}.
-Zbiór danych: \url{https://www.dfki.uni-kl.de/g1020}, brak licencji [dostęp: 01.12.2026].
+Zbiór danych: brak licencji; strona zbioru podana w~artykule nie jest już dostępna [dostęp: 01.12.2026].
 
 \bibitem{jin2022fives}
 Jin K., Huang X., Zhou J. i~in.:
@@ -3659,35 +3643,35 @@ Zbiór danych: \url{https://www.reta-benchmark.org}, licencja CC BY 4.0 [dostęp
 \bibitem{fraz2012chase}
 Fraz M.\,M., Remagnino P., Hoppe A. i~in.:
 \emph{An Ensemble Classification-Based Approach Applied to Retinal Blood Vessel Segmentation},
-IEEE Transactions on Biomedical Engineering, 2012, vol.~59, nr~9, s.~2538-2548.
+IEEE Transactions on Biomedical Engineering, 2012, vol.~59, nr~9, s.~2538--2548.
 DOI: \url{https://doi.org/10.1109/TBME.2012.2205687}.
 Zbiór danych: \url{https://researchinnovation.kingston.ac.uk/en/datasets/chasedb1-retinal-vessel-reference-dataset-4/}, licencja CC BY 4.0 [dostęp: 01.12.2026].
 
 \bibitem{orlando2018lesav}
 Orlando J.\,I., Barbosa Breda J., van Keer K. i~in.:
 \emph{Towards a Glaucoma Risk Index Based on Simulated Hemodynamics from Fundus Images},
-Medical Image Computing and Computer-Assisted Intervention (MICCAI), Lecture Notes in Computer Science, Springer, 2018, vol.~11071, s.~65-73.
+Medical Image Computing and Computer-Assisted Intervention (MICCAI), Lecture Notes in Computer Science, Springer, 2018, vol.~11071, s.~65--73.
 DOI: \url{https://doi.org/10.1007/978-3-030-00934-2_8}.
 Zbiór danych: \url{https://doi.org/10.6084/m9.figshare.11857698}, licencja GNU GPL [dostęp: 01.12.2026].
 
 \bibitem{staal2004drive}
 Staal J., Abr\`amoff M.\,D., Niemeijer M. i~in.:
 \emph{Ridge-Based Vessel Segmentation in Color Images of the Retina},
-IEEE Transactions on Medical Imaging, 2004, vol.~23, nr~4, s.~501-509.
+IEEE Transactions on Medical Imaging, 2004, vol.~23, nr~4, s.~501--509.
 DOI: \url{https://doi.org/10.1109/TMI.2004.825627}.
 Zbiór danych: \url{https://drive.grand-challenge.org/} [dostęp: 01.12.2026].
 
 \bibitem{hoover2000stare}
 Hoover A.\,D., Kouznetsova V., Goldbaum M.:
 \emph{Locating Blood Vessels in Retinal Images by Piecewise Threshold Probing of a Matched Filter Response},
-IEEE Transactions on Medical Imaging, 2000, vol.~19, nr~3, s.~203-210.
+IEEE Transactions on Medical Imaging, 2000, vol.~19, nr~3, s.~203--210.
 DOI: \url{https://doi.org/10.1109/42.845178}.
 Zbiór danych: \url{https://cecas.clemson.edu/~ahoover/stare/} [dostęp: 01.12.2026].
 
 \bibitem{zhang2010origa}
 Zhang Z., Yin F.\,S., Liu J. i~in.:
 \emph{ORIGA-light: An Online Retinal Fundus Image Database for Glaucoma Analysis and Research},
-Proceedings of the Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2010, s.~3065-3068.
+Proceedings of the Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2010, s.~3065--3068.
 DOI: \url{https://doi.org/10.1109/IEMBS.2010.5626137}.
 Zbiór danych: brak licencji; oryginalna strona zbioru nie jest już dostępna.
 
@@ -3735,13 +3719,13 @@ Dostępny w Internecie: \url{https://arxiv.org/abs/2202.08994} [dostęp: 01.12.2
 \bibitem{zuiderveld1994clahe}
 Zuiderveld K.:
 \emph{Contrast Limited Adaptive Histogram Equalization},
-w:~Heckbert P.\,S. (red.), Graphics Gems IV, Academic Press, 1994, s.~474-485.
+w:~Heckbert P.\,S. (red.), Graphics Gems IV, Academic Press, 1994, s.~474--485.
 DOI: \url{https://doi.org/10.1016/B978-0-12-336156-1.50061-6}.
 
 \bibitem{canny1986edge}
 Canny J.:
 \emph{A Computational Approach to Edge Detection},
-IEEE Transactions on Pattern Analysis and Machine Intelligence, 1986, vol.~PAMI-8, nr~6, s.~679-698.
+IEEE Transactions on Pattern Analysis and Machine Intelligence, 1986, vol.~PAMI-8, nr~6, s.~679--698.
 DOI: \url{https://doi.org/10.1109/TPAMI.1986.4767851}.
 
 \bibitem{roboflow2024}
@@ -3782,18 +3766,18 @@ Proceedings of the International Conference on Learning Representations (ICLR), 
 \bibitem{polyak1992}
 Polyak B.\,T., Juditsky A.\,B.:
 \emph{Acceleration of Stochastic Approximation by Averaging},
-SIAM Journal on Control and Optimization, 1992, vol.~30, nr~4, s.~838-855.
+SIAM Journal on Control and Optimization, 1992, vol.~30, nr~4, s.~838--855.
 DOI: \url{https://doi.org/10.1137/0330046}.
 
 \bibitem{tan2021efficientnetv2}
 Tan M., Le Q.\,V.:
 \emph{EfficientNetV2: Smaller Models and Faster Training},
-Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2021, vol.~139, s.~10096-10106.
+Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2021, vol.~139, s.~10096--10106.
 
 \bibitem{cao2020coral}
 Cao W., Mirjalili V., Raschka S.:
 \emph{Rank Consistent Ordinal Regression for Neural Networks with Application to Age Estimation},
-Pattern Recognition Letters, 2020, vol.~140, s.~325-331.
+Pattern Recognition Letters, 2020, vol.~140, s.~325--331.
 DOI: \url{https://doi.org/10.1016/j.patrec.2020.11.008}.
 
 \bibitem{retfound_dinov2}
@@ -3805,7 +3789,7 @@ Dostępny w Internecie: \url{https://huggingface.co/YukunZhou/RETFound_dinov2_me
 \bibitem{hu2018senet}
 Hu J., Shen L., Sun G.:
 \emph{Squeeze-and-Excitation Networks},
-Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018, s.~7132-7141.
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018, s.~7132--7141.
 DOI: \url{https://doi.org/10.1109/CVPR.2018.00745}.
 
 \bibitem{darcet2024registers}
@@ -3816,7 +3800,7 @@ Proceedings of the International Conference on Learning Representations (ICLR), 
 \bibitem{hanley1982}
 Hanley J.\,A., McNeil B.\,J.:
 \emph{The Meaning and Use of the Area under a Receiver Operating Characteristic (ROC) Curve},
-Radiology, 1982, vol.~143, nr~1, s.~29-36.
+Radiology, 1982, vol.~143, nr~1, s.~29--36.
 DOI: \url{https://doi.org/10.1148/radiology.143.1.7063747}.
 
 
@@ -3825,7 +3809,7 @@ DOI: \url{https://doi.org/10.1148/radiology.143.1.7063747}.
 \bibitem{mcnemar1947}
 McNemar Q.:
 \emph{Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
-Psychometrika, 1947, vol.~12, nr~2, s.~153-157.
+Psychometrika, 1947, vol.~12, nr~2, s.~153--157.
 DOI: \url{https://doi.org/10.1007/BF02295996}.
 
 \bibitem{vercel_docs}
@@ -3866,7 +3850,7 @@ Dostępny w Internecie: \url{https://docs.pydantic.dev/} [dostęp: 25.11.2026].
 \bibitem{paszke2019pytorch}
 Paszke A., Gross S., Massa F. i~in.:
 \emph{PyTorch: An Imperative Style, High-Performance Deep Learning Library},
-Advances in Neural Information Processing Systems (NeurIPS), 2019, vol.~32, s.~8024-8035.
+Advances in Neural Information Processing Systems (NeurIPS), 2019, vol.~32, s.~8024--8035.
 
 \bibitem{react}
 Meta Platforms Inc.:
@@ -3966,7 +3950,7 @@ Dostępny w Internecie: \url{https://www.kaggle.com/datasets/jeremypoveda/fondo-
 \bibitem{nielsen1994heuristics}
 Nielsen J.:
 \emph{Enhancing the Explanatory Power of Usability Heuristics},
-Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '94), ACM, 1994, s.~152-158.
+Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '94), ACM, 1994, s.~152--158.
 DOI: \url{https://doi.org/10.1145/259963.260333}.
 
 \bibitem{mdn_cors}
@@ -3982,10 +3966,10 @@ cennik platformy.
 Dostępny w Internecie: \url{https://modal.com/pricing} [dostęp: 25.11.2026].
 
 \bibitem{rodo}
-Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2016/679 z~dnia 27 kwietnia 2016~r. w~sprawie ochrony osób fizycznych w~związku z~przetwarzaniem danych osobowych i~w~sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o~ochronie danych), Dz.~Urz. UE L~119 z~4.05.2016, s.~1-88.
+Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2016/679 z~dnia 27 kwietnia 2016~r. w~sprawie ochrony osób fizycznych w~związku z~przetwarzaniem danych osobowych i~w~sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o~ochronie danych), Dz.~Urz. UE L~119 z~4.05.2016, s.~1--88.
 
 \bibitem{mdr2017}
-Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2017/745 z~dnia 5 kwietnia 2017~r. w~sprawie wyrobów medycznych, zmiany dyrektywy 2001/83/WE, rozporządzenia (WE) nr~178/2002 i~rozporządzenia (WE) nr~1223/2009 oraz uchylenia dyrektyw Rady 90/385/EWG i~93/42/EWG, Dz.~Urz. UE L~117 z~5.05.2017, s.~1-175.
+Rozporządzenie Parlamentu Europejskiego i~Rady (UE) 2017/745 z~dnia 5 kwietnia 2017~r. w~sprawie wyrobów medycznych, zmiany dyrektywy 2001/83/WE, rozporządzenia (WE) nr~178/2002 i~rozporządzenia (WE) nr~1223/2009 oraz uchylenia dyrektyw Rady 90/385/EWG i~93/42/EWG, Dz.~Urz. UE L~117 z~5.05.2017, s.~1--175.
 
 \bibitem{pytest}
 Krekel H. i~in.:
@@ -4008,12 +3992,12 @@ DOI: \url{https://doi.org/10.1016/j.patter.2023.100804}.
 \bibitem{guo2017calibration}
 Guo C., Pleiss G., Sun Y. i~in.:
 \emph{On Calibration of Modern Neural Networks},
-Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2017, vol.~70, s.~1321-1330.
+Proceedings of the International Conference on Machine Learning (ICML), PMLR, 2017, vol.~70, s.~1321--1330.
 
 \bibitem{dwork2015holdout}
 Dwork C., Feldman V., Hardt M. i~in.:
 \emph{The Reusable Holdout: Preserving Validity in Adaptive Data Analysis},
-Science, 2015, vol.~349, nr~6248, s.~636-638.
+Science, 2015, vol.~349, nr~6248, s.~636--638.
 DOI: \url{https://doi.org/10.1126/science.aaa9375}.
 
 \bibitem{northcutt2021labelerrors}
@@ -4030,7 +4014,7 @@ DOI: \url{https://doi.org/10.1038/s41598-021-01681-w}.
 \bibitem{bouthillier2021variance}
 Bouthillier X., Delaunay P., Bronzi M. i~in.:
 \emph{Accounting for Variance in Machine Learning Benchmarks},
-Proceedings of Machine Learning and Systems (MLSys), 2021, vol.~3, s.~747-769.
+Proceedings of Machine Learning and Systems (MLSys), 2021, vol.~3, s.~747--769.
 
 \end{thebibliography}
 
