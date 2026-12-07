@@ -133,7 +133,7 @@
 \newcommand{\tytulENG}{Deep learning model for glaucoma stage classification based on fundus image analysis}
 \newcommand{\opiekun}{prof. dr hab. inż. Andrzej Czyżewski}
 \newcommand{\kierunek}{Informatyka}
-\newcommand{\profil}{}
+\newcommand{\profil}{ogólnoakademicki}
 \newcommand{\rok}{2026}
 
 \newcommand{\daneStudenta}[2]{%
@@ -335,9 +335,9 @@ Z~powodu tych ograniczeń w~ostatnich latach obserwuje się dynamiczny rozwój s
 Na tym tle wkładem własnym pracy są:
 \begin{itemize}
   \item potok, który na podstawie samego zdjęcia dna oka wykrywa obszar tarczy, segmentuje naczynia, tarczę i~kielich, rozpoznaje jaskrę i~określa jej stadium, a~oprócz etykiety zwraca wyniki pośrednie: maski, wartość vCDR i~mapy aktywacji,
-  \item klasyfikator stadium, którego wejście tworzą obraz barwny wycinka tarczy, maski segmentacji i~cechy geometryczne tarczy,
+  \item klasyfikator stadium, którego wejście tworzą obraz barwny wycinka tarczy, maski segmentacji i~cechy geometryczne tarczy; badanie ablacyjne nie wykazało jednak istotnej przewagi tej reprezentacji nad samym obrazem barwnym (podrozdział~\ref{subsection:wyniki_ablacja}),
   \item sprowadzenie etykiet stadium z~kilku publicznych zbiorów do wspólnego schematu z~progiem MD równym $-6$~dB,
-  \item ocena całego potoku na zbiorze GAMMA, niewykorzystanym w~uczeniu klasyfikatorów, oraz porównanie dwóch wariantów potoku,
+  \item ocena całego potoku na zbiorze GAMMA, niewykorzystanym w~uczeniu klasyfikatorów, oraz porównanie dwóch wariantów potoku; zbiór GAMMA posłużył jednak w~części do uczenia segmentacji tarczy i~kielicha oraz był uwzględniany przy wyborze wariantu klasyfikatora stadium (podrozdział~\ref{section:zbiory}),
   \item aplikacja webowa udostępniająca cały potok w~przeglądarce.
 \end{itemize}
 
@@ -358,7 +358,7 @@ Cel główny podzielono na następujące cele szczegółowe:
   \item[C7.] udostępnienie całego potoku w~aplikacji webowej, która przedstawia wynik w~formie zrozumiałego raportu.
 \end{enumerate}
 
-Dla każdego celu szczegółowego przyjęto mierzalne kryterium powodzenia (tabela~\ref{tab:kryteria}). Progi dla segmentacji tarczy i~kielicha oraz dla rozpoznawania jaskry odniesiono do wyników najlepszych zespołów i~okulistów w~wyzwaniach REFUGE~\cite{orlando2020refuge} i~AIROGS~\cite{devente2023airogs}, a~próg dla oceny stadium do wyników uczestników wyzwania GAMMA~\cite{wu2023}. Realizację kryteriów oceniono w~podrozdziale~\ref{section:ocena_celow}.
+Dla każdego celu szczegółowego przyjęto mierzalne kryterium powodzenia (tabela~\ref{tab:kryteria}). Progi dla segmentacji tarczy i~kielicha oraz dla rozpoznawania jaskry odniesiono do wyników najlepszych zespołów i~okulistów w~wyzwaniach REFUGE~\cite{orlando2020refuge} i~AIROGS~\cite{devente2023airogs}, a~próg dla oceny stadium do wyników uczestników wyzwania GAMMA~\cite{wu2023}. Próg 0,80 dla segmentacji naczyń jest nieco wyższy od zgodności dwóch ekspertów, która na zdjęciach testowych z~dwoma oznaczeniami wyniosła 0,773 (podrozdział~\ref{section:wyniki_naczynia}), wymaga więc wyniku co najmniej na poziomie oznaczenia wykonanego przez człowieka. Kryteria sformułowano w~trakcie pracy, gdy znane były już wyniki części modułów, w~tym segmentacji i~oceny na zbiorze GAMMA. Progi przyjęto na podstawie wyników z~literatury, a~nie uzyskanych wartości, jednak nie zostały one ustalone przed rozpoczęciem eksperymentów, co należy uwzględnić przy ocenie ich spełnienia. Realizację kryteriów oceniono w~podrozdziale~\ref{section:ocena_celow}.
 
 \begin{table}[H]
   \centering
@@ -419,7 +419,7 @@ Praca została wykonana zespołowo. Podział zadań implementacyjnych oraz autor
     2.1.2, 2.2.3\textsuperscript{\dag}, 2.2.6, 2.3.1\textsuperscript{\dag}, 2.4\textsuperscript{\dag}, 3.1\textsuperscript{\dag}, 3.2, 3.3\textsuperscript{\dag}, 3.4\textsuperscript{\dag}, 3.5\textsuperscript{\dag}, 4.4\textsuperscript{\dag}, 5.5, 5.6.1\textsuperscript{\dag}, 5.6.2\textsuperscript{*}, 5.6.3\textsuperscript{*}, 5.6.4\textsuperscript{*}, 5.7.1--5.7.3, 6.5, 6.6\textsuperscript{*}, 6.7\textsuperscript{\dag}, 6.8\textsuperscript{\dag}, 8.1\textsuperscript{*} \\
     \midrule
     Mateusz Dobry &
-    segmentacja naczyń krwionośnych oraz tarczy i~kielicha, wyznaczanie vCDR, klasyfikator przesiewowy (pierwszy etap systemu końcowego), wariant potoku RETFound RETFound, porównanie wariantów, testy map aktywacji &
+    segmentacja naczyń krwionośnych oraz tarczy i~kielicha, wyznaczanie vCDR, klasyfikator przesiewowy (pierwszy etap systemu końcowego), wariant potoku RETFound, porównanie wariantów, testy map aktywacji &
     1.1\textsuperscript{*}, 2.1, 2.1.1, 2.2, 2.2.1, 2.2.2, 2.2.3\textsuperscript{\dag}, 2.2.4, 2.3, 2.3.1\textsuperscript{\dag}, 2.3.2, 2.3.3, 2.4\textsuperscript{\dag}, 3.1\textsuperscript{\dag}, 3.3\textsuperscript{\dag}, 3.4\textsuperscript{\dag}, 3.5\textsuperscript{\dag}, 4.1, 4.2, 4.3, 4.4\textsuperscript{\dag}, 4.5, 5.2, 5.3, 5.4, 5.6.1\textsuperscript{\dag}, 5.6.2\textsuperscript{*}, 5.6.3\textsuperscript{*}, 5.6.4\textsuperscript{*}, 5.7.4, 6.2, 6.3, 6.4, 6.6\textsuperscript{*}, 6.7\textsuperscript{\dag}, 6.8\textsuperscript{\dag}, 8.1\textsuperscript{*}, 8.2, 8.3\\
     \midrule
     Amila Amarasekara &
@@ -774,10 +774,10 @@ Znacznie większe było wyzwanie AIROGS, obejmujące około 113~tys. zdjęć z~5
 Wyzwanie REFUGE obejmowało również segmentację tarczy i~kielicha~\cite{orlando2020refuge}. Najlepsze zespoły uzyskały współczynnik Dice 0,960 dla tarczy i~0,884 dla kielicha oraz średni błąd bezwzględny vCDR równy 0,041. Najczęściej stosowano sieci typu U-Net uczone na wycinkach obszaru tarczy, często po przekształceniu do współrzędnych biegunowych, jak w~sieci M-Net~\cite{fu2018mnet}. Wyniki te uzyskano na innym zbiorze testowym niż wyniki niniejszej pracy, dlatego można je z~nimi porównywać tylko orientacyjnie.
 
 \subsubsection*{Wyzwanie GAMMA - Antoni Naczke}
-Przykładem wyzwania, którego celem było porównanie systemów oceny stadium zaawansowania jaskry, jest GAMMA. Uczestnicy otrzymywali pary badań, czyli zdjęcie dna oka i~skan OCT, a~przypadki podzielono na trzy klasy: oczy zdrowe, z~jaskrą wczesną oraz z~jaskrą umiarkowaną lub zaawansowaną. Trzy najlepsze zespoły osiągnęły ważony współczynnik kappa od 0,847 do 0,855. Wszystkie zespoły wykorzystywały jednak oba badania, a~jedynym znanym wynikiem uzyskanym na samych zdjęciach dna oka jest wynik modelu bazowego organizatorów, który osiągnął kappa równe 0,673. Dużym ograniczeniem wyzwania była mała liczba danych, które pochodziły z~jednej populacji~\cite{wu2023}.
+Przykładem wyzwania, którego celem było porównanie systemów oceny stadium zaawansowania jaskry, jest GAMMA. Uczestnicy otrzymywali pary badań, czyli zdjęcie dna oka i~skan OCT, a~przypadki podzielono na trzy klasy: oczy zdrowe, z~jaskrą wczesną oraz z~jaskrą umiarkowaną lub zaawansowaną. Trzy najlepsze zespoły osiągnęły ważony współczynnik kappa od 0,848 do 0,855. Wszystkie zespoły wykorzystywały jednak oba badania, a~jedynym znanym wynikiem uzyskanym na samych zdjęciach dna oka jest wynik modelu bazowego organizatorów, który osiągnął kappa równe 0,673. Dużym ograniczeniem wyzwania była mała liczba danych, które pochodziły z~jednej populacji~\cite{wu2023}.
 
 \subsubsection*{Modele bazowe w~wykrywaniu jaskry}
-Modele bazowe to modele, które w~procesie uczenia wykorzystały bardzo duże zbiory danych, ucząc się na nich w~sposób samonadzorowany (podrozdział~\ref{subsection:transfer}). Przykładem takiego modelu jest RETFound, opracowany przez Yukuna Zhou i~współautorów na podstawie zdjęć dna oka i~skanów OCT~\cite{zhou2023retfound}. Benton Chuter i~współautorzy dostroili go do wykrywania jaskry i~osiągnęli AUC równe 0,86, przy czym skuteczność rosła wraz z~liczbą zdjęć uczących~\cite{chuter2025}. Model ten ma jednak problemy z~wykrywaniem wczesnego stadium jaskry: dla jaskry łagodnej AUC wyniosło 0,84, a~dla umiarkowanej i~ciężkiej 0,95~\cite{chuter2025}. W~porównaniu z~ogólnym modelem DINOv2-Base, uczonym wyłącznie na zdjęciach naturalnych, RETFound osiągnął nawet nieco gorsze wyniki (AUC 0,940 wobec 0,958)~\cite{hou2025dinov2retfound}. Warto odnotować, że oba modele wykazały wyraźny spadek jakości oceny przy teście na zbiorze zewnętrznym, gdzie AUC wyniosło 0,63 dla DINOv2-Large i~0,56 dla RETFound~\cite{hou2025dinov2retfound}.
+Modele bazowe to modele, które w~procesie uczenia wykorzystały bardzo duże zbiory danych, ucząc się na nich w~sposób samonadzorowany (podrozdział~\ref{subsection:transfer}). Przykładem takiego modelu jest RETFound, opracowany przez Yukuna Zhou i~współautorów: uczono go wstępnie bez etykiet na około 1,6~mln obrazów siatkówki (zdjęć dna oka i~obrazów OCT), a~następnie dostrajano do wielu zadań, w~tym wykrywania jaskry~\cite{zhou2023retfound}. Benton Chuter i~współautorzy dostroili go do wykrywania jaskry i~osiągnęli AUC równe 0,86, przy czym skuteczność rosła wraz z~liczbą zdjęć uczących~\cite{chuter2025}. Model ten ma jednak problemy z~wykrywaniem wczesnego stadium jaskry: dla jaskry łagodnej AUC wyniosło 0,84, a~dla umiarkowanej i~zaawansowanej 0,95~\cite{chuter2025}. Późniejsze porównania pokazały, że ogólny model DINOv2~\cite{oquab2024dinov2}, uczony wyłącznie na zdjęciach naturalnych, dorównuje mu w~wykrywaniu chorób oczu: w~wykrywaniu jaskry RETFound osiągnął AUC 0,940 wobec 0,958 dla DINOv2-Base~\cite{hou2025dinov2retfound}. Oba modele wykazały przy tym wyraźny spadek jakości przy teście na zewnętrznym zbiorze PAPILA, gdzie AUC wyniosło 0,63 dla DINOv2-Large i~0,56 dla RETFound~\cite{hou2025dinov2retfound}. Oba modele wykorzystano w~niniejszej pracy (podrozdział~\ref{section:warianty}).
 
 \subsubsection*{Systemy komercyjne}
 Istnieją również komercyjne systemy wykrywania jaskry na zdjęciach dna oka, przy czym ich ocenę publikowali zwykle autorzy związani z~producentami. System Pegasus firmy Visulytix oceniono na 94 stereoskopowych zdjęciach tarczy nerwu wzrokowego. Osiągnął trafność 83,4\%, porównywalną ze średnią 243 okulistów (80,5\%) i~208 optometrystów (80\%)~\cite{rogers2019pegasus}. System Medios AI-Glaucoma, działający bez połączenia z~internetem na smartfonowej funduskamerze Remidio, sprawdzono prospektywnie u~243 pacjentów w~Indiach. Względem rozpoznania specjalisty uzyskał czułość 93,7\% i~swoistość 85,6\%~\cite{rao2024medios}. Oba systemy zwracają wyłącznie wynik przesiewu, bez oceny stadium choroby.
@@ -811,6 +811,8 @@ Do uczenia segmentacji tarczy i~kielicha wykorzystano 3668 par zdjęcie-maska z~
 
 \begin{table}[H]
   \centering
+  \caption{Zbiory danych wykorzystane do uczenia segmentacji naczyń krwionośnych}
+  \label{tab:zbiory_naczynia}
   \begin{tabular}{@{}lrl@{}}
     \toprule
     Zbiór & Liczba zdjęć & Licencja lub warunki udostępnienia \\
@@ -827,8 +829,6 @@ Do uczenia segmentacji tarczy i~kielicha wykorzystano 3668 par zdjęcie-maska z~
     Razem & 1042 & \\
     \bottomrule
   \end{tabular}
-  \caption{Zbiory danych wykorzystane do uczenia segmentacji naczyń krwionośnych}
-  \label{tab:zbiory_naczynia}
 \end{table}
 
 \subsubsection*{Dane klasyfikatora przesiewowego}
@@ -838,6 +838,8 @@ W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdro
 
 \begin{table}[H]
   \centering
+  \caption{Liczba zdjęć zbiorów głównych klasyfikatora przesiewowego z~podziałem na klasy oraz na zbiory uczący, walidacyjny i~testowy}
+  \label{tab:zbiory_przesiew}
   \begin{tabular}{@{}lrrrrrr@{}}
     \toprule
     Zbiór źródłowy & Oko zdrowe & Jaskra & Razem & Uczący & Walid. & Testowy \\
@@ -855,14 +857,14 @@ W~większości zbiorów zdjęć oczu z~jaskrą jest mniej niż zdjęć oczu zdro
 
   \vspace{1mm}
   {\footnotesize Pominięto 68 zdjęć oczu z~podejrzeniem jaskry ze zbioru PAPILA (bez etykiety w~zadaniu głównym). Zbiory pomocnicze, użyte z~wagą 0,5: KIM (opisany niżej), GLEAM (600 zdjęć oczu zdrowych i~600 z~jaskrą) oraz GRAPE (263 zdjęcia z~pomiarem grubości RNFL).}
-  \caption{Liczba zdjęć zbiorów głównych klasyfikatora przesiewowego z~podziałem na klasy oraz na zbiory uczący, walidacyjny i~testowy}
-  \label{tab:zbiory_przesiew}
 \end{table}
 
 Warunki udostępnienia zbiorów wykorzystanych do segmentacji tarczy i~kielicha oraz do klasyfikacji zestawiono w~tabeli~\ref{tab:licencje}, a~zbiorów użytych do segmentacji naczyń w~tabeli~\ref{tab:zbiory_naczynia}. Adresy, pod którymi zbiory są udostępniane, podano w~bibliografii.
 
 \begin{table}[H]
   \centering
+  \caption{Licencje i~warunki udostępnienia zbiorów wykorzystanych do segmentacji tarczy i~kielicha oraz do klasyfikacji}
+  \label{tab:licencje}
   \small
   \begin{tabular}{@{}lp{0.68\textwidth}@{}}
     \toprule
@@ -880,8 +882,6 @@ Warunki udostępnienia zbiorów wykorzystanych do segmentacji tarczy i~kielicha 
     FIVES~\cite{jin2022fives}, HRF~\cite{budai2013hrf} & CC BY 4.0 \\
     \bottomrule
   \end{tabular}
-  \caption{Licencje i~warunki udostępnienia zbiorów wykorzystanych do segmentacji tarczy i~kielicha oraz do klasyfikacji}
-  \label{tab:licencje}
 \end{table}
 
 \subsubsection*{Dane klasyfikatora stadium - Antoni Naczke}
@@ -897,6 +897,8 @@ Zbiór PAPILA~\cite{kovalyk2022papila} zawiera zdjęcia obu oczu pacjentów wraz
 
 \begin{table}[H]
   \centering
+  \caption{Liczba zdjęć oczu z~jaskrą wykorzystanych przez klasyfikator stadium.}
+  \label{tab:zbiory_stadium}
   \begin{tabular}{@{}lrrr@{}}
     \toprule
     Zbiór & Jaskra wczesna & Jaskra zaawansowana & Razem \\
@@ -910,8 +912,6 @@ Zbiór PAPILA~\cite{kovalyk2022papila} zawiera zdjęcia obu oczu pacjentów wraz
     PAPILA & 50 & 36 & 86 \\
     \bottomrule
   \end{tabular}
-  \caption{Liczba zdjęć oczu z~jaskrą wykorzystanych przez klasyfikator stadium.}
-  \label{tab:zbiory_stadium}
 \end{table}
 
 Automatyczna kontrola jakości odrzuciła jedno z~263 zdjęć zbioru GRAPE, na którym detektor nie odnalazł tarczy nerwu wzrokowego, oraz jedno z~87 zdjęć zbioru PAPILA spełniających kryteria, dla którego segmentacja nie wyznaczyła kielicha. W~zbiorze KIM nie odrzucono żadnego zdjęcia.
@@ -1032,7 +1032,7 @@ W~celu uczenia oraz ewaluacji klasyfikatora stadium zaawansowania choroby zastos
 W~każdym podziale około 70\% danych stanowi zbiór uczący, 20\% zbiór testowy, a~pozostałe 10\% zbiór walidacyjny, na podstawie którego wybierana jest najlepsza epoka uczenia. Przy 887 zdjęciach oznacza to około 620 zdjęć uczących, 90 walidacyjnych i~177 testowych. Podział zachowywał proporcje klas w~każdej części (ang. \emph{stratified group k-fold}). W~zbiorze GRAPE zdjęcia obu oczu tego samego pacjenta umieszczano zawsze w~tej samej części. Zbiór KIM nie zawiera identyfikatorów pacjentów, dlatego podzielono go na poziomie zdjęć. Zdjęcia niemal identyczne, także po odbiciu lub obrocie o~$90^\circ$, wykrywano na podstawie skrótu dHash i~umieszczano w~tej samej części podziału. Skrót o~rozmiarze $8 \times 8$ liczono z~wycinka przeskalowanego do $224 \times 224$ pikseli, a~za niemal identyczne uznawano zdjęcia, których skróty różniły się o~nie więcej niż 2 bity. Przy łagodniejszym progu 4 bitów łączenie par w~grupy prowadziło do powstania jednej grupy liczącej 317 zdjęć, dlatego próg zaostrzono. W~zbiorze KIM znaleziono w~ten sposób 15 grup obejmujących łącznie 46 zdjęć. Cztery z~nich łączyły zdjęcia KIM ze zdjęciami GRAPE, czyli z~innego ośrodka, co wskazuje na fałszywe dopasowania podobnych wycinków. Umieszczenie takich zdjęć w~tej samej części ogranicza jedynie swobodę podziału i~nie powoduje przecieku danych. Grupy wyznaczone łącznie z~identyfikatorami pacjentów zbioru GRAPE objęły 887 zdjęć w~730 grupach, a~największa liczyła 28 zdjęć. Metoda ta wykrywa jednak wyłącznie zdjęcia niemal identyczne, dlatego oba oczy tego samego pacjenta oraz jego powtórne zdjęcia wykonane w~innym czasie mogą mimo to trafić do różnych części podziału. Wyniki walidacji krzyżowej dla zbioru KIM należy więc traktować jako górne oszacowanie.
 
 \subsubsection*{Zewnętrzny zbiór testowy - Antoni Naczke}
-Zbiór GAMMA celowo nie był wykorzystywany do uczenia klasyfikatora stadium, dlatego posłużył wyłącznie do jego oceny. Pochodzi on z~innego ośrodka niż dane uczące tego klasyfikatora, co pozwala ocenić skuteczność modelu na danych spoza rozkładu uczącego. Zbiór wykorzystano również do oceny całego potoku, z~zastrzeżeniem opisanym w~podrozdziale~\ref{section:zbiory}.
+Zbiór GAMMA celowo nie był wykorzystywany do uczenia klasyfikatora stadium. Razem ze zbiorem PAPILA posłużył do jego oceny, ale także do wyboru wariantu klasyfikatora (podrozdział~\ref{subsection:porownanie_architektur}), dlatego pełni rolę zewnętrznego zbioru walidacyjnego, a~nie w~pełni niezależnego zbioru testowego. Pochodzi on z~innego ośrodka niż dane uczące tego klasyfikatora, co pozwala ocenić skuteczność modelu na danych spoza rozkładu uczącego. Zbiór wykorzystano również do oceny całego potoku, z~zastrzeżeniem opisanym w~podrozdziale~\ref{section:zbiory}.
 
 
 %% ============================================================
@@ -1163,7 +1163,7 @@ Wszystkie elementy systemu zostały zaimplementowane w~języku Python. Modele uc
   \end{tabularx}
 \end{table}
 
-Modele segmentacji i~klasyfikator przesiewowy uczono w~CI TASK. Aby wyniki były odtwarzalne, ustalano ziarna generatorów liczb losowych. Klasyfikator przesiewowy uczono dwukrotnie, z~ziarnami 42 i~7, a~jego wynikiem jest średnia predykcji obu modeli. Z~tymi samymi ziarnami uczono każdą z~trzech sieci segmentacji tarczy i~kielicha, co daje sześć modeli komitetu, a~model segmentacji naczyń uczono z~ziarnem 7. Klasyfikator stadium uczono z~ziarnem 42 w~pięciokrotnej walidacji krzyżowej z~podziałem po pacjentach (podrozdział~\ref{section:podzial}); w~każdym podziale z~części uczącej wydzielano zbiór walidacyjny do wyboru epoki, również z~zachowaniem grup pacjentów. Kod źródłowy potoku i~pracy udostępniono publicznie w~repozytorium \url{https://github.com/MateuszDobry/Glaucoma-Detector}, a~wagi modeli wraz z~plikami konfiguracji w~repozytorium \url{https://huggingface.co/GlaucomaDetector/ModelsForGlaucomaDetection}. Wyniki opisane w~pracy odpowiadają wersji kodu oznaczonej w~repozytorium GitHub znacznikiem \texttt{v1.0-praca}. Wagi udostępniono wyłącznie do celów badawczych i~niekomercyjnych, ponieważ część zbiorów użytych w~uczeniu, w~tym GLEAM i~GAMMA, objęta jest licencją CC BY-NC-ND~4.0, a~część nie ma określonej licencji (podrozdział~\ref{section:zbiory}). Część wykorzystanych zbiorów danych udostępniono wyłącznie do celów naukowych, dlatego zbiorów tych nie umieszczono w~repozytoriach, a~skrypty przygotowania danych zakładają ich pobranie ze źródeł podanych w~podrozdziale~\ref{section:zbiory}.
+Modele segmentacji i~klasyfikator przesiewowy uczono w~CI TASK. Aby wyniki były odtwarzalne, ustalano ziarna generatorów liczb losowych. Klasyfikator przesiewowy uczono dwukrotnie, z~ziarnami 42 i~7, a~jego wynikiem jest średnia predykcji obu modeli. Z~tymi samymi ziarnami uczono każdą z~trzech sieci segmentacji tarczy i~kielicha, co daje sześć modeli komitetu, a~model segmentacji naczyń uczono z~ziarnem 7. Klasyfikator stadium uczono z~ziarnem 42 w~pięciokrotnej walidacji krzyżowej z~podziałem według grup zdjęć: pacjentów w~zbiorze GRAPE oraz grup niemal identycznych zdjęć wyznaczonych skrótem dHash w~zbiorze KIM, który nie zawiera identyfikatorów pacjentów (podrozdział~\ref{section:podzial}); w~każdym podziale z~części uczącej wydzielano zbiór walidacyjny do wyboru epoki, również z~zachowaniem tych grup. Kod źródłowy potoku i~pracy udostępniono publicznie w~repozytorium \url{https://github.com/MateuszDobry/Glaucoma-Detector}, a~wagi modeli wraz z~plikami konfiguracji w~repozytorium \url{https://huggingface.co/GlaucomaDetector/ModelsForGlaucomaDetection}. Wyniki opisane w~pracy odpowiadają wersji kodu oznaczonej w~repozytorium GitHub znacznikiem \texttt{v1.0-praca}. Wagi udostępniono wyłącznie do celów badawczych i~niekomercyjnych, ponieważ część zbiorów użytych w~uczeniu jest objęta licencją niekomercyjną (GLEAM, CC BY-NC-ND~4.0), a~część nie ma określonej licencji, w~tym GAMMA i~ORIGA (podrozdział~\ref{section:zbiory}). Część wykorzystanych zbiorów danych udostępniono wyłącznie do celów naukowych, dlatego zbiorów tych nie umieszczono w~repozytoriach, a~skrypty przygotowania danych zakładają ich pobranie ze źródeł podanych w~podrozdziale~\ref{section:zbiory}.
 
 %% ============================================================
 %% ROZDZIAŁ 5 — IMPLEMENTACJA I UCZENIE MODELI
@@ -1795,11 +1795,11 @@ W~kontekście potoku diagnostycznego najważniejsze jest, czy wybrana ramka obej
 
 
 \section{Ocena segmentacji naczyń krwionośnych - Mateusz Dobry}\label{section:wyniki_naczynia}
-Model segmentacji naczyń oceniono na zbiorze testowym liczącym 157 zdjęć z~ośmiu zbiorów (podrozdział~\ref{section:naczynia}). Zbioru testowego nie wykorzystywano przy uczeniu ani przy wyborze epoki i~progu binaryzacji, które ustalono wcześniej na zbiorze walidacyjnym. Wyniki liczono w~obrębie pola widzenia, w~rozdzielczości oryginalnych zdjęć. Współczynnik Dice wyznaczano z~sumy pikseli wszystkich zdjęć danego zbioru, dlatego zdjęcia o~większej rozdzielczości mają w~nim większy udział. Oprócz współczynnika Dice podano czułość, czyli odsetek pikseli naczyń wykrytych przez model, oraz precyzję, czyli odsetek pikseli oznaczonych przez model jako naczynie, które rzeczywiście nim są. Wyniki przedstawiono w~tabeli~\ref{tab:wyniki_naczynia}.
+Model segmentacji naczyń oceniono na zbiorze testowym liczącym 157 zdjęć z~ośmiu zbiorów (podrozdział~\ref{section:naczynia}). Zbioru testowego nie wykorzystywano przy uczeniu ani przy wyborze epoki i~progu binaryzacji, które ustalono wcześniej na zbiorze walidacyjnym. Wyniki liczono w~obrębie pola widzenia, w~rozdzielczości oryginalnych zdjęć. Współczynnik Dice podano jako średnią z~wartości wyznaczonych dla poszczególnych zdjęć, natomiast czułość i~precyzję wyznaczano z~sumy pikseli wszystkich zdjęć danego zbioru, dlatego Dice nie jest równy średniej harmonicznej podanych czułości i~precyzji. Współczynnik Dice wyznaczony z~sumy pikseli całego zbioru testowego wynosi 0,915. Oprócz współczynnika Dice podano czułość, czyli odsetek pikseli naczyń wykrytych przez model, oraz precyzję, czyli odsetek pikseli oznaczonych przez model jako naczynie, które rzeczywiście nim są. Wyniki przedstawiono w~tabeli~\ref{tab:wyniki_naczynia}.
 
 \begin{table}[H]
   \centering
-  \caption{Wyniki segmentacji naczyń krwionośnych na zbiorze testowym}
+  \caption{Wyniki segmentacji naczyń krwionośnych na zbiorze testowym; Dice jako średnia z~poszczególnych zdjęć, czułość i~precyzja z~sumy pikseli zbioru}
   \label{tab:wyniki_naczynia}
   \begin{tabular}{@{}lccc@{}}
     \toprule
@@ -1957,7 +1957,7 @@ Kalibrację prawdopodobieństw oceniono oczekiwanym błędem kalibracji (ECE)~\c
 Przy ponownym wyznaczaniu predykcji na zbiorze walidacyjnym okazało się, że obliczenia w~precyzji bf16 na procesorze graficznym nie są w~pełni powtarzalne: dla 12--14 z~789 zdjęć prawdopodobieństwa różniły się od zapisanych podczas uczenia o~nie więcej niż 0,11. Próg 0,358 pozostawiono bez zmian, a~zmiana ta nie wpłynęła istotnie na wyniki walidacyjne podane wyżej.
 
 \section{Wyniki klasyfikacji stadium zaawansowania jaskry - Antoni Naczke}\label{section:wyniki_grading}
-Klasyfikator stadium został oceniony w walidacji krzyżowej na 887 zdjęciach ze zbiorów KIM i GRAPE oraz na zbiorach zewnętrznych PAPILA i~GAMMA, których nie wykorzystywano podczas uczenia. Wyniki zestawiono w~tabeli~\ref{tab:wyniki_stadium}. W~wariancie RETFound (podrozdział~\ref{section:warianty}) stadium wyznacza głowica klasyfikatora przesiewowego. Oceniono ją jednorazowo na części testowej zbiorów PAPILA i~KIM oraz na zbiorze GAMMA, a~jej macierze pomyłek przedstawiono w~tabeli~\ref{tab:bledy_stadium} (podrozdział~\ref{section:bledy}).
+Klasyfikator stadium został oceniony w walidacji krzyżowej na 887 zdjęciach ze zbiorów KIM i GRAPE oraz na zbiorach zewnętrznych PAPILA i~GAMMA, których nie wykorzystywano podczas uczenia, lecz uwzględniano przy wyborze wariantu klasyfikatora (podrozdział~\ref{subsection:porownanie_architektur}). Wyniki zestawiono w~tabeli~\ref{tab:wyniki_stadium}. W~wariancie RETFound (podrozdział~\ref{section:warianty}) stadium wyznacza głowica klasyfikatora przesiewowego. Oceniono ją jednorazowo na części testowej zbiorów PAPILA i~KIM oraz na zbiorze GAMMA, a~jej macierze pomyłek przedstawiono w~tabeli~\ref{tab:bledy_stadium} (podrozdział~\ref{section:bledy}).
 
 \begin{table}[H]
   \centering
@@ -2260,11 +2260,11 @@ Szczegółową analizę błędów detekcji, segmentacji i~wykrywania jaskry wyko
 \subsubsection*{Segmentacja kielicha}
 W~segmentacji tarczy i~kielicha prawie wszystkie błędy leżą na granicy kielicha i~rąbka. Na zbiorze testowym 10,6\% pikseli kielicha oznaczono jako rąbek, a~4,3\% pikseli rąbka jako kielich, natomiast piksele tła i~kielicha praktycznie się nie mylą (0,03\%). Model dobrze znajduje więc tarczę, a~systematycznie zaniża kielich. Prowadzi to do zaniżenia vCDR dużych kielichów (podrozdział~\ref{section:wyniki_tarcza}) i~może przesuwać przypadki jaskry wczesnej w~stronę oka zdrowego. Granica kielicha na zdjęciu dwuwymiarowym często nie ma wyraźnej krawędzi (podrozdział~\ref{subsection:diagnostyka}).
 
-\subsubsection*{Wykrywanie jaskry}
-Na zbiorze testowym wariant RETFound przeoczył 18 z~254 oczu z~jaskrą (czułość 92,9\%) przy swoistości 63,7\%. Aż 13 z~18 przeoczeń dotyczyło zbioru ORIGA, w~którym swoistość wyniosła tylko 53,6\%. Bez zbioru ORIGA czułość wyniosła 94,2\%, a~swoistość 71,7\%. Przeoczone zdjęcia ORIGA otrzymały prawdopodobieństwo jaskry od 0,00 do 0,03, a~więc model był pewny, że oko jest zdrowe. Nie jest to zatem problem progu, lecz różnicy danych: zbiór ORIGA pochodzi z~populacji singapurskiej, a~etykieta wynika z~diagnozy klinicznej, a~nie z~samego wyglądu tarczy~\cite{zhang2010origa}. Część tych oczu może nie mieć zmian tarczy widocznych na zdjęciu. Najwięcej fałszywych alarmów wystąpiło w~zbiorze Chákṣu (7 z~16 zdrowych oczu), ale przy 24 zdjęciach wynik ten jest bardzo niepewny.
+\subsubsection*{Wykrywanie jaskry w~wariancie RETFound}
+Wariant RETFound przeoczył na zbiorze testowym 18 z~254 oczu z~jaskrą, z~czego 13 w~zbiorze ORIGA, którym model przypisywał prawdopodobieństwo jaskry od 0,00 do 0,03. Wniosek ten dotyczy jednak tylko tego wariantu: klasyfikator przesiewowy systemu końcowego, uczony z~udziałem zbioru ORIGA, przeoczył w~nim tylko 2 oczy, a~jego problemem w~tym zbiorze są fałszywe alarmy (14 z~29 oczu zdrowych).
 
-\subsubsection*{Ocena stadium}
-Błędy oceny stadium mają różny kierunek w~zależności od zbioru (tabela~\ref{tab:bledy_stadium}). Na części testowej zbiorów PAPILA i~KIM model zawyżał stadium: 18 z~52 oczu z~jaskrą wczesną (35\%) zaliczył do zaawansowanej, a~12 (23\%) do oczu zdrowych, natomiast jaskrę zaawansowaną rozpoznał w~70 z~71 przypadków. Na zbiorze GAMMA błąd szedł w~przeciwną stronę: 8 z~24 oczu z~jaskrą zaawansowaną (33\%) otrzymało stadium wczesne. Granica stadiów, wyznaczona progiem 0,55 dobranym na zbiorze kalibracyjnym, jest więc różnie położona w~różnych ośrodkach. Wynika to z~tego, że granica ta jest określona wynikiem badania pola widzenia ($-6$~dB), który słabo przekłada się na wygląd tarczy (podrozdział~\ref{subsection:stadia}). Część testowa zawierała przy tym tylko 11 oczu z~jaskrą ze zbioru PAPILA, dla których stadium wynika z~pomiaru MD, dlatego wyniki stadium są obarczone dużą niepewnością.
+\subsubsection*{Ocena stadium w~wariancie RETFound}
+W~wariancie RETFound błędy oceny stadium mają różny kierunek w~zależności od zbioru (tabela~\ref{tab:bledy_stadium}): na części testowej zbiorów PAPILA i~KIM model zawyżał stadium (18 z~52 oczu z~jaskrą wczesną zaliczył do zaawansowanej), a~na zbiorze GAMMA je zaniżał (8 z~24 oczu z~jaskrą zaawansowaną otrzymało stadium wczesne). Ten sam wzorzec, opisany niżej, występuje w~systemie końcowym.
 
 \begin{table}[H]
   \centering
@@ -2316,7 +2316,7 @@ Błędy w~zbiorze GRAPE przeanalizowano w~zależności od odległości oszacowan
 Wynik ten nie przesądza, czy błędy przy progu wynikają z~niedokładnych etykiet, czy z~tego, że oczy w~stadium pośrednim są z~natury trudne do odróżnienia, ponieważ pominięcie przypadków granicznych podnosi AUC w~obu sytuacjach. Wskazuje jednak, że niższy wynik dla zbioru GRAPE wynika w~dużej mierze z~przypadków granicznych, a~nie z~gorszego działania klasyfikatora na zdjęciach z~innego ośrodka. Na wynik wpływa także sama definicja etykiet: przy normie wiekowej przesuniętej o~$\pm 1{,}5$~dB AUC tych samych prognoz zmienia się od 0,816 do 0,869.
 
 \subsubsection*{Wnioski}
-Najwięcej błędów wynika z~różnic między ośrodkami, a~nie z~ustawienia progów. Największy wpływ miałoby poszerzenie danych uczących klasyfikatora przesiewowego o~zdjęcia z~innych populacji i~funduskamer, ponieważ zbiór ORIGA odpowiadał za 72\% przeoczeń. W~systemie końcowym błędy oceny stadium skupiają się przy granicy $-6$~dB, a~na danych z~nowych ośrodków polegają na zaniżaniu stadium. Niższy próg częściowo to kompensuje (na zbiorach PAPILA i~GAMMA liczba błędów spada z~36 do 28, na samym zbiorze GAMMA z~11 do 10), ale w~walidacji krzyżowej zwiększa ją ze 112 do 136, dlatego poprawa oceny stadium wymaga przede wszystkim dodatkowej informacji o~funkcji nerwu, np. z~badania pola widzenia lub OCT. W~segmentacji poprawę granicy kielicha mogłaby dać funkcja straty uwzględniająca granicę lub etykiety od kilku ekspertów. Kierunki te opisano w~podrozdziale~\ref{section:rozwoj}.
+Najwięcej błędów wynika z~różnic między ośrodkami, a~nie z~ustawienia progów. W~klasyfikatorze przesiewowym systemu końcowego fałszywe alarmy skupiają się w~zbiorach ORIGA, FIVES i~Chákṣu, dlatego największy wpływ miałoby poszerzenie danych uczących o~zdjęcia z~innych populacji i~funduskamer. W~ocenie stadium potrzebna jest dodatkowa informacja o~funkcji nerwu, np. z~badania pola widzenia lub OCT, albo kalibracja progu dla danego ośrodka. W~systemie końcowym błędy oceny stadium skupiają się przy granicy $-6$~dB, a~na danych z~nowych ośrodków polegają na zaniżaniu stadium, dlatego kalibracja progu na danych docelowego ośrodka jest szczególnie istotna. Niższy próg częściowo to kompensuje (na zbiorach PAPILA i~GAMMA liczba błędów spada z~36 do 28, na samym zbiorze GAMMA z~11 do 10), ale w~walidacji krzyżowej zwiększa ją ze 112 do 136. W~segmentacji poprawę granicy kielicha mogłaby dać funkcja straty uwzględniająca granicę lub etykiety od kilku ekspertów. Kierunki te opisano w~podrozdziale~\ref{section:rozwoj}.
 
 \section{Analiza i interpretacja map aktywacji - Antoni Naczke}\label{section:gradcam_wyniki}
 \subsection*{Wariant RETFound - Mateusz Dobry}
@@ -2340,7 +2340,7 @@ Rozkład mapy między tarczę, pierścień okołotarczowy i~pozostałą część
   \end{tabular}
 \end{table}
 
-W~teście z~losowymi wagami (podrozdział~\ref{subsection:cam_ocena}) zastąpiono wartościami losowymi jedynie wagi warstwy łączącej gałęzie i~głowicy klasyfikatora wartościami losowymi średnia korelacja nowych map z~mapami oryginalnymi wyniosła $-0{,}015$. Mapy zależą więc od wyuczonych wag, a~nie tylko od wyglądu zdjęcia. Test wykonano na ośmiu zdjęciach i~bez losowania wag enkodera, dlatego jest on sprawdzeniem podstawowym, a~nie pełnym testem kaskadowym.
+W~teście z~losowymi wagami (podrozdział~\ref{subsection:cam_ocena}) zastąpiono wartościami losowymi jedynie wagi warstwy łączącej gałęzie i~głowicy klasyfikatora. Średnia korelacja nowych map z~mapami oryginalnymi wyniosła $-0{,}015$. Mapy zależą więc od wyuczonych wag, a~nie tylko od wyglądu zdjęcia. Test wykonano na ośmiu zdjęciach i~bez losowania wag enkodera, dlatego jest on sprawdzeniem podstawowym, a~nie pełnym testem kaskadowym.
 
 Uzupełnieniem map był test zasłaniania. Obszar tarczy na wycinku wypełniano średnim kolorem wycinka, a~w~drugim wariancie testu zachowywano tylko tarczę z~pierścieniem okołotarczowym i~wypełniano średnim kolorem resztę wycinka. Zdjęcie całego oka analizowane przez drugą gałąź pozostawało bez zmian. Wyniki przedstawiono w~tabeli~\ref{tab:cam_zaslanianie_hybryda}. Dla oczu poprawnie rozpoznanych jako chore średnie prawdopodobieństwo jaskry spadło po zasłonięciu tarczy z~0,97 do 0,26, a~dla oczu zdrowych błędnie uznanych za chore z~0,90 do 0,01. Pozostawienie samej okolicy tarczy zmieniało wynik w~niewielkim stopniu (0,94 i~0,72). Decyzja o~jaskrze opiera się zatem na wyglądzie tarczy, mimo że według iloczynu gradientu i~wejścia gałąź analizująca całe zdjęcie odpowiada za około 83\% wrażliwości modelu. Iloczyn ten mierzy jednak wrażliwość na drobne zmiany pikseli, a~nie wpływ całych obszarów, dlatego rozstrzygający jest test zasłaniania. Map gałęzi analizującej całe zdjęcie nie oceniano ilościowo.
 
@@ -3406,9 +3406,7 @@ Komitet sześciu sieci segmentacji tarczy i~kielicha poprawia współczynnik Dic
 Klasyfikator stadium uczono na zbiorach o~różnej definicji stadium. W~zbiorze KIM etykiety wynikają z~oceny struktury dna oka i~obejmują skrajne postacie choroby, natomiast w~zbiorze GRAPE wyznaczono je z~badania pola widzenia, dzięki czemu granica między klasami przebiega w~środku stadium umiarkowanego (podrozdział~\ref{section:etykiety}). Zbiór GRAPE nie zawiera przy tym wskaźnika MD, dlatego oszacowano go samodzielnie z~czułości w~punktach pola widzenia perymetru Octopus, choć próg $-6$~dB skali Hodappa odnosi się do perymetru Humphreya. Błąd tego oszacowania nie jest znany. Przesunięcie przyjętej normy wiekowej o~1,5~dB zmieniłoby klasę 25--34 oczu, a~31\% oczu zbioru GRAPE ma oszacowane MD w~odległości do 2~dB od progu. Na tych oczach skupia się większość błędów klasyfikatora (podrozdział~\ref{section:bledy}), dlatego wyniki walidacji krzyżowej dla zbioru GRAPE zależą w~dużej mierze od dokładności etykiet. Weryfikacja wymaga wartości MD z~raportu perymetru albo konsultacji etykiet granicznych z~lekarzem okulistą.
 
 \subsubsection*{Przenoszenie klasyfikatora stadium na nowe ośrodki}
-Na zbiorach PAPILA i~GAMMA klasyfikator stadium zachowuje kolejność przypadków (AUC 0,84--0,85), ale zaniża stadium: przy progu 0,5 rozpoznał stadium zaawansowane u~29 z~60 oczu (48\%, 95\% CI w~przybliżeniu od 36\% do 62\%), a~w~pełnym potoku na zbiorze GAMMA u~13 z~24 (od 35\% do 72\%). Przedziały te są szerokie, ponieważ oba zbiory zawierają łącznie tylko 60 oczu z~jaskrą zaawansowaną, dlatego różnice między wariantami rzędu kilku oczu (podrozdział~\ref{section:wyniki_grading}) nie są rozstrzygające. Próg czuły, wyznaczony na częściach walidacyjnych, podnosi odsetek wykrytych oczu do 78\% (47 z~60) kosztem swoistości 80\%, a~liczba błędów na obu zbiorach spada z~36 do 28, jednak w~walidacji krzyżowej rośnie ze 112 do 136 (podrozdział~\ref{section:wyniki_grading}). W~zastosowaniu klinicznym próg należałoby więc dobrać na danych z~docelowego ośrodka, a~skuteczność potwierdzić na większym, niezależnym zbiorze z~wynikami badania pola widzenia.
-
-Próg czuły, wyznaczony na częściach walidacyjnych, podnosi odsetek wykrytych oczu do 78\% (47 z~60) kosztem swoistości 80\%, a~liczba błędów na obu zbiorach spada z~36 do 28, jednak w~walidacji krzyżowej rośnie ze 112 do 136 (podrozdział~\ref{section:wyniki_grading}). W~zastosowaniu klinicznym próg należałoby więc dobrać na danych z~docelowego ośrodka, a~skuteczność potwierdzić na większym, niezależnym zbiorze z~wynikami badania pola widzenia.
+Na zbiorach PAPILA i~GAMMA klasyfikator stadium zachowuje kolejność przypadków (AUC 0,84--0,85), ale zaniża stadium: przy progu 0,5 rozpoznał stadium zaawansowane u~29 z~60 oczu (48\%, 95\% CI w~przybliżeniu od 36\% do 62\%), a~w~pełnym potoku na zbiorze GAMMA u~13 z~24 (od 35\% do 72\%). Przedziały te są szerokie, ponieważ oba zbiory zawierają łącznie tylko 60 oczu z~jaskrą zaawansowaną, dlatego różnice między wariantami rzędu kilku oczu (podrozdział~\ref{section:wyniki_grading}) nie są rozstrzygające. Próg czuły, wyznaczony na częściach walidacyjnych walidacji krzyżowej, podnosi odsetek wykrytych oczu do 78\% (47 z~60) kosztem swoistości 80\%, a~liczba błędów na obu zbiorach spada z~36 do 28, jednak w~walidacji krzyżowej rośnie ze 112 do 136 (podrozdział~\ref{section:wyniki_grading}). Cel czułości 95\% sprawdzono przy tym dopiero po uzyskaniu wyników na zbiorach zewnętrznych, dlatego skuteczność progu na tych zbiorach może być nieco zawyżona. W~zastosowaniu klinicznym próg należałoby skalibrować na danych z~docelowego ośrodka, a~skuteczność potwierdzić na większym, niezależnym zbiorze z~wynikami badania pola widzenia.
 
 \subsubsection*{Wyjaśnialność i~odporność klasyfikatora stadium}
 Mapy aktywacji klasyfikatora stadium wskazują obszary rzeczywiście wpływające na decyzję, nie potwierdzają jednak, że decyzja komitetu opiera się na cechach tarczy uznawanych za diagnostyczne: z~tarczy korzysta sieć ConvNeXt V2, natomiast decyzja sieci DINOv2 od niej nie zależy (podrozdział~\ref{section:gradcam_wyniki}). Mapa Grad-CAM pojedynczej sieci DINOv2 była ponadto zerowa w~48\% przypadków, co wynika z~ograniczeń tej metody w~transformerach. Klasyfikator stadium jest też wrażliwy na barwę zdjęcia, która różni się między zbiorami danych, oraz na jego rozdzielczość: zmniejszenie rozdzielczości nie pogorszyło AUC, lecz obniżyło prawdopodobieństwo stadium zaawansowanego i~zmniejszyło liczbę jego wykrytych przypadków na zbiorze GAMMA z~13 do 9 (tabela~\ref{tab:odpornosc}). Wynik dla zdjęć o~niskiej jakości lub z~nowego aparatu należy więc interpretować ostrożnie.
